@@ -34,107 +34,107 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "ai-whatsapp-cs",
     id: {
-      seoTitle: "Jasa Pembuatan AI WhatsApp CS & Sales 24/7 — Aureon Intelligence Group",
+      seoTitle: "Jasa Pembuatan AI WhatsApp CS & Sales 24/7 | Aureon Intelligence Group",
       seoDescription:
-        "Bangun sistem CS & Sales AI WhatsApp 24/7 yang menjawab pelanggan otomatis, menyaring prospek, dan terhubung ke CRM bisnis Anda secara aman.",
-      eyebrow: "AI Layanan Pelanggan & Penjualan",
-      headline: "Sistem AI WhatsApp CS & Sales Otomatis 24/7",
+        "Buat sistem CS dan sales AI WhatsApp 24/7 yang membalas pelanggan cepat berdasarkan info resmi bisnis Anda, mencatat prospek, dan meneruskan kasus rumit ke admin.",
+      eyebrow: "AI WhatsApp CS & Sales",
+      headline: "Sistem AI WhatsApp CS & Sales 24/7",
       directAnswer:
-        "Sistem AI WhatsApp CS & Sales dari Aureon Intelligence Group membantu bisnis merespons pertanyaan pelanggan secara instan 24/7, menjawab informasi produk/harga berdasarkan dokumen resmi perusahaan, menyaring prospek potensial, dan meneruskan kasus kompleks ke tim manusia dengan riwayat percakapan yang lengkap dan terkontrol.",
+        "Aureon Intelligence Group membuat sistem AI WhatsApp CS dan sales yang membalas chat pelanggan dalam hitungan detik sepanjang 24 jam. Jawabannya mengikuti katalog, harga, dan aturan resmi bisnis Anda, mencatat calon pembeli ke CRM atau spreadsheet, dan langsung mengoper percakapan rumit ke admin manusia.",
       bestFor:
-        "Cocok untuk bisnis ritel, klinik, properti, distributor, pendidikan, dan perusahaan jasa dengan volume chat WhatsApp harian yang tinggi.",
+        "Cocok untuk toko ritel, klinik, properti, distributor, lembaga kursus, dan bisnis jasa yang chat WhatsApp-nya ramai setiap hari.",
       modules: [
-        "Jawaban otomatis berbasis katalog, FAQ, dan SOP resmi perusahaan",
-        "Kualifikasi prospek (lead scoring) dan pencatatan otomatis ke CRM atau spreadsheet",
-        "Eskalasi mulus ke admin manusia untuk pertanyaan sensitif atau transaksi khusus",
-        "Pengingat follow-up otomatis dan rekap performa harian untuk owner",
-        "Pembatasan izin akses serta guardrails agar AI tidak mengarang informasi",
+        "Balasan otomatis yang selalu mengacu pada katalog, harga, dan SOP resmi Anda",
+        "Penyaringan calon pembeli dan pencatatan otomatis ke CRM atau Google Sheets",
+        "Oper chat otomatis ke admin manusia saat ada komplain atau negosiasi khusus",
+        "Pengingat follow-up otomatis dan ringkasan chat harian untuk pemilik bisnis",
+        "Batas aturan yang ketat supaya AI tidak mengarang jawaban di luar data resmi",
       ],
       comparison: [
         {
           aspect: "Kecepatan Balas",
-          before: "Pelanggan menunggu berjam-jam di luar jam kerja atau saat admin sibuk",
-          after: "Respons awal dalam hitungan detik sepanjang 24 jam setiap hari",
+          before: "Pelanggan menunggu berjam-jam di malam hari atau saat admin sedang sibuk",
+          after: "Balasan awal masuk dalam hitungan detik selama 24 jam penuh",
         },
         {
-          aspect: "Konsistensi Jawaban",
-          before: "Info harga, promo, atau syarat sering berbeda antar admin",
-          after: "Mengacu pada basis pengetahuan resmi perusahaan yang mudah diperbarui",
+          aspect: "Kesamaan Info",
+          before: "Info harga, promo, atau syarat sering beda antara admin satu dan lainnya",
+          after: "Semua jawaban mengacu ke satu sumber data resmi yang mudah diubah",
         },
         {
-          aspect: "Pencatatan Prospek",
-          before: "Nomor calon pembeli tenggelam di riwayat chat tanpa follow-up",
-          after: "Data prospek dan minat produk otomatis tersimpan rapi untuk ditindaklanjuti",
+          aspect: "Data Prospek",
+          before: "Nomor calon pembeli tertimbun di riwayat chat dan lupa di-follow-up",
+          after: "Nama, kebutuhan, dan kontak prospek langsung tercatat rapi",
         },
       ],
       faqs: [
         {
-          question: "Apakah AI WhatsApp bisa dihubungkan ke katalog atau CRM kami saat ini?",
+          question: "Bisa disambungkan ke katalog stok atau CRM yang sudah kami pakai?",
           answer:
-            "Ya. Kami merancang integrasi API agar asisten AI dapat membaca data stok, harga, atau mencatat prospek ke CRM, ERP, maupun Google Sheets yang sudah Anda gunakan.",
+            "Bisa. Kami hubungkan lewat API agar asisten AI bisa mengecek informasi produk atau menyimpan data prospek langsung ke CRM, ERP, atau Google Sheets Anda.",
         },
         {
-          question: "Bagaimana jika pelanggan menanyakan hal yang rumit atau komplain?",
+          question: "Kalau pelanggan komplain atau tanya hal yang rumit bagaimana?",
           answer:
-            "Sistem dirancang dengan batas eskalasi yang jelas. Pertanyaan sensitif, negosiasi khusus, atau komplain langsung diteruskan ke tim manusia disertai ringkasan percakapan.",
+            "Sistem langsung meneruskan chat ke admin manusia beserta ringkasan percakapannya, jadi pelanggan tidak perlu menjelaskan ulang dari awal.",
         },
         {
-          question: "Apakah data percakapan klien digunakan untuk melatih model AI publik?",
+          question: "Apakah isi chat pelanggan kami dipakai untuk melatih AI publik?",
           answer:
-            "Kami tidak mengasumsikan data klien untuk pelatihan model publik. Kebijakan penyedia AI dan penyimpanan data ditinjau serta disepakati bersama sebelum implementasi.",
+            "Tidak diasumsikan demikian. Aturan penyimpanan data dan kebijakan penyedia AI selalu kita cek dan sepakati dulu sebelum sistem diaktifkan.",
         },
       ],
       interestArea: "AI & Sistem Cerdas",
     },
     en: {
-      seoTitle: "24/7 AI WhatsApp Customer & Sales Desk — Aureon Intelligence Group",
+      seoTitle: "24/7 AI WhatsApp Customer & Sales Desk | Aureon Intelligence Group",
       seoDescription:
-        "Implement a controlled 24/7 AI WhatsApp assistant that answers inquiries from approved company knowledge, qualifies leads, and syncs directly with your CRM.",
-      eyebrow: "Customer & Revenue AI",
+        "Build a 24/7 AI WhatsApp assistant that answers customer questions from your official catalog, logs leads into your CRM, and hands off tough cases to staff.",
+      eyebrow: "AI WhatsApp CS",
       headline: "24/7 AI WhatsApp Customer & Sales System",
       directAnswer:
-        "Aureon Intelligence Group builds 24/7 AI WhatsApp customer and sales systems grounded in your approved catalogs, pricing, and SOPs. The system responds instantly to inquiries, qualifies prospects, logs leads into your CRM, and hands off sensitive conversations to human staff with full context.",
+        "Aureon Intelligence Group builds 24/7 AI WhatsApp assistants grounded in your official catalog, pricing, and policies. The system answers routine questions in seconds, logs qualified leads into your CRM or spreadsheet, and hands sensitive conversations to human staff with full context.",
       bestFor:
-        "Designed for retail, clinics, property, distribution, education, and service businesses managing high daily WhatsApp inquiry volume.",
+        "Built for retail, clinics, real estate, distributors, education, and service businesses handling heavy daily WhatsApp traffic.",
       modules: [
-        "Knowledge-grounded replies strictly tied to approved product & SOP documentation",
-        "Automated lead qualification and structured sync to your CRM or database",
-        "Human-in-the-loop escalation for complex negotiations or sensitive complaints",
-        "Automated follow-up scheduling and daily inquiry summaries",
-        "Permission boundaries and output validation guardrails",
+        "Replies grounded strictly in your approved catalog, pricing, and SOP files",
+        "Lead capture and automatic logging into your CRM or Google Sheets",
+        "Smooth handoff to human agents for complaints or custom quotes",
+        "Automated follow-up reminders and daily chat summaries for managers",
+        "Clear response boundaries so the assistant does not invent facts",
       ],
       comparison: [
         {
-          aspect: "Response Time",
-          before: "Prospects wait hours outside business hours or during peak periods",
-          after: "Immediate, accurate initial responses 24/7",
+          aspect: "Reply Speed",
+          before: "Customers wait hours after closing time or during busy spikes",
+          after: "Accurate first replies go out in seconds, day and night",
         },
         {
-          aspect: "Answer Consistency",
-          before: "Pricing and policy details vary depending on which agent replies",
-          after: "Consistent answers backed by a centrally managed knowledge base",
+          aspect: "Consistent Answers",
+          before: "Pricing and policy answers vary depending on who is on shift",
+          after: "Every reply draws from one centrally updated company source",
         },
         {
-          aspect: "Lead Capture",
-          before: "Warm inquiries get buried inside chat threads without follow-up",
-          after: "Every qualified lead is logged and tracked automatically",
+          aspect: "Lead Tracking",
+          before: "Warm prospects get buried inside chat threads and forgotten",
+          after: "Qualified contacts and requests are logged automatically",
         },
       ],
       faqs: [
         {
-          question: "Can the WhatsApp AI integrate with our existing CRM or inventory?",
+          question: "Can it connect to our existing catalog or CRM?",
           answer:
-            "Yes. Where technically supported, we connect the assistant via controlled APIs to your existing CRM, ERP, or internal databases.",
+            "Yes. Where your tools support APIs, we connect the assistant so it can check product info and save leads directly.",
         },
         {
-          question: "How are sensitive customer escalations handled?",
+          question: "What happens when a customer has a complaint or complex request?",
           answer:
-            "Escalation rules route complex requests or complaints directly to human staff with a clean summary so customers never repeat themselves.",
+            "The conversation routes straight to your staff along with a short summary so customers do not have to repeat themselves.",
         },
         {
-          question: "Is our business chat data used to train external AI models?",
+          question: "Will our chat logs be used to train external AI models?",
           answer:
-            "Client data is never assumed to be used for model training. Third-party AI provider terms and data handling rules are reviewed and agreed upon per project.",
+            "We never assume client data can be used for model training. Data handling and provider terms are reviewed and agreed on before launch.",
         },
       ],
       interestArea: "AI & Intelligent Systems",
@@ -143,107 +143,107 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "sistem-inventory-gudang",
     id: {
-      seoTitle: "Jasa Pembuatan Sistem Inventory & Stok Gudang Custom — Aureon Intelligence Group",
+      seoTitle: "Jasa Pembuatan Sistem Inventory & Stok Gudang | Aureon Intelligence Group",
       seoDescription:
-        "Bangun sistem inventory dan stok gudang real-time multi-cabang lengkap dengan notifikasi stok tipis, kartu stok otomatis, dan integrasi POS/pembukuan.",
-      eyebrow: "Operasional & Gudang",
-      headline: "Sistem Inventory & Manajemen Stok Gudang Real-Time",
+        "Buat sistem inventory dan stok gudang real-time multi-cabang lengkap dengan peringatan stok tipis, kartu stok otomatis, dan koneksi ke kasir.",
+      eyebrow: "Inventory & Stok Gudang",
+      headline: "Sistem Inventory & Stok Gudang Real-Time",
       directAnswer:
-        "Sistem Inventory & Gudang dari Aureon Intelligence Group menyatukan pencatatan barang masuk, keluar, mutasi antar cabang, dan stock opname secara real-time. Pemilik bisnis memperoleh visibilitas stok yang akurat, peringatan otomatis saat persediaan menipis, serta koneksi langsung ke kasir, pembelian, dan laporan keuangan.",
+        "Aureon Intelligence Group membangun sistem inventory dan gudang yang mencatat barang masuk, keluar, pindah cabang, dan stock opname secara real-time. Pemilik bisnis bisa melihat sisa stok yang akurat kapan saja, menerima peringatan saat barang menipis, dan menyambungkannya ke kasir serta pembukuan.",
       bestFor:
-        "Ideal untuk distributor, manufaktur, bisnis F&B multi-outlet, toko grosir, dan brand e-commerce yang sering mengalami selisih stok.",
+        "Pas untuk distributor, pabrik, bisnis F&B banyak cabang, toko grosir, dan toko online yang sering pusing karena stok selisih.",
       modules: [
-        "Kartu stok real-time per gudang, cabang, batch, atau tanggal kedaluwarsa",
-        "Notifikasi otomatis saat stok menyentuh batas minimum (reorder point)",
-        "Alur permintaan pembelian (PO), penerimaan barang, dan mutasi antar cabang",
-        "Dukungan barcode/QR untuk mempercepat proses stock opname",
-        "Integrasi ke POS, marketplace, dan sistem akuntansi yang sudah berjalan",
+        "Kartu stok langsung per gudang, cabang, nomor batch, atau tanggal kedaluwarsa",
+        "Peringatan otomatis saat stok menyentuh batas minimum belanja ulang",
+        "Alur pengajuan beli (PO), terima barang, dan pindah stok antar cabang",
+        "Dukungan scan barcode atau QR supaya stock opname jauh lebih cepat",
+        "Koneksi ke kasir (POS), marketplace, dan software pembukuan yang sudah ada",
       ],
       comparison: [
         {
-          aspect: "Akurasi Stok",
-          before: "Selisih antara catatan spreadsheet dan fisik gudang sering terjadi",
-          after: "Setiap mutasi tercatat otomatis dengan jejak audit per pengguna",
+          aspect: "Ketepatan Stok",
+          before: "Catatan di Excel sering berbeda dengan jumlah barang di rak gudang",
+          after: "Setiap barang masuk dan keluar langsung tercatat dengan nama petugasnya",
         },
         {
-          aspect: "Pencegahan Kehabisan Stok",
-          before: "Baru sadar barang habis saat pelanggan sudah memesan",
-          after: "Peringatan dini otomatis sebelum stok menyentuh batas aman",
+          aspect: "Cegah Barang Kosong",
+          before: "Baru sadar barang habis ketika pembeli sudah terlanjur pesan",
+          after: "Notifikasi muncul otomatis sebelum stok menyentuh batas aman",
         },
         {
-          aspect: "Kontrol Multi-Cabang",
-          before: "Harus menunggu laporan manual dari masing-masing admin cabang",
-          after: "Owner dapat memantau seluruh gudang dalam satu layar real-time",
+          aspect: "Pantau Banyak Cabang",
+          before: "Harus menunggu laporan manual dari admin di masing-masing cabang",
+          after: "Semua gudang dan cabang terlihat langsung dari satu layar",
         },
       ],
       faqs: [
         {
-          question: "Apakah sistem bisa menyesuaikan alur gudang kami yang unik?",
+          question: "Bisa mengikuti aturan gudang kami seperti satuan dus/pcs atau resep bahan?",
           answer:
-            "Ya. Kami memetakan alur kerja operasional Anda terlebih dahulu — termasuk satuan bertingkat (dus/pcs), resep/BOM, atau approval khusus — sebelum membangun sistemnya.",
+            "Bisa. Sebelum mulai membuat sistem, kami pelajari dulu aturan satuan, komposisi bahan, dan alur persetujuan di gudang Anda.",
         },
         {
-          question: "Bisakah terhubung dengan kasir (POS) atau marketplace yang sudah dipakai?",
+          question: "Apakah bisa disambungkan dengan kasir atau toko online kami?",
           answer:
-            "Bisa, selama platform tersebut menyediakan API atau jalur integrasi yang mendukung sinkronisasi pesanan dan pemotongan stok otomatis.",
+            "Bisa, selama platform kasir atau marketplace yang dipakai menyediakan jalur API untuk sinkronisasi pesanan dan potongan stok.",
         },
         {
-          question: "Bagaimana kontrol akses antar staf gudang dan manajemen?",
+          question: "Bagaimana membatasi akses staf gudang agar data aman?",
           answer:
-            "Setiap peran memiliki hak akses terpisah (role-based access control), misalnya staf gudang hanya mencatat mutasi tanpa melihat harga modal atau menghapus riwayat.",
+            "Akses dibagi sesuai jabatan. Misalnya staf gudang hanya bisa mencatat keluar-masuk barang tanpa melihat harga modal atau menghapus riwayat lama.",
         },
       ],
-      interestArea: "Rekayasa Perangkat Lunak & Aplikasi",
+      interestArea: "Pembuatan Software & Aplikasi",
     },
     en: {
-      seoTitle: "Custom Real-Time Inventory & Warehouse System — Aureon Intelligence Group",
+      seoTitle: "Custom Inventory & Warehouse System | Aureon Intelligence Group",
       seoDescription:
-        "Build a custom multi-branch inventory and warehouse platform with real-time stock tracking, low-stock alerts, audit trails, and POS/ERP integration.",
-      eyebrow: "Operations & Supply Chain",
-      headline: "Real-Time Inventory & Warehouse Management System",
+        "Build a live multi-branch inventory and warehouse app with low-stock alerts, clean stock ledgers, barcode support, and POS or accounting sync.",
+      eyebrow: "Inventory & Warehouse",
+      headline: "Live Inventory & Warehouse Management System",
       directAnswer:
-        "Aureon Intelligence Group engineers custom inventory and warehouse systems that unify stock intake, fulfillment, inter-branch transfers, and stocktakes in real time. Owners gain accurate stock visibility, automated reorder alerts, and seamless integration with POS, purchasing, and accounting tools.",
+        "Aureon Intelligence Group builds custom inventory systems that track incoming stock, sales, branch transfers, and stocktakes in real time. Owners get accurate counts across every location, early low-stock alerts, and direct links to POS, purchasing, and bookkeeping tools.",
       bestFor:
-        "Built for distributors, manufacturers, multi-outlet retail/F&B operators, and growing e-commerce brands tired of stock discrepancies.",
+        "Made for distributors, manufacturers, multi-outlet F&B or retail operators, and e-commerce brands tired of stock discrepancies.",
       modules: [
-        "Real-time stock ledger across warehouses, branches, batches, and expiry dates",
-        "Automated low-stock alerts and structured purchase order workflows",
-        "Inter-branch stock transfers with full approval and audit trails",
-        "Barcode/QR scanning support for faster stocktakes",
-        "API integration with existing POS, marketplace, and accounting systems",
+        "Live stock ledger by warehouse, branch, batch, or expiry date",
+        "Low-stock alerts tied to reorder thresholds and purchase orders",
+        "Inter-branch transfer requests with clear approval and audit logs",
+        "Barcode and QR scanning support for faster stocktakes",
+        "API connections to existing POS, marketplace, and accounting tools",
       ],
       comparison: [
         {
           aspect: "Stock Accuracy",
-          before: "Frequent mismatches between spreadsheet records and physical shelves",
-          after: "Every stock movement logged automatically with user-level audit trails",
+          before: "Spreadsheets rarely match what is physically sitting on shelves",
+          after: "Every movement updates automatically with user-level history",
         },
         {
-          aspect: "Stockout Prevention",
-          before: "Teams discover items are out of stock only after orders arrive",
-          after: "Automated reorder point alerts before inventory runs dry",
+          aspect: "Avoiding Stockouts",
+          before: "Teams notice items are gone only after a customer orders",
+          after: "Alerts trigger automatically before inventory drops too low",
         },
         {
-          aspect: "Multi-Branch Visibility",
-          before: "Waiting on manual end-of-day updates from each branch manager",
-          after: "Live consolidated visibility across every location in one view",
+          aspect: "Multi-Branch Control",
+          before: "Waiting on manual end-of-day updates from each outlet",
+          after: "One live screen showing stock across every warehouse",
         },
       ],
       faqs: [
         {
-          question: "Can the inventory system match our existing warehouse workflows?",
+          question: "Can it handle box-to-unit conversions or recipe deductions?",
           answer:
-            "Yes. We map your units of measure, bills of materials, approval rules, and transfer workflows before designing the architecture.",
+            "Yes. We map your units of measure, bills of materials, and approval steps before writing any code.",
         },
         {
-          question: "Can it integrate with our existing POS or accounting software?",
+          question: "Can it sync with our existing POS or accounting software?",
           answer:
-            "Where APIs or integration hooks are available, we connect your existing tools rather than forcing unnecessary replacements.",
+            "Where APIs are available, we connect your existing platforms instead of forcing you to replace them.",
         },
         {
-          question: "How do you prevent unauthorized stock edits?",
+          question: "How do you stop unauthorized stock edits?",
           answer:
-            "We apply role-based access control and immutable movement logs so every adjustment is attributable and reviewable.",
+            "We set role-based access and keep permanent movement logs so every adjustment shows who made it and when.",
         },
       ],
       interestArea: "Software & Application Engineering",
@@ -252,107 +252,107 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "ai-automation-social-media",
     id: {
-      seoTitle: "AI Automation Social Media untuk Bisnis — Aureon Intelligence Group",
+      seoTitle: "AI Automation Social Media untuk Bisnis | Aureon Intelligence Group",
       seoDescription:
-        "Bangun alur kerja AI automation social media untuk riset konten, penulisan draft sesuai karakter brand, persetujuan tim, dan penjadwalan publikasi rutin.",
-      eyebrow: "Otomasi Pemasaran & Konten",
-      headline: "AI Automation Social Media yang Konsisten & Terkontrol",
+        "Bangun alur kerja AI automation social media untuk mencari ide konten, membuat draft sesuai gaya brand, pengecekan tim, hingga jadwal posting rutin.",
+      eyebrow: "AI Social Media",
+      headline: "AI Automation Social Media yang Tetap Sesuai Gaya Brand",
       directAnswer:
-        "Alur kerja AI Automation Social Media dari Aureon Intelligence Group membantu tim pemasaran mereset topik relevan, menyusun draft naskah dan kalender konten sesuai gaya bahasa brand, mengelola persetujuan internal, hingga menjadwalkan publikasi rutin ke berbagai kanal tanpa kehilangan sentuhan manusia.",
+        "Aureon Intelligence Group membangun alur kerja AI automation social media yang membantu tim mencari ide topik, menyiapkan draft caption dan kalender konten sesuai gaya bicara bisnis Anda, menyediakan tahap pengecekan tim, lalu menjadwalkan tayang rutin tanpa harus repot mengurus semuanya secara manual.",
       bestFor:
-        "Cocok untuk bisnis yang ingin hadir konsisten di media sosial namun tim marketing terbatas atau kewalahan mengelola banyak kanal.",
+        "Pas untuk bisnis yang ingin media sosialnya aktif teratur, sementara tim marketing masih kecil atau merangkap banyak tugas.",
       modules: [
-        "Alur riset tren dan ide konten otomatis sesuai profil audiens bisnis",
-        "Pembuatan draft caption, skrip video pendek, dan variasi format lintas kanal",
-        "Tahap persetujuan (human approval) sebelum konten masuk antrean tayang",
-        "Penjadwalan publikasi otomatis dan rekap performa konten berkala",
-        "Penyimpanan panduan suara brand (brand voice) agar output tetap konsisten",
+        "Pencarian ide dan topik rutin yang relevan dengan target pasar Anda",
+        "Penulisan draft caption dan skrip video pendek mengikuti gaya bahasa brand",
+        "Tahap cek dan persetujuan tim sebelum konten masuk jadwal tayang",
+        "Penjadwalan posting otomatis dan ringkasan performa konten berkala",
+        "Terhubung dengan ruang kerja tim seperti Notion, Google Drive, atau spreadsheet",
       ],
       comparison: [
         {
-          aspect: "Konsistensi Publikasi",
-          before: "Posting tersendat setiap kali tim sibuk mengurus operasional lain",
-          after: "Kalender konten berjalan teratur sesuai jadwal yang telah disetujui",
+          aspect: "Rutinitas Posting",
+          before: "Akun langsung sepi setiap kali tim sedang sibuk mengurus hal lain",
+          after: "Konten yang sudah disetujui tetap tayang teratur sesuai jadwal",
         },
         {
-          aspect: "Waktu Produksi",
-          before: "Berjam-jam habis untuk riset awal, format ulang, dan input manual",
-          after: "Tim fokus pada arahan kreatif dan kurasi akhir, bukan kerja administratif",
+          aspect: "Waktu Kerja Tim",
+          before: "Habis berjam-jam untuk riset dasar, format ulang, dan unggah manual",
+          after: "Tim fokus pada ide utama dan kurasi akhir, bukan kerja teknis berulang",
         },
         {
-          aspect: "Kontrol Kualitas Brand",
-          before: "Khawatir konten otomatis terasa generik atau salah konteks",
-          after: "Menggunakan panduan brand internal + approval manusia sebelum terbit",
+          aspect: "Gaya Bahasa Brand",
+          before: "Khawatir konten AI terasa kaku atau tidak cocok dengan karakter usaha",
+          after: "Mengikuti panduan bahasa brand Anda dan selalu lewat cek tim dulu",
         },
       ],
       faqs: [
         {
-          question: "Apakah semua postingan langsung tayang tanpa dicek tim kami?",
+          question: "Apakah kontennya langsung ter-posting tanpa dicek dulu?",
           answer:
-            "Tidak harus. Kami selalu menyarankan tahap persetujuan manusia (human-in-the-loop) agar tim Anda dapat meninjau atau menyunting draft sebelum dijadwalkan tayang.",
+            "Tidak. Kami selalu pasang tahap persetujuan tim supaya Anda bisa baca dan edit dulu sebelum dijadwalkan tayang.",
         },
         {
-          question: "Bisakah sistem menyesuaikan gaya bahasa khas bisnis kami?",
+          question: "Bisakah hasil tulisannya mengikuti gaya bahasa bisnis kami?",
           answer:
-            "Ya. Kami menyusun profil brand voice, daftar istilah yang dianjurkan, dan batasan pesan sehingga setiap draft terdengar konsisten dengan identitas perusahaan Anda.",
+            "Bisa. Kami masukkan contoh tulisan asli, istilah yang biasa dipakai, dan hal-hal yang harus dihindari agar nadanya tetap natural.",
         },
         {
-          question: "Platform apa saja yang bisa dihubungkan?",
+          question: "Bisa terhubung dengan alat kerja apa saja?",
           answer:
-            "Integrasi disesuaikan dengan API resmi platform yang Anda gunakan serta alat kerja tim seperti Notion, Google Drive, Airtable, atau CMS internal.",
+            "Mengikuti API resmi kanal media sosial Anda dan bisa disambungkan ke Notion, Google Drive, Airtable, atau CMS internal.",
         },
       ],
-      interestArea: "Otomasi Proses Bisnis",
+      interestArea: "Otomasi Alur Kerja",
     },
     en: {
-      seoTitle: "AI Social Media Automation Workflow — Aureon Intelligence Group",
+      seoTitle: "AI Social Media Automation Workflow | Aureon Intelligence Group",
       seoDescription:
-        "Build a brand-governed AI social media workflow covering topic research, structured drafting, team approval gates, and scheduled multi-channel publishing.",
-      eyebrow: "Marketing & Content Automation",
-      headline: "Brand-Governed AI Social Media Automation",
+        "Set up an AI social media workflow that handles topic ideas, brand-matched drafts, team approval checks, and scheduled posting.",
+      eyebrow: "Social Media AI",
+      headline: "Brand-Guided AI Social Media Automation",
       directAnswer:
-        "Aureon Intelligence Group designs AI social media automation pipelines that streamline topic research, brand-consistent drafting, human review approvals, and scheduled multi-channel publishing. Marketing teams maintain editorial quality while eliminating repetitive manual coordination.",
+        "Aureon Intelligence Group builds AI social media workflows that gather relevant topic ideas, draft captions in your brand voice, route posts for team approval, and schedule consistent publishing across channels without losing human oversight.",
       bestFor:
-        "Ideal for growing companies and lean marketing teams that need consistent multi-channel output without sacrificing brand voice.",
+        "Great for lean marketing teams and business owners who want steady social presence without spending hours on repetitive posting tasks.",
       modules: [
-        "Automated topic monitoring and structured content brief generation",
-        "Brand-voice-guided copy and short-form script drafting",
-        "Mandatory human review and approval workflow before scheduling",
-        "Cross-channel scheduling and automated engagement summary reports",
-        "Centralized asset and content calendar sync (Notion, Drive, or custom CMS)",
+        "Regular topic suggestions matched to your audience and offers",
+        "Draft captions and short-video scripts written in your brand voice",
+        "Built-in human review step before anything is queued to publish",
+        "Scheduled cross-channel posting and simple performance recaps",
+        "Direct sync with Notion, Google Drive, Airtable, or internal tools",
       ],
       comparison: [
         {
-          aspect: "Publishing Consistency",
-          before: "Posting stalls whenever teams get pulled into urgent operational tasks",
-          after: "Approved content queues publish consistently on schedule",
+          aspect: "Posting Consistency",
+          before: "Channels go quiet whenever the team gets busy with client work",
+          after: "Approved content publishes steadily on schedule",
         },
         {
-          aspect: "Production Overhead",
-          before: "Hours spent reformatting drafts and manually copying posts across channels",
-          after: "Teams focus on creative direction and editorial judgment",
+          aspect: "Team Time",
+          before: "Hours lost each week to basic prep, reformatting, and manual uploads",
+          after: "Staff spend time on creative direction and final edits",
         },
         {
-          aspect: "Brand Governance",
-          before: "Risk of generic AI phrasing hurting brand credibility",
-          after: "Strict brand guidelines plus human sign-off before anything goes live",
+          aspect: "Brand Tone",
+          before: "Worry that automated posts will sound generic or off-brand",
+          after: "Guided by your real writing examples and signed off by your team",
         },
       ],
       faqs: [
         {
-          question: "Does content publish automatically without human review?",
+          question: "Does it post live without anyone checking?",
           answer:
-            "We design clear approval checkpoints so your team reviews and signs off on content before scheduled publication.",
+            "No. We build an approval step so your team reviews and signs off before anything goes live.",
         },
         {
-          question: "Can the workflow reflect our specific brand tone?",
+          question: "Can the drafts match how our company actually speaks?",
           answer:
-            "Yes. We encode your tone guidelines, terminology rules, and reference examples directly into the workflow.",
+            "Yes. We configure tone rules, real writing samples, and phrasing limits so drafts sound like your team.",
         },
         {
-          question: "Which tools can it connect with?",
+          question: "Which workspace tools can it plug into?",
           answer:
-            "We integrate via official platform APIs alongside your existing content workspace such as Notion, Google Workspace, or internal tools.",
+            "We integrate via official platform APIs alongside Notion, Google Workspace, Airtable, or custom internal tools.",
         },
       ],
       interestArea: "Business Process Automation",
@@ -361,107 +361,107 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "erp-operasional-custom",
     id: {
-      seoTitle: "Jasa Pembuatan ERP Custom Perusahaan — Aureon Intelligence Group",
+      seoTitle: "Jasa Pembuatan ERP Custom Perusahaan | Aureon Intelligence Group",
       seoDescription:
-        "Bangun sistem ERP operasional kustom yang menyatukan pembelian, produksi, gudang, approval, dan keuangan mengikuti SOP nyata bisnis Anda.",
-      eyebrow: "Sistem Inti Perusahaan",
-      headline: "Sistem ERP Operasional Custom Sesuai SOP Bisnis Anda",
+        "Bangun sistem ERP kustom yang menyatukan pembelian, produksi, gudang, persetujuan atasan, dan keuangan sesuai SOP nyata perusahaan Anda.",
+      eyebrow: "ERP Operasional Custom",
+      headline: "Sistem ERP Custom Sesuai Alur Kerja Bisnis Anda",
       directAnswer:
-        "Sistem ERP Custom dari Aureon Intelligence Group dirancang khusus mengikuti alur kerja nyata perusahaan Anda — menyatukan pengadaan, produksi, gudang, penjualan, persetujuan manajemen, dan pelaporan keuangan dalam satu platform terpadu tanpa memaksa tim mengubah cara kerja yang sudah efektif.",
+        "Aureon Intelligence Group membangun sistem ERP kustom yang mengikuti alur kerja nyata perusahaan Anda. Pembelian, produksi, gudang, penjualan, persetujuan manajemen, dan laporan keuangan menyatu di satu aplikasi tanpa memaksa tim mengubah cara kerja yang sudah efektif.",
       bestFor:
-        "Tepat untuk perusahaan berkembang yang sudah terlalu besar untuk spreadsheet, namun merasa ERP paket standar terlalu kaku atau mahal lisensinya.",
+        "Cocok untuk perusahaan berkembang yang sudah kewalahan memakai Excel, namun merasa ERP paket standar terlalu kaku atau mahal biaya per akunnya.",
       modules: [
-        "Modul pembelian (PR/PO), manajemen vendor, dan persetujuan berjenjang",
-        "Kontrol produksi, penjadwalan kerja, dan pelacakan bahan baku",
-        "Integrasi gudang, pengiriman, penagihan (invoice), dan piutang",
-        "Hak akses berbasis jabatan (RBAC) dan jejak audit seluruh transaksi",
-        "Arsitektur modular yang bisa dikembangkan bertahap sesuai pertumbuhan",
+        "Pengajuan belanja (PR/PO), data supplier, dan persetujuan berjenjang",
+        "Pemantauan produksi, jadwal kerja, dan pemakaian bahan baku",
+        "Koneksi gudang, pengiriman, tagihan (invoice), dan pantauan piutang",
+        "Hak akses sesuai jabatan dan riwayat lengkap setiap perubahan data",
+        "Dibangun bertahap per modul sesuai bagian yang paling mendesak",
       ],
       comparison: [
         {
-          aspect: "Kesesuaian Alur Kerja",
-          before: "Tim terpaksa menyesuaikan diri dengan software kaku atau kembali ke Excel",
-          after: "Sistem dibangun mengikuti SOP dan keunikan proses bisnis Anda",
+          aspect: "Kecocokan Alur Kerja",
+          before: "Tim terpaksa akali software kaku atau akhirnya balik lagi ke Excel",
+          after: "Menu dan alur aplikasi mengikuti SOP nyata di perusahaan Anda",
         },
         {
-          aspect: "Integrasi Antar Divisi",
-          before: "Divisi sales, gudang, dan finance bekerja di file terpisah yang sering beda angka",
-          after: "Satu sumber data tunggal yang langsung sinkron lintas departemen",
+          aspect: "Komunikasi Antar Divisi",
+          before: "Sales, gudang, dan finance pegang file sendiri-sendiri yang sering beda angka",
+          after: "Semua divisi melihat satu data yang sama dan langsung terbarui",
         },
         {
-          aspect: "Skalabilitas Biaya",
-          before: "Biaya lisensi per pengguna terus membengkak saat tim bertambah",
-          after: "Kepemilikan sistem yang jelas dan pengembangan bertahap sesuai prioritas",
+          aspect: "Kontrol Biaya Jangka Panjang",
+          before: "Biaya langganan per pengguna terus naik setiap kali tambah karyawan",
+          after: "Sistem dimiliki perusahaan dan bisa ditambah fiturnya sesuai prioritas",
         },
       ],
       faqs: [
         {
-          question: "Apakah ERP harus langsung dibangun seluruh modul sekaligus?",
+          question: "Haruskah semua modul ERP langsung dibuat sekaligus?",
           answer:
-            "Tidak. Kami justru merekomendasikan implementasi bertahap — dimulai dari modul paling mendesak (misalnya pembelian & gudang) agar tim cepat beradaptasi dan nilai bisnis segera terasa.",
+            "Tidak. Justru lebih aman dimulai bertahap dari bagian yang paling mendesak, misalnya pembelian dan gudang dulu, agar tim mudah beradaptasi.",
         },
         {
-          question: "Bagaimana migrasi data dari Excel atau sistem lama?",
+          question: "Bagaimana memindahkan data lama dari Excel ke sistem baru?",
           answer:
-            "Kami membantu pemetaan, pembersihan, dan migrasi data master secara terstruktur serta melakukan uji coba paralel sebelum operasional berpindah penuh.",
+            "Kami bantu rapikan, cek ulang, dan pindahkan data master Anda, lalu jalankan uji coba berdampingan sebelum berpindah penuh.",
         },
         {
-          question: "Apakah tersedia pelatihan tim dan dokumentasi?",
+          question: "Apakah tim kami akan dilatih cara pakainya?",
           answer:
-            "Ya. Setiap implementasi mencakup dokumentasi penggunaan, sesi transfer pengetahuan untuk tim, dan opsi dukungan pemeliharaan sesuai kesepakatan.",
+            "Ya. Setiap proyek sudah termasuk panduan tertulis, sesi pelatihan tim, dan opsi dukungan perawatan setelah sistem jalan.",
         },
       ],
-      interestArea: "Rekayasa Perangkat Lunak & Aplikasi",
+      interestArea: "Pembuatan Software & Aplikasi",
     },
     en: {
-      seoTitle: "Custom Enterprise Operations ERP — Aureon Intelligence Group",
+      seoTitle: "Custom Operations ERP Development | Aureon Intelligence Group",
       seoDescription:
-        "Develop a modular custom ERP uniting procurement, production, inventory, approvals, and finance around how your organization actually operates.",
-      eyebrow: "Enterprise Systems",
+        "Build a modular custom ERP uniting purchasing, production, warehouse, approvals, and finance around how your business actually operates.",
+      eyebrow: "Custom ERP",
       headline: "Custom Operations ERP Built Around Your Workflows",
       directAnswer:
-        "Aureon Intelligence Group builds modular custom ERP platforms aligned with your actual operational processes — uniting procurement, production, inventory, multi-level approvals, invoicing, and reporting in one maintainable system without forcing rigid off-the-shelf workarounds.",
+        "Aureon Intelligence Group builds modular custom ERP software matched to how your company works. Purchasing, production, warehouse stock, approvals, invoicing, and reporting live in one maintainable system without forcing rigid off-the-shelf workarounds.",
       bestFor:
-        "Ideal for growing companies that have outgrown spreadsheets but find rigid off-the-shelf ERP suites costly or poorly matched to operations.",
+        "Ideal for growing companies that have outgrown spreadsheets but find packaged ERP software too rigid or expensive per seat.",
       modules: [
-        "Purchase requests, vendor workflows, and multi-tier management approvals",
-        "Production tracking, job costing, and material consumption control",
-        "Unified warehouse, fulfillment, invoicing, and receivables visibility",
-        "Role-based access controls and full transaction audit history",
-        "Phased modular architecture designed for long-term maintainability",
+        "Purchase requests, vendor tracking, and multi-step manager approvals",
+        "Production tracking, job costs, and raw material usage",
+        "Connected warehouse, shipping, invoicing, and receivables",
+        "Role-based permissions and full transaction history",
+        "Modular rollout so you launch the highest-priority piece first",
       ],
       comparison: [
         {
           aspect: "Workflow Fit",
-          before: "Staff rely on spreadsheet workarounds around rigid generic software",
-          after: "Software reflects your actual approvals, pricing, and operational SOPs",
+          before: "Staff work around rigid software in side spreadsheets",
+          after: "Screens and rules match your real approvals and pricing",
         },
         {
-          aspect: "Cross-Team Alignment",
-          before: "Sales, operations, and finance reconcile conflicting manual files",
-          after: "One unified operational source of truth across departments",
+          aspect: "Team Alignment",
+          before: "Sales, warehouse, and finance reconcile separate files every week",
+          after: "Every department works from the same live numbers",
         },
         {
-          aspect: "Long-Term Control",
-          before: "Escalating per-seat license fees and inflexible vendor roadmaps",
-          after: "Modular roadmap prioritized strictly around your business goals",
+          aspect: "Long-Term Cost",
+          before: "Per-user license fees grow every time you hire",
+          after: "You own the roadmap and expand modules on your schedule",
         },
       ],
       faqs: [
         {
-          question: "Do we need to build every ERP module at once?",
+          question: "Do we need to build every module at once?",
           answer:
-            "No. We recommend phased delivery starting with the highest-friction operational module so adoption stays smooth and measurable.",
+            "No. Launching in phases, starting with your biggest bottleneck, keeps adoption smooth and risk low.",
         },
         {
-          question: "How do you handle data migration from legacy systems or spreadsheets?",
+          question: "How do you move data out of our current spreadsheets?",
           answer:
-            "We map, validate, and test master data migration alongside your team prior to cutover.",
+            "We clean, map, and test your master data migration with your team before switching over.",
         },
         {
-          question: "Is documentation and team onboarding included?",
+          question: "Do you provide training and documentation?",
           answer:
-            "Yes. Every deployment includes operational documentation, knowledge transfer, and agreed post-launch support options.",
+            "Yes. Every rollout includes practical documentation, team onboarding, and optional ongoing support.",
         },
       ],
       interestArea: "Software & Application Engineering",
@@ -470,107 +470,107 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "dashboard-keuangan-bisnis",
     id: {
-      seoTitle: "Dashboard Keuangan, Omzet & Profit Bisnis — Aureon Intelligence Group",
+      seoTitle: "Dashboard Keuangan, Omzet & Profit Bisnis | Aureon Intelligence Group",
       seoDescription:
-        "Ubah data penjualan, kasir, dan biaya operasional yang tersebar menjadi dashboard business intelligence harian yang jelas bagi pemilik bisnis.",
-      eyebrow: "Kecerdasan Data & Analitik",
-      headline: "Dashboard Keuangan, Omzet & Performa Bisnis Real-Time",
+        "Ubah catatan kasir, marketplace, dan biaya operasional yang terpisah menjadi dashboard laporan harian yang mudah dibaca pemilik bisnis.",
+      eyebrow: "Dashboard Keuangan",
+      headline: "Dashboard Omzet, Biaya & Profit Bisnis Harian",
       directAnswer:
-        "Dashboard Business Intelligence dari Aureon Intelligence Group menggabungkan data penjualan, biaya, piutang, dan performa antar cabang ke dalam satu tampilan eksekutif otomatis. Pemilik bisnis dapat memantau omzet, margin, dan arus kas kapan saja tanpa menunggu rekap manual bulanan.",
+        "Aureon Intelligence Group menyatukan data kasir, toko online, biaya operasional, dan pembukuan ke dalam satu dashboard harian yang mudah dibaca. Pemilik bisnis bisa langsung memantau omzet, margin keuntungan, dan arus kas tiap cabang tanpa menunggu rekap akhir bulan.",
       bestFor:
-        "Dirancang untuk business owner, direktur keuangan, dan manajer operasional yang mengelola banyak cabang, produk, atau kanal penjualan.",
+        "Dibuat untuk pemilik bisnis, tim keuangan, dan manajer operasional yang memegang banyak cabang, produk, atau kanal jualan.",
       modules: [
-        "Integrasi otomatis dari POS, marketplace, ERP, dan software akuntansi",
-        "Pemantauan harian omzet, HPP, margin kotor, dan tren arus kas",
-        "Perbandingan performa antar cabang, produk terlaris, dan tim sales",
-        "Peringatan anomali biaya atau penurunan performa secara proaktif",
-        "Pengiriman ringkasan laporan terjadwal otomatis ke pimpinan",
+        "Tarik data otomatis dari kasir (POS), marketplace, ERP, dan pembukuan",
+        "Tampilan harian omzet, modal barang (HPP), margin kotor, dan arus kas",
+        "Perbandingan hasil antar cabang, produk paling laku, dan kinerja sales",
+        "Tanda peringatan otomatis jika biaya melonjak atau penjualan turun tajam",
+        "Ringkasan angka utama yang dikirim terjadwal ke pimpinan",
       ],
       comparison: [
         {
           aspect: "Kecepatan Laporan",
-          before: "Menunggu minggu pertama bulan berikutnya untuk melihat laporan rapi",
-          after: "Data operasional dan penjualan terbarui otomatis setiap hari",
+          before: "Harus menunggu awal bulan depan untuk lihat laporan yang rapi",
+          after: "Angka penjualan dan biaya terbarui otomatis setiap hari",
         },
         {
-          aspect: "Kejelasan Profitabilitas",
-          before: "Omzet terlihat besar tetapi margin bersih per produk/cabang kabur",
-          after: "Rincian kontribusi margin terlihat jelas untuk keputusan harga & biaya",
+          aspect: "Kejelasan Untung-Rugi",
+          before: "Omzet terlihat ramai tapi tidak jelas produk atau cabang mana yang untung",
+          after: "Margin tiap cabang dan kategori produk terlihat jelas untuk atur strategi",
         },
         {
-          aspect: "Beban Kerja Admin",
-          before: "Tim finance menghabiskan berhari-hari menggabungkan file CSV",
-          after: "Pipeline data menyatukan dan menormalisasi angka secara otomatis",
+          aspect: "Kerja Tim Admin",
+          before: "Tim finance habis berhari-hari menggabungkan file CSV dan cek rumus",
+          after: "Sistem menggabungkan data otomatis sehingga tim fokus ke analisa",
         },
       ],
       faqs: [
         {
-          question: "Apakah kami harus mengganti software akuntansi atau kasir yang ada?",
+          question: "Apakah kami harus ganti software kasir atau akuntansi sekarang?",
           answer:
-            "Tidak. Kami membangun jalur integrasi data dari sistem yang sudah Anda pakai agar tim tidak perlu mengubah kebiasaan input harian.",
+            "Tidak perlu. Kami sambungkan jalur datanya dari aplikasi yang sudah Anda pakai supaya tim tidak perlu belajar alat input baru.",
         },
         {
-          question: "Siapa saja yang boleh melihat angka keuangan di dashboard?",
+          question: "Siapa saja yang bisa melihat angka laba bersih di dashboard?",
           answer:
-            "Hak akses diatur per peran — misalnya owner melihat laba bersih keseluruhan, sementara kepala cabang hanya melihat metrik operasional cabangnya.",
+            "Kami atur sesuai jabatan. Owner bisa melihat seluruh laporan keuangan, sedangkan kepala cabang hanya melihat angka operasional cabangnya.",
         },
         {
-          question: "Bisakah laporan dikirim otomatis via email atau WhatsApp setiap pagi?",
+          question: "Bisa kirim ringkasan otomatis lewat email atau WhatsApp tiap pagi?",
           answer:
-            "Ya. Kami dapat menambahkan ringkasan terjadwal otomatis sesuai metrik utama yang ingin Anda pantau setiap hari atau minggu.",
+            "Bisa. Jadwal pengiriman dan metrik yang ingin dipantau setiap pagi atau setiap minggu dapat disesuaikan.",
         },
       ],
-      interestArea: "Kecerdasan Data & Analitik",
+      interestArea: "Dashboard & Analitik Data",
     },
     en: {
-      seoTitle: "Executive Profit & Cashflow BI Dashboard — Aureon Intelligence Group",
+      seoTitle: "Executive Profit & Cashflow Dashboard | Aureon Intelligence Group",
       seoDescription:
-        "Unify scattered POS, ERP, and accounting data into a real-time executive business intelligence dashboard for clear daily decision-making.",
-      eyebrow: "Data Intelligence & Analytics",
-      headline: "Executive Profit, Cashflow & Operations BI Dashboard",
+        "Pull scattered POS, e-commerce, and expense records into one daily business intelligence dashboard built for owners and finance teams.",
+      eyebrow: "Finance BI Dashboard",
+      headline: "Daily Profit, Cashflow & Branch Performance Dashboard",
       directAnswer:
-        "Aureon Intelligence Group turns fragmented sales, POS, expense, and branch records into a unified business intelligence dashboard. Leadership gains dependable daily visibility into revenue, margins, and operational bottlenecks without waiting on manual month-end spreadsheet reconciliation.",
+        "Aureon Intelligence Group combines scattered POS, e-commerce, expense, and accounting data into one clear daily dashboard. Owners and finance teams can track revenue, margins, and branch performance anytime instead of waiting for month-end spreadsheets.",
       bestFor:
-        "Built for executives, business owners, and finance teams overseeing multiple branches, SKUs, or sales channels.",
+        "Built for business owners, directors, and finance teams running multiple branches, product lines, or sales channels.",
       modules: [
-        "Automated data pipelines from POS, e-commerce, ERP, and accounting platforms",
-        "Live tracking of revenue, COGS, gross margin, and cashflow indicators",
-        "Branch-by-branch, product, and sales team performance comparisons",
-        "Proactive alerts for cost anomalies or margin drops",
-        "Scheduled automated executive digests delivered to leadership",
+        "Automated data sync from POS, online stores, ERP, and bookkeeping apps",
+        "Daily views of sales, cost of goods, gross margin, and cashflow",
+        "Side-by-side comparisons across branches, top SKUs, and sales reps",
+        "Alerts when expenses spike or branch sales dip unexpectedly",
+        "Scheduled summary digests delivered to leadership",
       ],
       comparison: [
         {
           aspect: "Reporting Speed",
-          before: "Waiting weeks after month-end for reconciled spreadsheets",
-          after: "Consistent operational and financial metrics updated automatically",
+          before: "Waiting weeks after month-end for reconciled Excel sheets",
+          after: "Clean daily figures updated automatically",
         },
         {
-          aspect: "Margin Clarity",
-          before: "Top-line sales visible, but true profitability by branch remains unclear",
-          after: "Clear visibility into margin drivers for smarter pricing and cost decisions",
+          aspect: "Margin Visibility",
+          before: "Sales look busy, but true profit by branch or item stays fuzzy",
+          after: "Clear margin breakdowns help guide pricing and cost cuts",
         },
         {
-          aspect: "Finance Team Effort",
-          before: "Days spent merging CSV exports and checking formula errors",
-          after: "Automated normalization frees teams for real financial analysis",
+          aspect: "Finance Effort",
+          before: "Days spent merging CSV exports and fixing broken formulas",
+          after: "Automated pipelines let staff focus on decisions, not cleanup",
         },
       ],
       faqs: [
         {
-          question: "Do we need to replace our current accounting or POS software?",
+          question: "Do we have to change our current POS or accounting app?",
           answer:
-            "No. We integrate directly with your existing platforms wherever supported so your team keeps working without disruption.",
+            "No. We pull data from the software you already use wherever integrations are supported.",
         },
         {
-          question: "Can we restrict financial views by role?",
+          question: "Can we hide net profit numbers from branch-level staff?",
           answer:
-            "Yes. Role-based permissions ensure executives see full profitability while branch managers see only their scoped KPIs.",
+            "Yes. Role permissions ensure owners see full financials while branch managers only see their own metrics.",
         },
         {
-          question: "Can automated summary digests be scheduled?",
+          question: "Can daily summaries be sent automatically?",
           answer:
-            "Yes. Scheduled daily or weekly summaries can be delivered automatically to authorized stakeholders.",
+            "Yes. We can schedule daily or weekly recaps straight to authorized stakeholders.",
         },
       ],
       interestArea: "Data Intelligence & Analytics",
@@ -579,107 +579,107 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "ai-dokumen-invoice",
     id: {
-      seoTitle: "AI Pembaca Invoice, PO & Dokumen Bisnis (OCR AI) — Aureon Intelligence Group",
+      seoTitle: "AI Pembaca Invoice, PO & Dokumen Bisnis | Aureon Intelligence Group",
       seoDescription:
-        "Otomatiskan pembacaan PDF invoice, faktur pajak, PO, dan kontrak ke sistem akuntansi atau ERP Anda dengan validasi otomatis tanpa ketik manual.",
-      eyebrow: "Kecerdasan Dokumen (Document AI)",
-      headline: "AI Pembaca Invoice, Purchase Order & Dokumen Bisnis",
+        "Otomatiskan pembacaan PDF invoice, nota, PO, dan kontrak ke sistem akuntansi atau ERP Anda dengan pengecekan angka otomatis tanpa ketik ulang.",
+      eyebrow: "AI Dokumen & Invoice",
+      headline: "AI Pembaca Invoice, PO & Dokumen Transaksi",
       directAnswer:
-        "Sistem Document Intelligence dari Aureon Intelligence Group mengekstrak data penting dari PDF invoice, faktur, surat jalan, purchase order, dan kontrak secara otomatis lalu memvalidasi kesesuaian angkanya sebelum masuk ke sistem akuntansi atau ERP Anda — memangkas waktu input manual dan human error.",
+        "Aureon Intelligence Group membuat sistem pembaca dokumen otomatis yang mengambil data penting dari PDF invoice, faktur, surat jalan, dan PO, mencocokkan angkanya secara otomatis, lalu mengirimkannya ke software pembukuan atau ERP Anda sehingga tim tidak perlu mengetik ulang setiap hari.",
       bestFor:
-        "Sangat bermanfaat bagi tim finance, pengadaan, logistik, dan perusahaan dengan ratusan hingga ribuan dokumen transaksi per bulan.",
+        "Sangat membantu tim finance, pembelian, dan logistik yang menangani ratusan hingga ribuan nota atau invoice setiap bulan.",
       modules: [
-        "Ekstraksi otomatis nomor invoice, vendor, item, pajak, dan total nominal",
-        "Pencocokan otomatis (3-way matching) antara PO, surat jalan, dan invoice",
-        "Antarmuka verifikasi cepat untuk meninjau dokumen dengan tingkat keyakinan rendah",
-        "Ekspor langsung ke ERP, software akuntansi, atau database internal",
-        "Arsip dokumen terindeks yang mudah dicari kembali saat audit",
+        "Pembacaan otomatis nomor invoice, nama vendor, daftar barang, pajak, dan total",
+        "Pencocokan otomatis antara PO, surat jalan, dan tagihan vendor",
+        "Layar cek cepat bagi staf untuk memeriksa dokumen yang tulisannya kurang jelas",
+        "Kirim langsung ke ERP, aplikasi akuntansi, atau database perusahaan",
+        "Arsip digital rapi yang mudah dicari kembali saat pemeriksaan atau audit",
       ],
       comparison: [
         {
-          aspect: "Input Data Transaksi",
-          before: "Staf mengetik ulang baris demi baris dari puluhan PDF setiap hari",
-          after: "Ekstraksi terstruktur dalam hitungan detik dengan cek validasi otomatis",
+          aspect: "Input Data Nota",
+          before: "Staf mengetik ulang baris demi baris dari puluhan PDF tiap hari",
+          after: "Data terbaca rapi dalam hitungan detik dan langsung tervalidasi",
         },
         {
-          aspect: "Risiko Salah Ketik",
-          before: "Kesalahan angka nominal atau nomor PO memicu selisih pembayaran",
-          after: "Validasi silang otomatis menandai ketidaksesuaian sebelum disetujui",
+          aspect: "Salah Ketik Angka",
+          before: "Salah satu digit nominal atau nomor PO bikin tagihan meleset",
+          after: "Pengecekan silang otomatis menandai selisih sebelum dibayar",
         },
         {
-          aspect: "Pencarian Arsip",
-          before: "Dokumen tersebar di email, WhatsApp, dan folder komputer berbeda",
-          after: "Tersimpan terpusat dan langsung bisa dicari berdasarkan vendor/nomor",
+          aspect: "Cari Arsip Lama",
+          before: "File tercecer di email, grup WhatsApp, dan folder komputer staf",
+          after: "Semua dokumen tersimpan terpusat dan mudah dicari lewat nama vendor",
         },
       ],
       faqs: [
         {
-          question: "Apakah tetap akurat jika format invoice setiap vendor berbeda-beda?",
+          question: "Bagaimana kalau bentuk invoice tiap supplier berbeda-beda?",
           answer:
-            "Ya. Pendekatan AI modern mampu membaca tata letak dokumen yang beragam, dan setiap dokumen yang ragu-ragu otomatis ditandai untuk verifikasi cepat oleh staf Anda.",
+            "Sistem dirancang untuk membaca berbagai format dokumen. Jika ada bagian yang buram atau ragu-ragu, sistem menandainya supaya langsung dicek staf Anda.",
         },
         {
-          question: "Apakah hasil pembacaan langsung masuk tanpa dicek?",
+          question: "Apakah angka yang terbaca langsung masuk pembukuan tanpa dicek?",
           answer:
-            "Anda dapat memilih alur verifikasi manusia (human review) sebelum data diposting final ke sistem akuntansi atau ERP agar akurasi tetap terjaga.",
+            "Anda bisa memilih tahap pengecekan cepat oleh tim finance sebelum data disimpan final ke akuntansi atau ERP.",
         },
         {
-          question: "Bagaimana kerahasiaan dokumen keuangan dan kontrak kami dijaga?",
+          question: "Bagaimana keamanan dokumen keuangan dan kontrak kami?",
           answer:
-            "Akses dibatasi berdasarkan peran, pemrosesan mengikuti ruang lingkup proyek yang disepakati, dan kebijakan penyedia AI ditinjau bersama sebelum digunakan.",
+            "Akses dibatasi sesuai jabatan, penyimpanan kredensial terpisah, dan aturan layanan AI pihak ketiga selalu dibahas serta disetujui sebelum dipakai.",
         },
       ],
       interestArea: "AI & Sistem Cerdas",
     },
     en: {
-      seoTitle: "Automated Invoice, PO & Document AI Reader — Aureon Intelligence Group",
+      seoTitle: "AI Invoice, PO & Document Reader | Aureon Intelligence Group",
       seoDescription:
-        "Automate extraction and validation of PDF invoices, purchase orders, receipts, and contracts directly into your ERP or accounting platform.",
-      eyebrow: "Document Intelligence",
-      headline: "AI Invoice, PO & Business Document Processing",
+        "Extract line items from PDF invoices, purchase orders, receipts, and contracts into your ERP or bookkeeping software without manual typing.",
+      eyebrow: "Document AI",
+      headline: "AI Invoice, PO & Business Document Reader",
       directAnswer:
-        "Aureon Intelligence Group builds document intelligence pipelines that extract structured line items from PDF invoices, purchase orders, delivery notes, and contracts, cross-check figures automatically, and route validated records into your ERP or accounting system with minimal manual typing.",
+        "Aureon Intelligence Group builds document reading pipelines that pull vendor details, line items, and totals from PDF invoices, delivery notes, and POs, cross-check the math automatically, and send verified records straight into your ERP or accounting app.",
       bestFor:
-        "Built for finance, procurement, logistics, and operations teams processing high monthly volumes of vendor documents.",
+        "Built for finance, purchasing, and logistics teams handling hundreds or thousands of vendor documents every month.",
       modules: [
-        "Structured extraction of vendor details, line items, taxes, and totals",
-        "Automated cross-checking (PO vs. delivery receipt vs. invoice matching)",
-        "Fast human-review queue for flagged exceptions or low-confidence scans",
-        "Direct API integration into ERP, accounting tools, or internal databases",
-        "Searchable centralized document archive for rapid audit retrieval",
+        "Extracts invoice numbers, vendors, line items, tax, and totals automatically",
+        "Cross-checks POs, delivery receipts, and vendor bills for mismatches",
+        "Quick review screen for blurry scans or flagged edge cases",
+        "Direct sync into your ERP, accounting tool, or internal database",
+        "Searchable central archive ready for audits",
       ],
       comparison: [
         {
-          aspect: "Data Entry Time",
-          before: "Staff manually re-type line items from PDFs and scans every day",
-          after: "Structured extraction completed in seconds with automated validation",
+          aspect: "Manual Entry",
+          before: "Staff re-type line items from PDFs and photos every single day",
+          after: "Fields are captured in seconds with built-in math checks",
         },
         {
-          aspect: "Error Prevention",
-          before: "Manual typos cause billing discrepancies and delayed reconciliations",
-          after: "Cross-check rules flag mismatches before payment approval",
+          aspect: "Billing Mistakes",
+          before: "Typos in amounts or PO numbers lead to payment errors",
+          after: "Automated matching flags discrepancies before approval",
         },
         {
-          aspect: "Audit Readiness",
-          before: "Documents scattered across email attachments and local folders",
-          after: "Centralized, searchable records linked directly to transactions",
+          aspect: "Finding Old Files",
+          before: "Bills sit scattered across email attachments and chat threads",
+          after: "Every document is indexed and searchable by vendor or number",
         },
       ],
       faqs: [
         {
-          question: "Does it work across different vendor invoice layouts?",
+          question: "Does it work when every vendor uses a different invoice layout?",
           answer:
-            "Yes. Modern document intelligence handles diverse vendor templates and flags edge cases for quick human verification.",
+            "Yes. It handles varied layouts and flags anything uncertain for a quick human check.",
         },
         {
-          question: "Can our finance team review extracted figures before posting?",
+          question: "Can our finance team review numbers before they hit accounting?",
           answer:
-            "Yes. We build clean human-in-the-loop approval queues so your team retains final control before ledger posting.",
+            "Yes. We include a clean approval queue so staff keep final say before posting.",
         },
         {
-          question: "How is sensitive financial document privacy protected?",
+          question: "How is sensitive financial document privacy handled?",
           answer:
-            "Access is role-restricted, credentials are isolated, and third-party AI processing terms are explicitly reviewed and agreed upon per project.",
+            "Access is limited by role, credentials stay isolated, and third-party AI processing terms are agreed on before implementation.",
         },
       ],
       interestArea: "AI & Intelligent Systems",
@@ -695,5 +695,5 @@ export function getLocalizedSolution(
   solution: ProgrammaticSolution,
   locale: Locale
 ): LocalizedSolutionContent {
-  return locale === "id" ? solution.id : solution.en;
+  return locale === "en" ? solution.en : solution.id;
 }

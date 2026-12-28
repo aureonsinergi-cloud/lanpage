@@ -4,15 +4,24 @@ export interface NavItem {
   sectionId: string;
 }
 
-export interface EcosystemLayer {
+export interface CoreNode {
   id: string;
   index: string;
+  label: string;
+  category: string;
   title: string;
-  shortLabel: string;
-  role: string;
-  summary: string;
-  signals: string[];
-  connectedTo: string;
+  caption: string;
+  outputLabel: string;
+  interestArea: string;
+  accent: string;
+}
+
+export interface MarqueeProduct {
+  id: string;
+  title: string;
+  benefit: string;
+  tag: string;
+  interestArea: string;
   icon: IconName;
 }
 
@@ -128,13 +137,6 @@ export type IconName =
 export const SITE_CONFIG = {
   brandName: "Aureon Intelligence Group",
   shortName: "Aureon",
-  tagline: "Intelligence. Strategy. Transformation.",
-  supportingStatement:
-    "We help businesses think smarter, operate better, and grow through intelligent systems.",
-  philosophy:
-    "Technology should solve real problems, not create more complexity.",
-  footerStatement:
-    "Building intelligent businesses through thoughtful strategy and technology.",
   siteUrl: (import.meta.env.PUBLIC_SITE_URL || "https://aureonsinergi.com").replace(/\/+$/, ""),
   googleSiteVerification: "OLlgYt05cFgHNKB-ZiDFyFQsoMSVWJqHe5PDE7dlFhI",
   contactEmail:
@@ -144,8 +146,6 @@ export const SITE_CONFIG = {
     `https://formsubmit.co/ajax/${import.meta.env.PUBLIC_CONTACT_EMAIL || "aureonsinergi@gmail.com"}`,
   linkedinUrl: import.meta.env.PUBLIC_LINKEDIN_URL || "",
   instagramUrl: import.meta.env.PUBLIC_INSTAGRAM_URL || "",
-  locationPlaceholder: "International Remote & On-Site Engagements",
-  availabilityPlaceholder: "Monday – Friday · Structured Discovery Calls",
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
@@ -157,37 +157,15 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "About", href: "#why-aureon", sectionId: "why-aureon" },
 ];
 
-export interface CoreNode {
-  id: string;
-  index: string;
-  label: string;
-  category: string;
-  title: string;
-  caption: string;
-  outputLabel: string;
-  interestArea: string;
-  accent: string;
-}
-
-export interface MarqueeProduct {
-  id: string;
-  title: string;
-  benefit: string;
-  tag: string;
-  interestArea: string;
-  icon: IconName;
-}
-
 export const HERO_CORE_NODES: CoreNode[] = [
   {
     id: "ai-whatsapp-cs",
     index: "01",
     label: "AI WhatsApp CS",
-    category: "Customer AI",
-    title: "AI WhatsApp Customer & Sales Desk",
-    caption:
-      "Answers customer questions, qualifies incoming leads, and sends follow-ups automatically 24/7.",
-    outputLabel: "AI Agent · CRM Sync",
+    category: "Customer Support",
+    title: "24/7 AI WhatsApp Customer & Sales Desk",
+    caption: "Replies to common questions, filters leads, and sends follow-ups automatically.",
+    outputLabel: "AI Assistant · CRM Sync",
     interestArea: "AI & Intelligent Systems",
     accent: "#267DFF",
   },
@@ -195,10 +173,9 @@ export const HERO_CORE_NODES: CoreNode[] = [
     id: "inventory-system",
     index: "02",
     label: "Inventory & Stock",
-    category: "Operations",
-    title: "Real-Time Inventory & Warehouse",
-    caption:
-      "Track live stock across branches, trigger low-stock alerts, and automate purchasing approvals.",
+    category: "Warehouse",
+    title: "Live Inventory & Warehouse System",
+    caption: "Tracks stock across branches, flags low items early, and logs every transfer.",
     outputLabel: "Live Stock · Alerts",
     interestArea: "Software & Application Engineering",
     accent: "#145DA0",
@@ -207,11 +184,10 @@ export const HERO_CORE_NODES: CoreNode[] = [
     id: "social-media-ai",
     index: "03",
     label: "Social Media AI",
-    category: "Growth Automation",
+    category: "Marketing",
     title: "AI Social Media Automation",
-    caption:
-      "Automate topic research, content scheduling, captions, and consistent multi-channel publishing.",
-    outputLabel: "Content Pipeline · Auto-Post",
+    caption: "Drafts posts in your tone, routes them for approval, and schedules publishing.",
+    outputLabel: "Content Queue · Auto-Post",
     interestArea: "Business Process Automation",
     accent: "#267DFF",
   },
@@ -219,10 +195,9 @@ export const HERO_CORE_NODES: CoreNode[] = [
     id: "crm-pipeline",
     index: "04",
     label: "CRM & Sales",
-    category: "Revenue Ops",
+    category: "Sales Ops",
     title: "Lead & Sales Pipeline System",
-    caption:
-      "Capture every inquiry automatically, monitor sales follow-ups, and prevent warm leads from slipping.",
+    caption: "Saves every new inquiry and tracks follow-ups so warm leads do not go cold.",
     outputLabel: "Pipeline · Follow-Up",
     interestArea: "Business Process Automation",
     accent: "#145DA0",
@@ -231,11 +206,10 @@ export const HERO_CORE_NODES: CoreNode[] = [
     id: "finance-dashboard",
     index: "05",
     label: "Finance BI",
-    category: "Data Intelligence",
-    title: "Executive Profit & Cashflow BI",
-    caption:
-      "Combine sales, expenses, and branch performance into one clear daily dashboard for owners.",
-    outputLabel: "Live KPI · Auto-Report",
+    category: "Reporting",
+    title: "Daily Profit & Cashflow Dashboard",
+    caption: "Pulls sales, costs, and branch numbers into one screen owners can check daily.",
+    outputLabel: "Daily KPIs · Auto-Report",
     interestArea: "Data Intelligence & Analytics",
     accent: "#267DFF",
   },
@@ -243,10 +217,9 @@ export const HERO_CORE_NODES: CoreNode[] = [
     id: "document-ai",
     index: "06",
     label: "Document AI",
-    category: "Applied AI",
-    title: "Invoice, PO & Contract AI Reader",
-    caption:
-      "Extract structured data from PDFs, receipts, and contracts directly into your systems without typing.",
+    category: "Admin AI",
+    title: "Invoice, PO & Contract Reader",
+    caption: "Pulls line items from PDFs and receipts into your software without manual typing.",
     outputLabel: "OCR · Validation",
     interestArea: "AI & Intelligent Systems",
     accent: "#145DA0",
@@ -255,10 +228,9 @@ export const HERO_CORE_NODES: CoreNode[] = [
     id: "erp-operations",
     index: "07",
     label: "Custom ERP",
-    category: "Core Systems",
-    title: "Unified Business Operations ERP",
-    caption:
-      "Connect purchasing, production, inventory, approvals, and finance around how your company works.",
+    category: "Core Ops",
+    title: "Custom Operations ERP",
+    caption: "Brings purchasing, production, stock, approvals, and finance into one place.",
     outputLabel: "Web App · Role Access",
     interestArea: "Software & Application Engineering",
     accent: "#267DFF",
@@ -267,10 +239,9 @@ export const HERO_CORE_NODES: CoreNode[] = [
     id: "api-integration",
     index: "08",
     label: "System Sync",
-    category: "Infrastructure",
-    title: "Marketplace, ERP & Tool Integration",
-    caption:
-      "Bridge your existing POS, accounting, e-commerce, and spreadsheets so data stays accurate everywhere.",
+    category: "Integration",
+    title: "POS, Marketplace & Accounting Sync",
+    caption: "Connects the tools you already use so numbers match without copy-pasting.",
     outputLabel: "API Bridge · Cloud",
     interestArea: "Digital Infrastructure & Integration",
     accent: "#145DA0",
@@ -280,8 +251,8 @@ export const HERO_CORE_NODES: CoreNode[] = [
 export const HERO_MARQUEE_ROW_1: MarqueeProduct[] = [
   {
     id: "social-ai",
-    title: "AI Automation Social Media",
-    benefit: "Content drafting, scheduling & auto-posting without manual bottlenecks",
+    title: "AI Social Media Automation",
+    benefit: "Drafts posts, tracks approvals, and publishes on schedule",
     tag: "Marketing AI",
     interestArea: "Business Process Automation",
     icon: "sparkles",
@@ -289,7 +260,7 @@ export const HERO_MARQUEE_ROW_1: MarqueeProduct[] = [
   {
     id: "wa-ai-cs",
     title: "24/7 AI WhatsApp CS & Sales",
-    benefit: "Instant replies, lead qualification & automatic handoff to your team",
+    benefit: "Replies fast, qualifies leads, and hands tough cases to staff",
     tag: "Customer AI",
     interestArea: "AI & Intelligent Systems",
     icon: "bot",
@@ -297,7 +268,7 @@ export const HERO_MARQUEE_ROW_1: MarqueeProduct[] = [
   {
     id: "doc-ai",
     title: "Invoice & Document AI Reader",
-    benefit: "Read POs, receipts & contracts into your database with zero re-typing",
+    benefit: "Reads PDFs, receipts, and POs into your system without retyping",
     tag: "Document AI",
     interestArea: "AI & Intelligent Systems",
     icon: "clipboard-list",
@@ -305,15 +276,15 @@ export const HERO_MARQUEE_ROW_1: MarqueeProduct[] = [
   {
     id: "internal-ai",
     title: "Internal Company AI Assistant",
-    benefit: "Ask SOPs, pricing, or operational data safely with role-based access",
+    benefit: "Answers staff questions on SOPs, pricing, and policies by role",
     tag: "Knowledge AI",
     interestArea: "AI & Intelligent Systems",
     icon: "cpu",
   },
   {
     id: "crm-leads",
-    title: "CRM & Lead Follow-Up System",
-    benefit: "Track every prospect, sales rep activity & closing progress in one place",
+    title: "CRM & Sales Follow-Up",
+    benefit: "Tracks every lead, sales rep update, and pending quote in one view",
     tag: "Sales Ops",
     interestArea: "Business Process Automation",
     icon: "target",
@@ -321,23 +292,23 @@ export const HERO_MARQUEE_ROW_1: MarqueeProduct[] = [
   {
     id: "auto-report",
     title: "Automated Daily & Monthly Reports",
-    benefit: "Receive clean sales & operations summaries on schedule without Excel",
+    benefit: "Sends clean sales and cost summaries without manual Excel work",
     tag: "Reporting",
     interestArea: "Data Intelligence & Analytics",
     icon: "bar-chart",
   },
   {
     id: "booking-sys",
-    title: "Automated Booking & Scheduling",
-    benefit: "Self-service reservations, calendar sync & automated customer reminders",
+    title: "Booking & Scheduling System",
+    benefit: "Handles customer bookings, calendar sync, and WhatsApp reminders",
     tag: "Service Ops",
     interestArea: "Software & Application Engineering",
     icon: "workflow",
   },
   {
     id: "b2b-portal",
-    title: "Client & B2B Ordering Portal",
-    benefit: "Let distributors & clients place orders, track delivery & view invoices",
+    title: "Client & Distributor Portal",
+    benefit: "Lets B2B buyers place orders, check shipping, and download invoices",
     tag: "Web Portal",
     interestArea: "Software & Application Engineering",
     icon: "briefcase",
@@ -348,15 +319,15 @@ export const HERO_MARQUEE_ROW_2: MarqueeProduct[] = [
   {
     id: "inventory-mgmt",
     title: "Inventory & Warehouse System",
-    benefit: "Live stock tracking, low-stock alerts & multi-warehouse transfers",
-    tag: "Operations",
+    benefit: "Live stock counts, low-stock alerts, and branch-to-branch transfers",
+    tag: "Warehouse",
     interestArea: "Software & Application Engineering",
     icon: "blocks",
   },
   {
     id: "finance-bi",
-    title: "Executive Profit & Cashflow Dashboard",
-    benefit: "Monitor revenue, margins & branch performance clearly at a glance",
+    title: "Profit & Cashflow Dashboard",
+    benefit: "See sales, margins, and branch numbers clearly every morning",
     tag: "Analytics",
     interestArea: "Data Intelligence & Analytics",
     icon: "trending-up",
@@ -364,151 +335,88 @@ export const HERO_MARQUEE_ROW_2: MarqueeProduct[] = [
   {
     id: "custom-erp",
     title: "Custom Company ERP",
-    benefit: "Purchasing, production, stock & finance built around your actual SOPs",
-    tag: "Enterprise App",
+    benefit: "Purchasing, production, stock, and finance matched to your SOPs",
+    tag: "Core App",
     interestArea: "Software & Application Engineering",
     icon: "layers",
   },
   {
     id: "pos-multibranch",
     title: "Multi-Branch POS & Cashier Sync",
-    benefit: "Sync outlet sales, stock deductions & daily closing automatically",
+    benefit: "Updates stock and daily closing totals as soon as outlets sell",
     tag: "Retail & F&B",
     interestArea: "Software & Application Engineering",
     icon: "sliders",
   },
   {
     id: "hris-payroll",
-    title: "HRIS, Attendance & Payroll Automation",
-    benefit: "Streamline shifts, leave approvals, overtime & monthly payroll prep",
+    title: "HRIS, Attendance & Payroll",
+    benefit: "Simplifies shifts, leave requests, overtime, and monthly payroll",
     tag: "People Ops",
     interestArea: "Business Process Automation",
     icon: "check-circle",
   },
   {
     id: "approval-flow",
-    title: "Procurement & Approval Workflows",
-    benefit: "Digital purchase requests, budget checks & auditable manager sign-offs",
-    tag: "Governance",
+    title: "Purchase & Approval Workflows",
+    benefit: "Digital purchase requests, budget checks, and clear manager sign-off",
+    tag: "Operations",
     interestArea: "Business Process Automation",
     icon: "git-branch",
   },
   {
     id: "marketplace-sync",
-    title: "Marketplace & Accounting Integration",
-    benefit: "Connect Shopee, Tokopedia, ERP & accounting software seamlessly",
-    tag: "API Bridge",
+    title: "Marketplace & Accounting Sync",
+    benefit: "Connects online stores, warehouse stock, and bookkeeping tools",
+    tag: "API Sync",
     interestArea: "Digital Infrastructure & Integration",
     icon: "link",
   },
   {
     id: "custom-webapp",
-    title: "Custom Internal Business Web App",
-    benefit: "Replace scattered spreadsheets with fast, secure software your team loves",
+    title: "Custom Internal Web App",
+    benefit: "Replaces messy spreadsheets with fast software built for your team",
     tag: "Custom Dev",
     interestArea: "Software & Application Engineering",
     icon: "code",
   },
 ];
 
-export const HERO_ECOSYSTEM_LAYERS: EcosystemLayer[] = [
-  {
-    id: "business-intelligence",
-    index: "01",
-    title: "Business Intelligence",
-    shortLabel: "Decision Context",
-    role: "Operational Clarity Layer",
-    summary:
-      "Unifies leadership visibility across operations, finance, and delivery without waiting on manual spreadsheet reconciliation.",
-    signals: ["Unified KPI definitions", "Operational bottleneck view", "Executive reporting cadence"],
-    connectedTo: "Feeds Strategic Priorities & Data Insights",
-    icon: "bar-chart",
-  },
-  {
-    id: "ai-automation",
-    index: "02",
-    title: "AI Automation",
-    shortLabel: "Intelligent Execution",
-    role: "Assisted Reasoning & Routing",
-    summary:
-      "Applies structured AI workflows to document processing, internal knowledge retrieval, and triage with defined human oversight.",
-    signals: ["Document extraction & routing", "Scoped knowledge retrieval", "Approval guardrails"],
-    connectedTo: "Executes inside Operational Workflows",
-    icon: "cpu",
-  },
-  {
-    id: "operational-workflows",
-    index: "03",
-    title: "Operational Workflows",
-    shortLabel: "Process Continuity",
-    role: "Cross-Team Orchestration",
-    summary:
-      "Replaces scattered handoffs and repetitive administrative steps with clear, auditable processes aligned to how teams work.",
-    signals: ["Structured handoffs", "Exception escalation", "Reduced manual re-entry"],
-    connectedTo: "Orchestrates Integrated Systems",
-    icon: "workflow",
-  },
-  {
-    id: "data-insights",
-    index: "04",
-    title: "Data Insights",
-    shortLabel: "Reliable Information",
-    role: "Structured Data Layer",
-    summary:
-      "Connects fragmented sources into a dependable reporting foundation so teams review consistent figures instead of conflicting exports.",
-    signals: ["Cross-system normalization", "Automated refresh pipelines", "Traceable source records"],
-    connectedTo: "Informs Business Intelligence",
-    icon: "database",
-  },
-  {
-    id: "integrated-systems",
-    index: "05",
-    title: "Integrated Systems",
-    shortLabel: "Connected Infrastructure",
-    role: "API & Platform Foundation",
-    summary:
-      "Bridges existing ERP, CRM, internal software, and cloud infrastructure with controlled permissions and maintainable architecture.",
-    signals: ["Controlled API bridges", "Legacy modernization paths", "Role-based access boundaries"],
-    connectedTo: "Supports All Operational Layers",
-    icon: "network",
-  },
-];
-
 export const PROBLEM_CARDS: ProblemCard[] = [
   {
     number: "01",
-    title: "Operational Complexity",
+    title: "Too Much Manual Work",
     description:
-      "Too many manual processes, repetitive tasks, and disconnected workflows slow your team down.",
+      "Repetitive admin tasks and messy handoffs slow your team down every week.",
     operationalImpact:
-      "Skilled staff spend hours coordinating routine handoffs instead of solving higher-value work.",
+      "Capable staff spend hours chasing routine updates instead of focusing on customers and growth.",
     icon: "sliders",
   },
   {
     number: "02",
-    title: "Disconnected Systems",
+    title: "Tools That Do Not Talk",
     description:
-      "Your business data lives in different platforms, making it difficult to see the full picture.",
+      "Your business data sits in separate apps, spreadsheets, and chat threads.",
     operationalImpact:
-      "Information is re-entered across tools, increasing inconsistency, delays, and avoidable errors.",
+      "People copy the same numbers from one place to another, causing delays and avoidable mistakes.",
     icon: "puzzle",
   },
   {
     number: "03",
-    title: "Limited Business Visibility",
+    title: "Blind Spots in Performance",
     description:
-      "Without reliable information, understanding performance and making decisions becomes harder.",
+      "When numbers are late or scattered, deciding what to fix or fund gets much harder.",
     operationalImpact:
-      "Leadership relies on delayed snapshots rather than timely, trustworthy operational context.",
+      "Owners end up relying on last month's recap instead of seeing what is happening right now.",
     icon: "eye-off",
   },
   {
     number: "04",
-    title: "Technology Without Direction",
+    title: "Software Without a Clear Plan",
     description:
-      "New tools alone do not guarantee better results. Without a clear strategy, technology can add complexity instead of removing it.",
+      "Buying new tools does not fix a broken process. Without a clear plan, extra software adds more friction.",
     operationalImpact:
-      "Software licenses and disconnected pilots accumulate without improving day-to-day execution.",
+      "Monthly subscriptions pile up while daily work stays just as slow.",
     icon: "signpost",
   },
 ];
@@ -516,40 +424,40 @@ export const PROBLEM_CARDS: ProblemCard[] = [
 export const APPROACH_PILLARS: ApproachPillar[] = [
   {
     number: "01",
-    title: "Business Intelligence",
-    lead: "Understand the business before changing it.",
+    title: "Understand the Business",
+    lead: "Look closely before changing anything.",
     description:
-      "We study operational workflows, business objectives, bottlenecks, and opportunities to identify where technology can create real value.",
+      "We map how your team actually works today, where bottlenecks sit, and which fixes will save real time or money.",
     focus: [
-      "Workflow & bottleneck discovery",
-      "Stakeholder & operational mapping",
-      "Value-first opportunity framing",
+      "Audit daily workflows and bottlenecks",
+      "Talk with the staff who run the process",
+      "Prioritize fixes with clear business payback",
     ],
     icon: "search",
   },
   {
     number: "02",
-    title: "Intelligent Strategy",
-    lead: "Design the right solution.",
+    title: "Design the Right Plan",
+    lead: "Pick practical tools, not hype.",
     description:
-      "We translate business requirements into practical transformation strategies, system architecture, automation opportunities, and implementation roadmaps.",
+      "We turn what we find into a clear plan: what to keep, what to connect, what to automate, and what order to build it in.",
     focus: [
-      "Solution & system architecture",
-      "Prioritized automation scope",
-      "Realistic implementation roadmap",
+      "Practical system architecture",
+      "Focused automation scope",
+      "Step-by-step rollout plan",
     ],
     icon: "drafting-compass",
   },
   {
     number: "03",
-    title: "Technology Execution",
-    lead: "Build, integrate, and improve.",
+    title: "Build & Hand Over Cleanly",
+    lead: "Ship working systems your team can run.",
     description:
-      "We develop and implement software, AI-powered workflows, integrations, and digital infrastructure that support real business operations.",
+      "We build the software, AI workflows, and integrations, test them with real cases, and support your team through launch.",
     focus: [
-      "Custom systems & integrations",
-      "Controlled AI implementation",
-      "Documentation & ongoing refinement",
+      "Custom apps and API connections",
+      "Controlled AI with human review",
+      "Clear documentation and handover",
     ],
     icon: "wrench",
   },
@@ -560,90 +468,90 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: "consulting",
     title: "Business & Technology Consulting",
     summary:
-      "We help organizations understand their challenges, evaluate opportunities, and define technology strategies that support their business objectives.",
+      "Pinpoint where daily operations slow down and decide which technology investments are actually worth making.",
     services: [
-      "Business process assessment",
-      "Technology consulting",
-      "Digital transformation strategy",
-      "Operational improvement",
+      "Business process review",
+      "Technology and vendor advice",
+      "Practical digital roadmap",
+      "Operational workflow improvement",
       "System requirements and architecture planning",
     ],
-    accentLabel: "Advisory & Architecture",
+    accentLabel: "Advisory",
     icon: "briefcase",
   },
   {
     id: "ai-systems",
     title: "AI & Intelligent Systems",
     summary:
-      "We design and implement practical AI capabilities that help teams work with information, make decisions, and handle complex tasks more effectively.",
+      "Practical AI tools that help staff search internal files, process documents, and handle routine inquiries with human oversight.",
     services: [
-      "AI agents and intelligent assistants",
-      "AI-powered business workflows",
-      "Knowledge-based systems",
-      "Document intelligence",
-      "AI integration with existing applications",
+      "AI assistants for staff and customers",
+      "AI-assisted business workflows",
+      "Internal company knowledge search",
+      "Invoice and document reading (OCR)",
+      "Adding AI into existing software",
     ],
-    accentLabel: "Applied Intelligence",
+    accentLabel: "Applied AI",
     icon: "cpu",
   },
   {
     id: "process-automation",
     title: "Business Process Automation",
     summary:
-      "We reduce repetitive work by connecting systems, automating workflows, and improving how information moves across an organization.",
+      "Cut out repetitive copy-pasting by connecting your apps and automating routine approvals, alerts, and reports.",
     services: [
-      "Workflow automation",
-      "API integrations",
-      "Cross-platform automation",
-      "Automated reporting",
-      "Lead and customer workflow automation",
+      "Internal workflow automation",
+      "API connections between tools",
+      "Cross-platform data sync",
+      "Scheduled sales and finance reports",
+      "Lead capture and follow-up automation",
     ],
-    accentLabel: "Operational Flow",
+    accentLabel: "Automation",
     icon: "workflow",
   },
   {
     id: "software-engineering",
     title: "Software & Application Engineering",
     summary:
-      "We build software around the way businesses actually operate.",
+      "Custom web applications and internal platforms shaped around how your company actually operates.",
     services: [
-      "Custom business applications",
-      "Enterprise systems",
-      "Web applications",
-      "Internal management platforms",
-      "System modernization",
+      "Custom business web apps",
+      "Operations and ERP systems",
+      "Client and distributor portals",
+      "Internal management dashboards",
+      "Upgrading older software",
     ],
-    accentLabel: "Custom Engineering",
+    accentLabel: "Engineering",
     icon: "code",
   },
   {
     id: "data-intelligence",
     title: "Data Intelligence & Analytics",
     summary:
-      "We turn scattered business information into useful insights that support better decisions.",
+      "Bring scattered sales, inventory, and cost records together so managers can read accurate numbers in minutes.",
     services: [
-      "Business intelligence dashboards",
-      "Data integration",
-      "Reporting automation",
-      "Operational analytics",
-      "Data-driven decision support",
+      "Executive BI dashboards",
+      "Combining data from multiple apps",
+      "Automated daily and weekly recaps",
+      "Branch and product performance tracking",
+      "Clean data foundations for reporting",
     ],
-    accentLabel: "Decision Clarity",
+    accentLabel: "Analytics",
     icon: "bar-chart",
   },
   {
     id: "digital-infrastructure",
     title: "Digital Infrastructure & Integration",
     summary:
-      "We help organizations establish reliable technical foundations and connect the systems they depend on.",
+      "Keep servers, databases, and third-party connections stable, secure, and ready as your transaction volume grows.",
     services: [
-      "Cloud infrastructure",
-      "Server and database architecture",
-      "System integrations",
-      "Deployment and infrastructure automation",
-      "Technical optimization and maintenance",
+      "Cloud server setup",
+      "Database structure and tuning",
+      "System and ERP integrations",
+      "Automated deployment and backups",
+      "Ongoing monitoring and maintenance",
     ],
-    accentLabel: "Technical Foundations",
+    accentLabel: "Infrastructure",
     icon: "server",
   },
 ];
@@ -651,62 +559,62 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 export const SOLUTION_SCENARIOS: SolutionScenario[] = [
   {
     id: "smarter-operations",
-    title: "Smarter Operations",
+    title: "Cut Repetitive Admin Work",
     context:
-      "For businesses that spend too much time handling repetitive administrative work.",
+      "When your team loses hours every week to manual data entry, follow-ups, and chasing approvals.",
     solutions: [
       "Automated workflows",
       "Internal AI assistants",
-      "Approval automation",
-      "Cross-platform integrations",
+      "Digital approvals",
+      "Cross-app sync",
     ],
     outcomeNote:
-      "Removes manual coordination overhead while preserving clear human accountability.",
+      "Removes busywork while keeping clear human sign-off on important steps.",
     icon: "workflow",
   },
   {
     id: "better-decisions",
-    title: "Better Business Decisions",
+    title: "See Real Numbers Faster",
     context:
-      "For organizations that need better visibility into their performance.",
+      "When getting a clear picture of revenue, costs, or stock requires merging spreadsheets for days.",
     solutions: [
-      "Business intelligence dashboards",
+      "Live BI dashboards",
       "Centralized reporting",
-      "Data analysis",
-      "AI-assisted insights",
+      "Branch & product analysis",
+      "Automated daily recaps",
     ],
     outcomeNote:
-      "Replaces fragmented spreadsheets with consistent operational reporting.",
+      "Replaces conflicting Excel files with one dependable reporting view.",
     icon: "trending-up",
   },
   {
     id: "connected-systems",
-    title: "Connected Business Systems",
+    title: "Connect Separate Systems",
     context:
-      "For businesses operating with disconnected applications and fragmented data.",
+      "When sales, warehouse, and accounting use different apps that never share data automatically.",
     solutions: [
       "API integrations",
-      "Custom enterprise applications",
-      "Centralized data architecture",
-      "System modernization",
+      "Custom internal apps",
+      "Shared data store",
+      "Legacy system upgrades",
     ],
     outcomeNote:
-      "Creates reliable continuity across the platforms your teams already rely on.",
+      "Keeps your existing platforms working together instead of forcing a full rebuild.",
     icon: "link",
   },
   {
     id: "scalable-infrastructure",
-    title: "Scalable Digital Infrastructure",
+    title: "Prepare for Higher Volume",
     context:
-      "For growing organizations that need stronger technical foundations.",
+      "When growing orders, staff, or branches start exposing slow databases and fragile setups.",
     solutions: [
       "Cloud architecture",
-      "Database optimization",
-      "Infrastructure automation",
-      "Deployment and monitoring systems",
+      "Database tuning",
+      "Automated deployment",
+      "Monitoring & backups",
     ],
     outcomeNote:
-      "Establishes dependable performance, maintainability, and operational readiness.",
+      "Keeps daily operations fast and dependable as the business expands.",
     icon: "cloud",
   },
 ];
@@ -717,11 +625,11 @@ export const PROCESS_STAGES: ProcessStage[] = [
     number: "01",
     title: "Discovery",
     description:
-      "We start by understanding your business, objectives, existing systems, and operational challenges.",
+      "First, we sit down to learn how your business runs, which tools you use today, and what is slowing the team down.",
     outputs: [
-      "Business requirements",
-      "Initial problem assessment",
-      "Project objectives",
+      "Clear business requirements",
+      "Initial bottleneck summary",
+      "Agreed project goals",
     ],
     icon: "clipboard-list",
   },
@@ -730,53 +638,53 @@ export const PROCESS_STAGES: ProcessStage[] = [
     number: "02",
     title: "Analysis",
     description:
-      "We evaluate workflows, technical environments, risks, and opportunities.",
+      "Next, we inspect your workflows, technical setup, risks, and where improvements will pay off fastest.",
     outputs: [
-      "Process analysis",
-      "Technical assessment",
-      "Identified improvement opportunities",
+      "Workflow map",
+      "Technical review",
+      "Ranked list of improvements",
     ],
     icon: "microscope",
   },
   {
     stage: "Stage 03",
     number: "03",
-    title: "Strategy & Design",
+    title: "Plan & Design",
     description:
-      "We develop a solution that fits the business, including architecture, scope, priorities, and implementation planning.",
+      "Before writing code, we lay out the solution structure, priorities, timeline, and exact scope.",
     outputs: [
       "Proposed solution",
       "System architecture",
-      "Project roadmap",
-      "Scope and deliverables",
+      "Rollout schedule",
+      "Clear scope and outputs",
     ],
     icon: "map",
   },
   {
     stage: "Stage 04",
     number: "04",
-    title: "Development & Integration",
+    title: "Build & Connect",
     description:
-      "We build, configure, integrate, and test the proposed solution.",
+      "Our engineers build the application, set up automations, link your existing tools, and test against real scenarios.",
     outputs: [
-      "Developed systems",
-      "Configured automation",
-      "Integrated services",
-      "Testing and validation",
+      "Working software",
+      "Configured workflows",
+      "Connected APIs",
+      "Test validation",
     ],
     icon: "blocks",
   },
   {
     stage: "Stage 05",
     number: "05",
-    title: "Deployment & Improvement",
+    title: "Launch & Support",
     description:
-      "We deploy the solution, document its operation, support the transition, and identify opportunities for continuous improvement.",
+      "Once live, we hand over clear documentation, train your team, and agree on how ongoing support will work.",
     outputs: [
-      "Deployment",
-      "Documentation",
-      "Knowledge transfer",
-      "Agreed support and maintenance arrangements",
+      "Production launch",
+      "User and tech docs",
+      "Team onboarding",
+      "Agreed support plan",
     ],
     icon: "rocket",
   },
@@ -786,54 +694,54 @@ export const SECURITY_PRINCIPLES: SecurityPrinciple[] = [
   {
     title: "Data Privacy & Confidentiality",
     paragraphs: [
-      "Business information should only be collected and processed when required for the agreed project scope.",
-      "Access to client information must be limited to authorized personnel and handled according to agreed confidentiality requirements.",
+      "We only ask for and process business data needed for the agreed project scope.",
+      "Only authorized people on the project can access client information, following the confidentiality terms we agree on.",
     ],
     icon: "lock",
   },
   {
     title: "Access Control",
     paragraphs: [
-      "Use role-based access control and the principle of least privilege wherever supported.",
-      "People and systems should only have the access necessary to perform their responsibilities.",
+      "Wherever the platform supports it, we set up role-based access and least-privilege permissions.",
+      "Staff and connected services only get access to what they need for their job.",
     ],
     icon: "key-round",
   },
   {
-    title: "Secure Integrations",
+    title: "Safe Integrations",
     paragraphs: [
-      "Third-party integrations and APIs must be designed with careful credential handling, controlled permissions, and secure communication.",
-      "Sensitive credentials should not be exposed in frontend code or public repositories.",
+      "We connect third-party APIs with scoped permissions, encrypted transport, and proper credential storage.",
+      "API keys and secrets stay out of frontend code and public repositories.",
     ],
     icon: "plug-zap",
   },
   {
     title: "Infrastructure Security",
     paragraphs: [
-      "Infrastructure should be configured with appropriate access restrictions, secure deployment practices, and monitoring based on project requirements.",
+      "Servers and databases are configured with sensible access limits, clean deployment steps, and monitoring matched to the project.",
     ],
     icon: "server-cog",
   },
   {
-    title: "Responsible AI Implementation",
+    title: "Responsible AI Use",
     paragraphs: [
-      "AI solutions should be designed with attention to data privacy, permission boundaries, output validation, and human oversight for sensitive decisions.",
-      "Client data must not be assumed to be used for model training. Data processing and third-party AI provider policies must be reviewed and agreed upon for each implementation.",
+      "AI features are built with clear data boundaries, output checks, and human review before sensitive decisions go through.",
+      "We do not assume client data can be used to train AI models. Data handling and third-party AI provider terms are reviewed and agreed on before launch.",
     ],
     icon: "bot",
   },
   {
-    title: "Testing & Continuous Improvement",
+    title: "Testing & Maintenance",
     paragraphs: [
-      "Security and reliability should be considered throughout development, testing, deployment, and maintenance.",
+      "We check security and reliability during development, testing, launch, and maintenance.",
     ],
     checklist: [
       "Input validation",
-      "Authentication and authorization",
-      "Dependency review",
-      "Logging and monitoring",
-      "Backup and recovery planning",
-      "Vulnerability assessment",
+      "Login and role checks",
+      "Package and library review",
+      "Activity logs and alerts",
+      "Backup and recovery plans",
+      "Basic vulnerability checks",
     ],
     icon: "shield",
   },
@@ -842,30 +750,30 @@ export const SECURITY_PRINCIPLES: SecurityPrinciple[] = [
 export const DIFFERENTIATORS: Differentiator[] = [
   {
     number: "01",
-    title: "Business-First Thinking",
+    title: "Business Problems Come First",
     description:
-      "We begin with business objectives and operational challenges before recommending technology.",
+      "We look at your goals and daily friction before suggesting any tool or AI model.",
     icon: "target",
   },
   {
     number: "02",
-    title: "Strategy Meets Execution",
+    title: "We Build What We Plan",
     description:
-      "We do not stop at recommendations. We help turn plans into working systems.",
+      "You do not get handed a slide deck and left alone. We stay through coding, integration, and launch.",
     icon: "compass",
   },
   {
     number: "03",
-    title: "Built Around Your Needs",
+    title: "Shaped Around Your Team",
     description:
-      "Every business is different. Solutions should reflect the organization's processes, scale, and priorities.",
+      "No two businesses run the exact same way. Software should fit your staff, scale, and budget.",
     icon: "layers",
   },
   {
     number: "04",
-    title: "Designed for Long-Term Value",
+    title: "Easy to Run Long Term",
     description:
-      "We consider maintainability, scalability, integration, and the people who will use the systems.",
+      "We write clean, maintainable systems your team can actually use without needing constant hand-holding.",
     icon: "check-circle",
   },
 ];
@@ -874,37 +782,37 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What kind of businesses does Aureon work with?",
     answer:
-      "We work with organizations that want to improve their operations, adopt useful technology, automate repetitive work, or build better digital systems. The right engagement depends on the business needs and project scope.",
+      "We work with companies that want to tidy up daily operations, cut repetitive manual work, connect separate tools, or build custom software. The exact setup depends on your goals and scope.",
   },
   {
-    question: "Does Aureon only provide AI solutions?",
+    question: "Does Aureon only build AI tools?",
     answer:
-      "No. AI is one part of what we do. We also work across business consulting, workflow automation, software engineering, data intelligence, system integration, and digital infrastructure.",
+      "No. AI is just one option in our toolkit. We also handle business consulting, workflow automation, custom web apps, reporting dashboards, API integrations, and cloud setup.",
   },
   {
-    question: "How does a project usually begin?",
+    question: "How does a project usually start?",
     answer:
-      "It starts with a conversation about your business, current challenges, and objectives. We then assess the situation and determine whether a consulting engagement, technical implementation, or a combination of both makes sense.",
+      "We start with a straightforward call about your business, what is slowing you down, and what you want to improve. From there, we recommend consulting, a technical build, or both.",
   },
   {
-    question: "Can Aureon work with our existing systems?",
+    question: "Can you work with the software we already use?",
     answer:
-      "Where technically feasible, we prefer to understand and work with existing infrastructure before recommending a replacement. Integrations and modernization can often provide a more practical path.",
+      "Yes. Whenever it makes technical sense, we prefer connecting or upgrading your current tools rather than asking you to replace everything.",
   },
   {
     question: "How do you handle confidential business data?",
     answer:
-      "Data handling is defined by project requirements and agreed responsibilities. We aim to apply access restrictions, appropriate credential management, confidentiality practices, and suitable third-party service controls.",
+      "We define data rules up front based on your project needs, applying role-based access, proper secret handling, confidentiality terms, and clear third-party service controls.",
   },
   {
     question: "How much does a project cost?",
     answer:
-      "Costs depend on the problem, scope, complexity, integrations, and implementation requirements. We first understand the needs before preparing a suitable proposal.",
+      "Pricing depends on the problem, number of integrations, and build scope. We review your needs first so we can send an honest, itemized proposal.",
   },
   {
-    question: "Do you provide ongoing support?",
+    question: "Do you offer ongoing support after launch?",
     answer:
-      "Support, maintenance, monitoring, and further development can be discussed and defined as part of the project agreement.",
+      "Yes. Maintenance, monitoring, and future feature work can be set up as part of the project agreement.",
   },
 ];
 
@@ -915,5 +823,5 @@ export const INTEREST_AREAS: string[] = [
   "Software & Application Engineering",
   "Data Intelligence & Analytics",
   "Digital Infrastructure & Integration",
-  "Not sure yet — help us assess our operations",
+  "Not sure yet, help us review our operations",
 ];

@@ -26,7 +26,7 @@ interface Props {
 }
 
 const {
-  locale = "en",
+  locale = "id",
   pageUrl,
   pageTitle,
   pageDescription,
@@ -121,7 +121,7 @@ if (includeHomeGraph) {
             "@type": "Service",
             name: loc.headline,
             description: loc.directAnswer,
-            url: `${siteUrl}${locale === "id" ? `/id/solusi/${sol.slug}` : `/solutions/${sol.slug}`}`,
+            url: `${siteUrl}${locale === "en" ? `/en/solutions/${sol.slug}` : `/solusi/${sol.slug}`}`,
             provider: { "@id": orgId },
           },
         };

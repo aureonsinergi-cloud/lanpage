@@ -9,28 +9,28 @@ interface Props {
   locale?: Locale;
   isSubpage?: boolean;
   subpageSlug?: "privacy" | "terms";
-  customEnHref?: string;
   customIdHref?: string;
+  customEnHref?: string;
 }
 
 const {
-  locale = "en",
+  locale = "id",
   isSubpage = false,
   subpageSlug,
-  customEnHref,
   customIdHref,
+  customEnHref,
 } = Astro.props;
 const siteCopy = getCopy(locale);
 const copy = siteCopy.footer;
 
-const basePrefix = locale === "id" ? "/id" : "";
+const basePrefix = locale === "en" ? "/en" : "";
 const resolveHref = (hashHref: string) =>
   isSubpage ? `${basePrefix || "/"}${hashHref}` : hashHref;
 
-const privacyHref = locale === "id" ? "/id/privacy" : "/privacy";
-const termsHref = locale === "id" ? "/id/terms" : "/terms";
-const enSwitchHref = customEnHref ?? (subpageSlug ? `/${subpageSlug}` : "/");
-const idSwitchHref = customIdHref ?? (subpageSlug ? `/id/${subpageSlug}` : "/id");
+const privacyHref = locale === "en" ? "/en/privacy" : "/privacy";
+const termsHref = locale === "en" ? "/en/terms" : "/terms";
+const idSwitchHref = customIdHref ?? (subpageSlug ? `/${subpageSlug}` : "/");
+const enSwitchHref = customEnHref ?? (subpageSlug ? `/en/${subpageSlug}` : "/en");
 const currentYear = new Date().getFullYear();
 ---
 
@@ -112,24 +112,12 @@ const currentYear = new Date().getFullYear();
             )
           }
 
-          <!-- Footer Language Switcher -->
+          <!-- Footer Language Switcher (ID default | EN) -->
           <div
             role="group"
             aria-label="Footer language switcher"
             class="inline-flex items-center rounded-full border border-white/18 bg-white/[0.07] p-0.5 text-xs font-bold"
           >
-            <a
-              href={enSwitchHref}
-              aria-current={locale === "en" ? "page" : undefined}
-              class:list={[
-                "inline-flex min-h-[34px] min-w-[40px] items-center justify-center rounded-full px-3 transition",
-                locale === "en"
-                  ? "bg-white text-navy-900"
-                  : "text-ice-100/80 hover:text-white",
-              ]}
-            >
-              EN
-            </a>
             <a
               href={idSwitchHref}
               aria-current={locale === "id" ? "page" : undefined}
@@ -141,6 +129,18 @@ const currentYear = new Date().getFullYear();
               ]}
             >
               ID
+            </a>
+            <a
+              href={enSwitchHref}
+              aria-current={locale === "en" ? "page" : undefined}
+              class:list={[
+                "inline-flex min-h-[34px] min-w-[40px] items-center justify-center rounded-full px-3 transition",
+                locale === "en"
+                  ? "bg-white text-navy-900"
+                  : "text-ice-100/80 hover:text-white",
+              ]}
+            >
+              EN
             </a>
           </div>
         </div>
@@ -192,7 +192,7 @@ const currentYear = new Date().getFullYear();
             {
               PROGRAMMATIC_SOLUTIONS.map((sol) => {
                 const loc = getLocalizedSolution(sol, locale);
-                const solHref = locale === "id" ? `/id/solusi/${sol.slug}` : `/solutions/${sol.slug}`;
+                const solHref = locale === "en" ? `/en/solutions/${sol.slug}` : `/solusi/${sol.slug}`;
                 return (
                   <li>
                     <a

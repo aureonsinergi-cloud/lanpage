@@ -18,14 +18,15 @@ interface Props {
 
 const { locale, solution } = Astro.props;
 const content = getLocalizedSolution(solution, locale);
-const isId = locale === "id";
+const isEn = locale === "en";
+const isId = !isEn;
 const siteUrl = SITE_CONFIG.siteUrl;
 
-const canonicalPath = isId ? `/id/solusi/${solution.slug}` : `/solutions/${solution.slug}`;
-const enPath = `/solutions/${solution.slug}`;
-const idPath = `/id/solusi/${solution.slug}`;
-const homeHref = isId ? "/id" : "/";
-const contactHref = isId ? "/id#contact" : "/#contact";
+const idPath = `/solusi/${solution.slug}`;
+const enPath = `/en/solutions/${solution.slug}`;
+const canonicalPath = isEn ? enPath : idPath;
+const homeHref = isEn ? "/en" : "/";
+const contactHref = isEn ? "/en#contact" : "/#contact";
 
 const breadcrumbs = [
   { name: isId ? "Beranda" : "Home", url: `${siteUrl}${homeHref}` },
@@ -51,7 +52,7 @@ const related = PROGRAMMATIC_SOLUTIONS.filter((item) => item.slug !== solution.s
     url: `${siteUrl}${canonicalPath}`,
   }}
 >
-  <Navbar locale={locale} isSubpage={true} customEnHref={enPath} customIdHref={idPath} />
+  <Navbar locale={locale} isSubpage={true} customIdHref={idPath} customEnHref={enPath} />
 
   <main id="main-content" class="surface-light-atmosphere py-14 sm:py-20">
     <article class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -178,7 +179,7 @@ const related = PROGRAMMATIC_SOLUTIONS.filter((item) => item.slug !== solution.s
           {
             related.map((item) => {
               const rel = getLocalizedSolution(item, locale);
-              const relHref = isId ? `/id/solusi/${item.slug}` : `/solutions/${item.slug}`;
+              const relHref = isEn ? `/en/solutions/${item.slug}` : `/solusi/${item.slug}`;
               return (
                 <a
                   href={relHref}
@@ -205,5 +206,5 @@ const related = PROGRAMMATIC_SOLUTIONS.filter((item) => item.slug !== solution.s
     </article>
   </main>
 
-  <Footer locale={locale} isSubpage={true} customEnHref={enPath} customIdHref={idPath} />
+  <Footer locale={locale} isSubpage={true} customIdHref={idPath} customEnHref={enPath} />
 </Layout>

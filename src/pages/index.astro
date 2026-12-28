@@ -14,32 +14,33 @@ import ContactSection from "@/components/ContactSection.astro";
 import Footer from "@/components/Footer.astro";
 import { getCopy } from "@/data/i18n";
 
-const copy = getCopy("en");
+const locale = "id";
+const copy = getCopy(locale);
 ---
 
 <Layout
-  locale="en"
+  locale={locale}
   canonicalPath="/"
-  alternateEnPath="/"
-  alternateIdPath="/id"
+  alternateIdPath="/"
+  alternateEnPath="/en"
   includeHomeGraph={true}
   faqs={copy.faq.items}
 >
-  <Navbar />
+  <Navbar locale={locale} />
 
   <main id="main-content">
-    <HeroSection />
-    <ProblemSection />
-    <ApproachSection />
-    <ServicesSection />
-    <SolutionsSection />
-    <ProcessSection />
-    <SecuritySection />
-    <WhyAureonSection />
+    <HeroSection locale={locale} />
+    <ProblemSection locale={locale} />
+    <ApproachSection locale={locale} />
+    <ServicesSection locale={locale} />
+    <SolutionsSection locale={locale} />
+    <ProcessSection locale={locale} />
+    <SecuritySection locale={locale} />
+    <WhyAureonSection locale={locale} />
     <div class="aureon-closing-blend">
-      <FaqSection />
-      <ContactSection />
-      <Footer />
+      <FaqSection locale={locale} />
+      <ContactSection locale={locale} />
+      <Footer locale={locale} />
     </div>
   </main>
 </Layout>

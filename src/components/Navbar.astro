@@ -7,25 +7,25 @@ interface Props {
   locale?: Locale;
   isSubpage?: boolean;
   subpageSlug?: "privacy" | "terms";
-  customEnHref?: string;
   customIdHref?: string;
+  customEnHref?: string;
 }
 
 const {
-  locale = "en",
+  locale = "id",
   isSubpage = false,
   subpageSlug,
-  customEnHref,
   customIdHref,
+  customEnHref,
 } = Astro.props;
 const copy = getCopy(locale);
 
-const basePrefix = locale === "id" ? "/id" : "";
+const basePrefix = locale === "en" ? "/en" : "";
 const resolveHref = (hashHref: string) =>
   isSubpage ? `${basePrefix || "/"}${hashHref}` : hashHref;
 
-const enSwitchHref = customEnHref ?? (subpageSlug ? `/${subpageSlug}` : "/");
-const idSwitchHref = customIdHref ?? (subpageSlug ? `/id/${subpageSlug}` : "/id");
+const idSwitchHref = customIdHref ?? (subpageSlug ? `/${subpageSlug}` : "/");
+const enSwitchHref = customEnHref ?? (subpageSlug ? `/en/${subpageSlug}` : "/en");
 ---
 
 <header class="sticky top-0 z-50 px-4 pt-3.5 sm:px-6 lg:px-8">
@@ -54,24 +54,12 @@ const idSwitchHref = customIdHref ?? (subpageSlug ? `/id/${subpageSlug}` : "/id"
       </ul>
 
       <div class="flex items-center gap-2.5">
-        <!-- Frosted Glass Language Switcher (EN | ID) -->
+        <!-- Language Switcher (ID default | EN) -->
         <div
           role="group"
           aria-label="Language switcher"
-          class="inline-flex items-center rounded-xl border border-navy-900/12 bg-white/65 p-0.5 text-xs font-semibold backdrop-blur-md"
+          class="inline-flex items-center rounded-xl border border-navy-900/12 bg-white/75 p-0.5 text-xs font-semibold"
         >
-          <a
-            href={enSwitchHref}
-            aria-current={locale === "en" ? "page" : undefined}
-            class:list={[
-              "inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg px-2.5 transition-colors",
-              locale === "en"
-                ? "bg-navy-900 text-white shadow-sm"
-                : "text-ink-body hover:text-navy-900",
-            ]}
-          >
-            EN
-          </a>
           <a
             href={idSwitchHref}
             aria-current={locale === "id" ? "page" : undefined}
@@ -83,6 +71,18 @@ const idSwitchHref = customIdHref ?? (subpageSlug ? `/id/${subpageSlug}` : "/id"
             ]}
           >
             ID
+          </a>
+          <a
+            href={enSwitchHref}
+            aria-current={locale === "en" ? "page" : undefined}
+            class:list={[
+              "inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg px-2.5 transition-colors",
+              locale === "en"
+                ? "bg-navy-900 text-white shadow-sm"
+                : "text-ink-body hover:text-navy-900",
+            ]}
+          >
+            EN
           </a>
         </div>
 

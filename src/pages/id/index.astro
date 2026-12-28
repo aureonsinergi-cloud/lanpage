@@ -1,46 +1,17 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import Navbar from "@/components/Navbar.astro";
-import HeroSection from "@/components/HeroSection.astro";
-import ProblemSection from "@/components/ProblemSection.astro";
-import ApproachSection from "@/components/ApproachSection.astro";
-import ServicesSection from "@/components/ServicesSection.astro";
-import SolutionsSection from "@/components/SolutionsSection.astro";
-import ProcessSection from "@/components/ProcessSection.astro";
-import SecuritySection from "@/components/SecuritySection.astro";
-import WhyAureonSection from "@/components/WhyAureonSection.astro";
-import FaqSection from "@/components/FaqSection.astro";
-import ContactSection from "@/components/ContactSection.astro";
-import Footer from "@/components/Footer.astro";
-import { getCopy } from "@/data/i18n";
-
-const locale = "id";
-const copy = getCopy(locale);
+import { SITE_CONFIG } from "@/data/aureon";
 ---
 
-<Layout
-  locale={locale}
-  canonicalPath="/id"
-  alternateEnPath="/"
-  alternateIdPath="/id"
-  includeHomeGraph={true}
-  faqs={copy.faq.items}
->
-  <Navbar locale={locale} />
-
-  <main id="main-content">
-    <HeroSection locale={locale} />
-    <ProblemSection locale={locale} />
-    <ApproachSection locale={locale} />
-    <ServicesSection locale={locale} />
-    <SolutionsSection locale={locale} />
-    <ProcessSection locale={locale} />
-    <SecuritySection locale={locale} />
-    <WhyAureonSection locale={locale} />
-    <div class="aureon-closing-blend">
-      <FaqSection locale={locale} />
-      <ContactSection locale={locale} />
-      <Footer locale={locale} />
-    </div>
-  </main>
-</Layout>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <link rel="canonical" href={`${SITE_CONFIG.siteUrl}/`} />
+    <meta name="robots" content="noindex, follow" />
+    <title>Mengalihkan ke Beranda — {SITE_CONFIG.brandName}</title>
+  </head>
+  <body>
+    <p>Mengalihkan ke <a href="/">halaman utama Aureon Intelligence Group</a>...</p>
+  </body>
+</html>

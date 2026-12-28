@@ -3,8 +3,8 @@ import { SITE_CONFIG } from "@/data/aureon";
 import { PROGRAMMATIC_SOLUTIONS } from "@/data/solutions";
 
 interface SitemapPair {
-  en: string;
   id: string;
+  en: string;
   priority: string;
   changefreq: string;
 }
@@ -14,30 +14,30 @@ export const GET: APIRoute = () => {
   const lastmod = new Date().toISOString().split("T")[0];
 
   const pairs: SitemapPair[] = [
-    { en: "/", id: "/id", priority: "1.0", changefreq: "weekly" },
+    { id: "/", en: "/en", priority: "1.0", changefreq: "weekly" },
     ...PROGRAMMATIC_SOLUTIONS.map((sol) => ({
-      en: `/solutions/${sol.slug}`,
-      id: `/id/solusi/${sol.slug}`,
+      id: `/solusi/${sol.slug}`,
+      en: `/en/solutions/${sol.slug}`,
       priority: "0.9",
       changefreq: "monthly",
     })),
-    { en: "/privacy", id: "/id/privacy", priority: "0.3", changefreq: "yearly" },
-    { en: "/terms", id: "/id/terms", priority: "0.3", changefreq: "yearly" },
+    { id: "/privacy", en: "/en/privacy", priority: "0.3", changefreq: "yearly" },
+    { id: "/terms", en: "/en/terms", priority: "0.3", changefreq: "yearly" },
   ];
 
   const entries = pairs.flatMap((pair) => {
-    const enHref = `${site}${pair.en}`;
     const idHref = `${site}${pair.id}`;
-    return [enHref, idHref].map((loc) =>
+    const enHref = `${site}${pair.en}`;
+    return [idHref, enHref].map((loc) =>
       [
         "  <url>",
         `    <loc>${loc}</loc>`,
         `    <lastmod>${lastmod}</lastmod>`,
         `    <changefreq>${pair.changefreq}</changefreq>`,
         `    <priority>${pair.priority}</priority>`,
-        `    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />`,
         `    <xhtml:link rel="alternate" hreflang="id" href="${idHref}" />`,
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${enHref}" />`,
+        `    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />`,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${idHref}" />`,
         "  </url>",
       ].join("\n")
     );

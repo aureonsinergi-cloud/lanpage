@@ -19,9 +19,9 @@ const slugs = [
 
 const urlList = [
   `${siteUrl}/`,
-  `${siteUrl}/id`,
-  ...slugs.map((s) => `${siteUrl}/solutions/${s}`),
-  ...slugs.map((s) => `${siteUrl}/id/solusi/${s}`),
+  `${siteUrl}/en`,
+  ...slugs.map((s) => `${siteUrl}/solusi/${s}`),
+  ...slugs.map((s) => `${siteUrl}/en/solutions/${s}`),
 ];
 
 const payload = {
