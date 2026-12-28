@@ -1,0 +1,177 @@
+---
+import { SITE_CONFIG } from "@/data/aureon";
+import { getCopy, type Locale } from "@/data/i18n";
+import { PROGRAMMATIC_SOLUTIONS } from "@/data/solutions";
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface ServiceSchemaInput {
+  name: string;
+  description: string;
+  url: string;
+}
+
+interface Props {
+  locale?: Locale;
+  pageUrl: string;
+  pageTitle: string;
+  pageDescription: string;
+  includeHomeGraph?: boolean;
+  faqs?: { question: string; answer: string }[];
+  breadcrumbs?: BreadcrumbItem[];
+  service?: ServiceSchemaInput;
+}
+
+const {
+  locale = "en",
+  pageUrl,
+  pageTitle,
+  pageDescription,
+  includeHomeGraph = false,
+  faqs = [],
+  breadcrumbs = [],
+  service,
+} = Astro.props;
+
+const copy = getCopy(locale);
+const siteUrl = SITE_CONFIG.siteUrl;
+const orgId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
+const buildDateIso = new Date().toISOString().split("T")[0];
+
+const graph: Record<string, unknown>[] = [
+  {
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": orgId,
+    name: SITE_CONFIG.brandName,
+    url: siteUrl,
+    logo: `${siteUrl}/favicon.png`,
+    image: `${siteUrl}/og-image.png`,
+    email: SITE_CONFIG.contactEmail,
+    slogan: copy.brand.tagline,
+    description: copy.meta.description,
+    areaServed: ["ID", "SG", "Global"],
+    knowsAbout: [
+      "Business & Technology Consulting",
+      "Artificial Intelligence Implementation",
+      "AI WhatsApp Customer Service Automation",
+      "Business Process Automation",
+      "Custom ERP & Software Engineering",
+      "Inventory & Warehouse Management Systems",
+      "Business Intelligence & Financial Dashboards",
+      "Document Intelligence & OCR",
+      "Enterprise API & System Integration",
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: SITE_CONFIG.contactEmail,
+      availableLanguage: ["English", "Indonesian"],
+    },
+  },
+  {
+    "@type": "WebSite",
+    "@id": websiteId,
+    url: siteUrl,
+    name: SITE_CONFIG.brandName,
+    inLanguage: ["en", "id"],
+    publisher: { "@id": orgId },
+  },
+  {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: pageTitle,
+    description: pageDescription,
+    inLanguage: locale === "id" ? "id-ID" : "en-US",
+    dateModified: buildDateIso,
+    isPartOf: { "@id": websiteId },
+    about: { "@id": orgId },
+  },
+];
+
+if (includeHomeGraph) {
+  graph.push({
+    "@type": "OfferCatalog",
+    "@id": `${pageUrl}#catalog`,
+    name:
+      locale === "id"
+        ? "Layanan & Sistem Bisnis Aureon Intelligence Group"
+        : "Aureon Intelligence Group Services & Business Systems",
+    itemListElement: [
+      ...copy.services.categories.map((cat, index) => ({
+        "@type": "Offer",
+        position: index + 1,
+        itemOffered: {
+          "@type": "Service",
+          name: cat.title,
+          description: cat.summary,
+          provider: { "@id": orgId },
+        },
+      })),
+      ...PROGRAMMATIC_SOLUTIONS.map((sol, idx) => {
+        const loc = locale === "id" ? sol.id : sol.en;
+        return {
+          "@type": "Offer",
+          position: copy.services.categories.length + idx + 1,
+          itemOffered: {
+            "@type": "Service",
+            name: loc.headline,
+            description: loc.directAnswer,
+            url: `${siteUrl}${locale === "id" ? `/id/solusi/${sol.slug}` : `/solutions/${sol.slug}`}`,
+            provider: { "@id": orgId },
+          },
+        };
+      }),
+    ],
+  });
+}
+
+if (service) {
+  graph.push({
+    "@type": "Service",
+    "@id": `${service.url}#service`,
+    name: service.name,
+    description: service.description,
+    url: service.url,
+    provider: { "@id": orgId },
+    areaServed: ["ID", "Global"],
+  });
+}
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: crumb.name,
+      item: crumb.url,
+    })),
+  });
+}
+
+if (faqs.length > 0) {
+  graph.push({
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  });
+}
+
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": graph,
+});
+---
+
+<script is:inline type="application/ld+json" set:html={schemaJson} />

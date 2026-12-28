@@ -1,6 +1,7 @@
 ---
 import { SITE_CONFIG } from "@/data/aureon";
 import { getCopy, type Locale } from "@/data/i18n";
+import { PROGRAMMATIC_SOLUTIONS, getLocalizedSolution } from "@/data/solutions";
 import Wordmark from "@/components/Wordmark.astro";
 import Icon from "@/components/Icon.astro";
 
@@ -8,9 +9,17 @@ interface Props {
   locale?: Locale;
   isSubpage?: boolean;
   subpageSlug?: "privacy" | "terms";
+  customEnHref?: string;
+  customIdHref?: string;
 }
 
-const { locale = "en", isSubpage = false, subpageSlug } = Astro.props;
+const {
+  locale = "en",
+  isSubpage = false,
+  subpageSlug,
+  customEnHref,
+  customIdHref,
+} = Astro.props;
 const siteCopy = getCopy(locale);
 const copy = siteCopy.footer;
 
@@ -20,8 +29,8 @@ const resolveHref = (hashHref: string) =>
 
 const privacyHref = locale === "id" ? "/id/privacy" : "/privacy";
 const termsHref = locale === "id" ? "/id/terms" : "/terms";
-const enSwitchHref = subpageSlug ? `/${subpageSlug}` : "/";
-const idSwitchHref = subpageSlug ? `/id/${subpageSlug}` : "/id";
+const enSwitchHref = customEnHref ?? (subpageSlug ? `/${subpageSlug}` : "/");
+const idSwitchHref = customIdHref ?? (subpageSlug ? `/id/${subpageSlug}` : "/id");
 const currentYear = new Date().getFullYear();
 ---
 
@@ -181,16 +190,20 @@ const currentYear = new Date().getFullYear();
           </p>
           <ul class="mt-4 space-y-1.5 text-sm text-ice-100/82">
             {
-              siteCopy.services.categories.map((service) => (
-                <li>
-                  <a
-                    href={resolveHref("#what-we-do")}
-                    class="inline-flex min-h-[36px] items-center transition hover:text-white"
-                  >
-                    {service.title}
-                  </a>
-                </li>
-              ))
+              PROGRAMMATIC_SOLUTIONS.map((sol) => {
+                const loc = getLocalizedSolution(sol, locale);
+                const solHref = locale === "id" ? `/id/solusi/${sol.slug}` : `/solutions/${sol.slug}`;
+                return (
+                  <li>
+                    <a
+                      href={solHref}
+                      class="inline-flex min-h-[34px] items-center transition hover:text-white"
+                    >
+                      {loc.eyebrow}
+                    </a>
+                  </li>
+                );
+              })
             }
           </ul>
         </div>

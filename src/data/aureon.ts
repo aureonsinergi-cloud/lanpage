@@ -135,10 +135,13 @@ export const SITE_CONFIG = {
     "Technology should solve real problems, not create more complexity.",
   footerStatement:
     "Building intelligent businesses through thoughtful strategy and technology.",
+  siteUrl: (import.meta.env.PUBLIC_SITE_URL || "https://aureonsinergi.com").replace(/\/+$/, ""),
+  googleSiteVerification: "OLlgYt05cFgHNKB-ZiDFyFQsoMSVWJqHe5PDE7dlFhI",
   contactEmail:
-    import.meta.env.PUBLIC_CONTACT_EMAIL ||
-    "inquiries@aureon-intelligence.example",
-  contactEndpoint: import.meta.env.PUBLIC_CONTACT_ENDPOINT || "",
+    import.meta.env.PUBLIC_CONTACT_EMAIL || "aureonsinergi@gmail.com",
+  contactEndpoint:
+    import.meta.env.PUBLIC_CONTACT_ENDPOINT ||
+    `https://formsubmit.co/ajax/${import.meta.env.PUBLIC_CONTACT_EMAIL || "aureonsinergi@gmail.com"}`,
   linkedinUrl: import.meta.env.PUBLIC_LINKEDIN_URL || "",
   instagramUrl: import.meta.env.PUBLIC_INSTAGRAM_URL || "",
   locationPlaceholder: "International Remote & On-Site Engagements",

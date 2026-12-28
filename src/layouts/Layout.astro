@@ -1,17 +1,57 @@
 ---
 import "@/styles/global.css";
+import { SITE_CONFIG } from "@/data/aureon";
 import { getCopy, type Locale } from "@/data/i18n";
+import SeoSchema from "@/components/SeoSchema.astro";
 
 interface Props {
   locale?: Locale;
   title?: string;
   description?: string;
+  canonicalPath?: string;
+  alternateEnPath?: string;
+  alternateIdPath?: string;
+  includeHomeGraph?: boolean;
+  faqs?: { question: string; answer: string }[];
+  breadcrumbs?: { name: string; url: string }[];
+  serviceSchema?: { name: string; description: string; url: string };
 }
 
-const { locale = "en", title, description } = Astro.props;
+const {
+  locale = "en",
+  title,
+  description,
+  canonicalPath,
+  alternateEnPath,
+  alternateIdPath,
+  includeHomeGraph = false,
+  faqs = [],
+  breadcrumbs = [],
+  serviceSchema,
+} = Astro.props;
+
 const copy = getCopy(locale);
 const pageTitle = title || copy.meta.title;
 const pageDescription = description || copy.meta.description;
+
+const siteUrl = SITE_CONFIG.siteUrl;
+const resolvedPath = canonicalPath ?? Astro.url.pathname;
+const normalizedPath = resolvedPath === "/" ? "" : resolvedPath.replace(/\/+$/, "");
+const canonicalUrl = `${siteUrl}${normalizedPath || "/"}`;
+
+const enUrl = alternateEnPath
+  ? `${siteUrl}${alternateEnPath === "/" ? "/" : alternateEnPath}`
+  : locale === "id"
+    ? `${siteUrl}${normalizedPath.replace(/^\/id/, "") || "/"}`
+    : canonicalUrl;
+
+const idUrl = alternateIdPath
+  ? `${siteUrl}${alternateIdPath}`
+  : locale === "id"
+    ? canonicalUrl
+    : `${siteUrl}/id${normalizedPath}`;
+
+const ogImageUrl = `${siteUrl}/og-image.png`;
 ---
 
 <!doctype html>
@@ -19,21 +59,55 @@ const pageDescription = description || copy.meta.description;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content={SITE_CONFIG.googleSiteVerification} />
     <meta name="description" content={pageDescription} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#071B3A" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="id" href={idUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale === "id" ? "id_ID" : "en_US"} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/favicon.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+
     <title>{pageTitle}</title>
+
+    <SeoSchema
+      locale={locale}
+      pageUrl={canonicalUrl}
+      pageTitle={pageTitle}
+      pageDescription={pageDescription}
+      includeHomeGraph={includeHomeGraph}
+      faqs={faqs}
+      breadcrumbs={breadcrumbs}
+      service={serviceSchema}
+    />
+
     <script is:inline>
       // Only enable scroll-reveal hiding when JavaScript is active and reduced motion is off.
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -72,7 +146,7 @@ const pageDescription = description || copy.meta.description;
               }
             });
           },
-          { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+          { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
         );
 
         revealEls.forEach((el) => observer.observe(el));

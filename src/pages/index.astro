@@ -12,9 +12,19 @@ import WhyAureonSection from "@/components/WhyAureonSection.astro";
 import FaqSection from "@/components/FaqSection.astro";
 import ContactSection from "@/components/ContactSection.astro";
 import Footer from "@/components/Footer.astro";
+import { getCopy } from "@/data/i18n";
+
+const copy = getCopy("en");
 ---
 
-<Layout>
+<Layout
+  locale="en"
+  canonicalPath="/"
+  alternateEnPath="/"
+  alternateIdPath="/id"
+  includeHomeGraph={true}
+  faqs={copy.faq.items}
+>
   <Navbar />
 
   <main id="main-content">

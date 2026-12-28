@@ -12,11 +12,20 @@ import WhyAureonSection from "@/components/WhyAureonSection.astro";
 import FaqSection from "@/components/FaqSection.astro";
 import ContactSection from "@/components/ContactSection.astro";
 import Footer from "@/components/Footer.astro";
+import { getCopy } from "@/data/i18n";
 
 const locale = "id";
+const copy = getCopy(locale);
 ---
 
-<Layout locale={locale}>
+<Layout
+  locale={locale}
+  canonicalPath="/id"
+  alternateEnPath="/"
+  alternateIdPath="/id"
+  includeHomeGraph={true}
+  faqs={copy.faq.items}
+>
   <Navbar locale={locale} />
 
   <main id="main-content">

@@ -1,6 +1,5 @@
 ---
 import { getCopy, type Locale } from "@/data/i18n";
-import Icon from "@/components/Icon.astro";
 
 interface Props {
   locale?: Locale;
@@ -13,165 +12,29 @@ const nodes = copy.coreNodes;
 
 <div
   id="hero-core-stage"
-  class="relative mx-auto flex w-full max-w-[610px] flex-col items-center"
+  class="relative mx-auto flex w-full max-w-[600px] flex-col items-center"
 >
-  <!-- Soft Luminous Atmospheric Backlight behind the 3D Glass Constellation -->
+  <!-- GPU-friendly single-pass radial glow (zero filter: blur overhead) -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(38,125,255,0.28)_0%,rgba(20,93,160,0.14)_48%,transparent_74%)] blur-2xl sm:h-[26rem] sm:w-[26rem]"
-  >
-  </div>
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute top-10 right-8 h-44 w-44 rounded-full bg-ice-200/75 blur-3xl"
+    class="ambient-orb-electric pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[440px] sm:w-[440px]"
   >
   </div>
 
-  <!-- Interactive 3D Real-Time Projected Glass Constellation Canvas -->
+  <!-- High-DPI Retina 2D Canvas 3D Glass Core (Zero DOM rebuilds per frame) -->
   <div
-    id="hero-core-canvas"
+    id="hero-core-canvas-wrap"
     class="relative w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
   >
-    <svg
-      id="aureon-3d-svg"
-      viewBox="0 0 600 470"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <canvas
+      id="aureon-3d-canvas"
+      width="600"
+      height="460"
       role="img"
       aria-label={copy.coreAriaLabel}
-      class="h-auto w-full overflow-visible"
-    >
-      <defs>
-        <radialGradient id="core-ambient-halo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#267DFF" stop-opacity="0.34" />
-          <stop offset="48%" stop-color="#5299FF" stop-opacity="0.14" />
-          <stop offset="100%" stop-color="#DCEEFF" stop-opacity="0" />
-        </radialGradient>
+      class="block h-auto w-full"
+    ></canvas>
 
-        <radialGradient id="core-nucleus" cx="38%" cy="32%" r="65%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
-          <stop offset="35%" stop-color="#9BC8FF" stop-opacity="0.92" />
-          <stop offset="72%" stop-color="#267DFF" stop-opacity="0.86" />
-          <stop offset="100%" stop-color="#071B3A" stop-opacity="0.95" />
-        </radialGradient>
-
-        <radialGradient id="core-floor-shadow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#071B3A" stop-opacity="0.18" />
-          <stop offset="55%" stop-color="#145DA0" stop-opacity="0.08" />
-          <stop offset="100%" stop-color="#145DA0" stop-opacity="0" />
-        </radialGradient>
-
-        <filter id="core-glow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="5.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-
-        <filter id="node-shadow" x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#071B3A" flood-opacity="0.15" />
-        </filter>
-      </defs>
-
-      <!-- Subtle Floor Grounding Shadow -->
-      <ellipse cx="300" cy="432" rx="158" ry="22" fill="url(#core-floor-shadow)" />
-
-      <!-- Soft Halo Behind Glass Polyhedron -->
-      <circle cx="300" cy="232" r="154" fill="url(#core-ambient-halo)" />
-
-      <!-- Pulse Wave Ring (fires on platform focus / core click) -->
-      <circle
-        id="core-pulse-ring"
-        cx="300"
-        cy="232"
-        r="52"
-        stroke="#267DFF"
-        stroke-width="1.6"
-        stroke-opacity="0"
-        fill="none"
-      />
-
-      <!-- Dynamic 3D Render Layers (Back-to-Front Painter's Order) -->
-      <g id="layer-rings-back"></g>
-      <g id="layer-nodes-back"></g>
-      <g id="layer-poly-back"></g>
-      <g id="layer-synapses"></g>
-      <g id="layer-inner-core"></g>
-      <g id="layer-poly-front"></g>
-      <g id="layer-rings-front"></g>
-      <g id="layer-nodes-front"></g>
-    </svg>
-
-    <!-- OpenRouter-Inspired Floating Glass Platform Inspector Popover -->
-    <div
-      id="core-floating-popover"
-      role="dialog"
-      aria-live="polite"
-      aria-label="Platform details"
-      hidden
-      class="glass-dark-elevated absolute top-0 left-0 z-30 w-[276px] max-w-[calc(100%-1rem)] rounded-2xl p-4 text-white shadow-[0_24px_56px_-14px_rgba(4,16,38,0.68)] transition-opacity duration-200 sm:w-[292px]"
-    >
-      <div class="flex items-start justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span
-            id="popover-index"
-            class="inline-flex h-5 items-center rounded-md border border-electric-400/45 bg-electric-500/20 px-1.5 font-[var(--font-mono)] text-[0.64rem] font-semibold text-ice-100"
-          >
-            01
-          </span>
-          <span
-            id="popover-category"
-            class="text-[0.7rem] font-medium tracking-wide text-ice-200/80"
-          >
-            Category
-          </span>
-        </div>
-
-        <button
-          type="button"
-          id="popover-close"
-          aria-label="Close platform details"
-          class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-ice-200/70 transition-colors hover:bg-white/10 hover:text-white"
-        >
-          <Icon name="x" class="h-3.5 w-3.5" />
-        </button>
-      </div>
-
-      <h3
-        id="popover-title"
-        class="mt-2 font-[var(--font-display)] text-[0.95rem] font-bold leading-snug text-white"
-      >
-      </h3>
-
-      <p
-        id="popover-caption"
-        class="mt-1.5 text-xs leading-relaxed text-ice-100/85"
-      >
-      </p>
-
-      <div class="mt-3 flex items-center justify-between gap-2 border-t border-ice-100/14 pt-2.5 text-[0.7rem]">
-        <span class="text-ice-200/65">{copy.popoverOutputPrefix}</span>
-        <span
-          id="popover-output"
-          class="font-[var(--font-mono)] font-medium text-ice-100"
-        >
-        </span>
-      </div>
-
-      <div class="mt-3">
-        <a
-          id="popover-cta"
-          href="#contact"
-          class="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-white/95 px-3 py-1.5 text-xs font-semibold text-navy-900 transition-colors hover:bg-ice-100"
-        >
-          <span>{copy.popoverCta}</span>
-          <Icon name="arrow-right" class="h-3.5 w-3.5" />
-        </a>
-      </div>
-    </div>
-
-    <!-- Subtle Minimal Interactive Hint -->
     <div
       aria-hidden="true"
       class="pointer-events-none mt-1 flex items-center justify-center gap-2 text-center font-[var(--font-mono)] text-[0.67rem] font-medium text-ink-muted"
@@ -183,707 +46,658 @@ const nodes = copy.coreNodes;
 </div>
 
 <script define:vars={{ nodesData: nodes }}>
-  const SVG_NS = "http://www.w3.org/2000/svg";
-  const canvasWrap = document.getElementById("hero-core-canvas");
-  const svgEl = document.getElementById("aureon-3d-svg");
+  const wrap = document.getElementById("hero-core-canvas-wrap");
+  const canvas = document.getElementById("aureon-3d-canvas");
 
-  const gRingsBack = document.getElementById("layer-rings-back");
-  const gNodesBack = document.getElementById("layer-nodes-back");
-  const gPolyBack = document.getElementById("layer-poly-back");
-  const gSynapses = document.getElementById("layer-synapses");
-  const gInnerCore = document.getElementById("layer-inner-core");
-  const gPolyFront = document.getElementById("layer-poly-front");
-  const gRingsFront = document.getElementById("layer-rings-front");
-  const gNodesFront = document.getElementById("layer-nodes-front");
-  const pulseRing = document.getElementById("core-pulse-ring");
+  if (wrap && canvas instanceof HTMLCanvasElement) {
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (ctx) {
+      const W = 600;
+      const H = 460;
+      const CX = 300;
+      const CY = 228;
+      const FOV = 640;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  const popover = document.getElementById("core-floating-popover");
-  const popIndex = document.getElementById("popover-index");
-  const popCategory = document.getElementById("popover-category");
-  const popTitle = document.getElementById("popover-title");
-  const popCaption = document.getElementById("popover-caption");
-  const popOutput = document.getElementById("popover-output");
-  const popCta = document.getElementById("popover-cta");
-  const popClose = document.getElementById("popover-close");
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
 
-  if (
-    svgEl &&
-    canvasWrap &&
-    gPolyFront &&
-    gPolyBack &&
-    gInnerCore &&
-    gSynapses &&
-    gRingsBack &&
-    gRingsFront &&
-    gNodesBack &&
-    gNodesFront
-  ) {
-    const VIEW_W = 600;
-    const VIEW_H = 470;
-    const CX = 300;
-    const CY = 232;
-    const FOV = 640;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-
-    // 1. Outer 3D Faceted Glass Icosahedron
-    const PHI = (1 + Math.sqrt(5)) / 2;
-    const rawVerts = [
-      [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
-      [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
-      [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1],
-    ];
-    const outerRadius = 104;
-    const outerVerts = rawVerts.map(([x, y, z]) => {
-      const len = Math.hypot(x, y, z);
-      return [(x / len) * outerRadius, (y / len) * outerRadius, (z / len) * outerRadius];
-    });
-
-    const outerFaces = [
-      [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
-      [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
-      [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
-      [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
-    ];
-
-    // 2. Inner Counter-Rotating Neural Core
-    const innerR = 49;
-    const innerVerts = [
-      [0, -innerR, 0], [0, innerR, 0],
-      [-innerR, 0, 0], [innerR, 0, 0],
-      [0, 0, -innerR], [0, 0, innerR],
-    ];
-    const innerEdges = [
-      [0, 2], [0, 3], [0, 4], [0, 5],
-      [1, 2], [1, 3], [1, 4], [1, 5],
-      [2, 4], [4, 3], [3, 5], [5, 2],
-    ];
-
-    // 3. Three 3D Tilted Gyroscopic Orbital Rings carrying 8 Platform Nodes
-    const ringConfigs = [
-      { radius: 214, tiltX: 1.18, tiltZ: -0.28, segments: 64, color: "#267DFF" },
-      { radius: 192, tiltX: 1.12, tiltZ: 0.42, segments: 58, color: "#145DA0" },
-      { radius: 170, tiltX: 0.92, tiltZ: -0.66, segments: 52, color: "#5299FF" },
-    ];
-
-    // Micro constellation satellite offsets per node (OpenRouter-style visual cluster)
-    const microOffsets = [
-      [-26, -16], [-18, 19], [28, -14], [24, 18], [0, -24], [34, 4],
-    ];
-
-    const orbitNodes = nodesData.map((item, idx) => {
-      const ringIndex = idx % 3;
-      const sameRingIdx = Math.floor(idx / 3);
-      const countInRing = Math.ceil((nodesData.length - ringIndex) / 3);
-      return {
-        ...item,
-        ringIndex,
-        baseAngle: (sameRingIdx / countInRing) * Math.PI * 2 + ringIndex * 0.95,
-        speed: ringIndex === 1 ? -0.14 : ringIndex === 0 ? 0.16 : 0.12,
-      };
-    });
-
-    // Interactive state
-    let rotY = 0.55;
-    let rotX = 0.30;
-    let velY = 0.0038;
-    let velX = 0;
-    let pointerOffsetX = 0;
-    let pointerOffsetY = 0;
-    let isDragging = false;
-    let lastPtrX = 0;
-    let lastPtrY = 0;
-    let activeNodeId = null;
-    let isPinned = false;
-    let isHoveringPopover = false;
-    let hideTimer = null;
-    let orbitSpeedScale = 1;
-    let time = 0;
-    let pulseProgress = 1;
-
-    // Cache last projected screen coordinates of every node
-    const lastNodePos = new Map();
-
-    const rotate3D = (pt, ax, ay, az = 0) => {
-      let [x, y, z] = pt;
-      const cosX = Math.cos(ax), sinX = Math.sin(ax);
-      let y1 = y * cosX - z * sinX;
-      let z1 = y * sinX + z * cosX;
-      const cosY = Math.cos(ay), sinY = Math.sin(ay);
-      let x2 = x * cosY + z1 * sinY;
-      let z2 = -x * sinY + z1 * cosY;
-      if (az !== 0) {
-        const cosZ = Math.cos(az), sinZ = Math.sin(az);
-        const x3 = x2 * cosZ - y1 * sinZ;
-        const y3 = x2 * sinZ + y1 * cosZ;
-        return [x3, y3, z2];
-      }
-      return [x2, y1, z2];
-    };
-
-    const project = ([x, y, z]) => {
-      const scale = FOV / (FOV + z);
-      return { x: CX + x * scale, y: CY + y * scale, z, scale };
-    };
-
-    const makeEl = (tag, attrs) => {
-      const el = document.createElementNS(SVG_NS, tag);
-      for (const [k, v] of Object.entries(attrs)) {
-        el.setAttribute(k, String(v));
-      }
-      return el;
-    };
-
-    const triggerPulse = () => {
-      pulseProgress = 0;
-    };
-
-    const positionPopover = (nodeId) => {
-      if (!popover || !nodeId) return;
-      const pos = lastNodePos.get(nodeId);
-      if (!pos) return;
-
-      const wrapW = canvasWrap.clientWidth || 560;
-      const wrapH = svgEl.clientHeight || 440;
-      const px = (pos.x / VIEW_W) * wrapW;
-      const py = (pos.y / VIEW_H) * wrapH;
-
-      const popW = popover.offsetWidth || 284;
-      const popH = popover.offsetHeight || 195;
-      const pad = 10;
-
-      // Place cleanly below/above and left/right of the hovered node without clipping
-      let left = px > wrapW * 0.52 ? px - popW - 14 : px + 14;
-      let top = py > wrapH * 0.54 ? py - popH - 10 : py + 18;
-
-      left = Math.max(pad, Math.min(wrapW - popW - pad, left));
-      top = Math.max(pad, Math.min(wrapH - popH - pad, top));
-
-      popover.style.transform = `translate3d(${left.toFixed(0)}px, ${top.toFixed(0)}px, 0)`;
-    };
-
-    const openPopover = (nodeId, pin = false) => {
-      const found = nodesData.find((n) => n.id === nodeId);
-      if (!found || !popover) return;
-
-      if (hideTimer) {
-        clearTimeout(hideTimer);
-        hideTimer = null;
-      }
-
-      const changed = activeNodeId !== nodeId;
-      activeNodeId = nodeId;
-      if (pin) isPinned = true;
-
-      if (popIndex) popIndex.textContent = found.index;
-      if (popCategory) popCategory.textContent = found.category;
-      if (popTitle) popTitle.textContent = found.title;
-      if (popCaption) popCaption.textContent = found.caption;
-      if (popOutput) popOutput.textContent = found.outputLabel;
-      if (popCta) popCta.setAttribute("data-popover-interest", found.interestArea);
-
-      popover.hidden = false;
-      positionPopover(nodeId);
-
-      if (changed && !prefersReducedMotion) {
-        triggerPulse();
-      }
-      if (prefersReducedMotion) renderFrame();
-    };
-
-    const closePopover = (force = false) => {
-      if (!force && (isPinned || isHoveringPopover)) return;
-      activeNodeId = null;
-      isPinned = false;
-      if (popover) popover.hidden = true;
-      if (prefersReducedMotion) renderFrame();
-    };
-
-    const scheduleClose = () => {
-      if (isPinned || isHoveringPopover) return;
-      if (hideTimer) clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => {
-        if (!isPinned && !isHoveringPopover) closePopover(false);
-      }, 220);
-    };
-
-    popover?.addEventListener("pointerenter", () => {
-      isHoveringPopover = true;
-      if (hideTimer) {
-        clearTimeout(hideTimer);
-        hideTimer = null;
-      }
-    });
-
-    popover?.addEventListener("pointerleave", () => {
-      isHoveringPopover = false;
-      scheduleClose();
-    });
-
-    popClose?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      closePopover(true);
-    });
-
-    popCta?.addEventListener("click", () => {
-      const interest = popCta.getAttribute("data-popover-interest");
-      const selectEl = document.getElementById("contact-interest");
-      if (interest && selectEl instanceof HTMLSelectElement) {
-        selectEl.value = interest;
-      }
-      closePopover(true);
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closePopover(true);
-    });
-
-    document.addEventListener("click", (e) => {
-      const target = e.target;
-      if (target instanceof Node && !canvasWrap.contains(target)) {
-        closePopover(true);
-      }
-    });
-
-    // Pointer hover & click delegation on SVG orbiting platform nodes
-    svgEl.addEventListener("pointermove", (e) => {
-      if (!finePointer || isDragging) return;
-      const target = e.target;
-      if (!(target instanceof Element)) return;
-      const nodeEl = target.closest("[data-orbit-node]");
-      if (nodeEl) {
-        const id = nodeEl.getAttribute("data-orbit-node");
-        if (id && (!isPinned || activeNodeId === id)) {
-          openPopover(id, false);
-        }
-      } else if (activeNodeId && !isPinned && !isHoveringPopover) {
-        scheduleClose();
-      }
-    });
-
-    svgEl.addEventListener("click", (e) => {
-      const target = e.target;
-      if (!(target instanceof Element)) return;
-      const nodeEl = target.closest("[data-orbit-node]");
-      if (nodeEl) {
-        e.stopPropagation();
-        const id = nodeEl.getAttribute("data-orbit-node");
-        if (id) openPopover(id, true);
-      } else if (!isDragging) {
-        closePopover(true);
-        triggerPulse();
-      }
-    });
-
-    // Pointer drag to rotate 3D core
-    canvasWrap.addEventListener("pointerdown", (e) => {
-      const target = e.target;
-      if (
-        target instanceof Element &&
-        (target.closest("[data-orbit-node]") || target.closest("#core-floating-popover"))
-      ) {
-        return;
-      }
-      isDragging = true;
-      lastPtrX = e.clientX;
-      lastPtrY = e.clientY;
-      canvasWrap.setPointerCapture(e.pointerId);
-    });
-
-    canvasWrap.addEventListener("pointermove", (e) => {
-      const rect = canvasWrap.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      pointerOffsetX = nx * 0.24;
-      pointerOffsetY = ny * 0.18;
-
-      if (isDragging) {
-        const dx = e.clientX - lastPtrX;
-        const dy = e.clientY - lastPtrY;
-        lastPtrX = e.clientX;
-        lastPtrY = e.clientY;
-        rotY += dx * 0.0085;
-        rotX = Math.max(-1.05, Math.min(1.05, rotX + dy * 0.007));
-        velY = dx * 0.0022;
-        velX = dy * 0.0014;
-      }
-    });
-
-    const endDrag = () => {
-      isDragging = false;
-    };
-    canvasWrap.addEventListener("pointerup", endDrag);
-    canvasWrap.addEventListener("pointercancel", endDrag);
-    canvasWrap.addEventListener("pointerleave", () => {
-      isDragging = false;
-      pointerOffsetX = 0;
-      pointerOffsetY = 0;
-      scheduleClose();
-    });
-
-    // 4. Render One Crisp 3D Frame
-    const renderFrame = () => {
-      const curRotX = rotX + pointerOffsetY * 0.5;
-      const curRotY = rotY + pointerOffsetX * 0.6;
-
-      gRingsBack.textContent = "";
-      gNodesBack.textContent = "";
-      gPolyBack.textContent = "";
-      gSynapses.textContent = "";
-      gInnerCore.textContent = "";
-      gPolyFront.textContent = "";
-      gRingsFront.textContent = "";
-      gNodesFront.textContent = "";
-
-      if (pulseRing) {
-        if (pulseProgress < 1) {
-          const eased = 1 - Math.pow(1 - pulseProgress, 3);
-          pulseRing.setAttribute("r", String((54 + eased * 155).toFixed(1)));
-          pulseRing.setAttribute("stroke-opacity", String(((1 - pulseProgress) * 0.48).toFixed(3)));
-        } else {
-          pulseRing.setAttribute("stroke-opacity", "0");
-        }
-      }
-
-      // A) 3 Tilted Orbital Glass Rings
-      ringConfigs.forEach((rc, rIdx) => {
-        const ringPts = [];
-        for (let i = 0; i <= rc.segments; i++) {
-          const theta = (i / rc.segments) * Math.PI * 2;
-          const local = [Math.cos(theta) * rc.radius, Math.sin(theta) * rc.radius, 0];
-          const tilted = rotate3D(local, rc.tiltX, 0, rc.tiltZ);
-          const world = rotate3D(tilted, pointerOffsetY * 0.3, pointerOffsetX * 0.4);
-          ringPts.push(project(world));
-        }
-
-        for (let i = 0; i < rc.segments; i++) {
-          const a = ringPts[i];
-          const b = ringPts[i + 1];
-          const avgZ = (a.z + b.z) * 0.5;
-          const isFront = avgZ < 0;
-          const opacity = isFront ? (rIdx === 0 ? 0.30 : 0.22) : 0.10;
-          const line = makeEl("line", {
-            x1: a.x.toFixed(1),
-            y1: a.y.toFixed(1),
-            x2: b.x.toFixed(1),
-            y2: b.y.toFixed(1),
-            stroke: rc.color,
-            "stroke-width": isFront ? 1.25 : 0.85,
-            "stroke-opacity": opacity,
-          });
-          (isFront ? gRingsFront : gRingsBack).appendChild(line);
-        }
+      // 1. 3D Faceted Glass Icosahedron geometry
+      const PHI = (1 + Math.sqrt(5)) / 2;
+      const rawVerts = [
+        [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
+        [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
+        [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1],
+      ];
+      const outerRadius = 104;
+      const outerVerts = rawVerts.map(([x, y, z]) => {
+        const len = Math.hypot(x, y, z);
+        return [(x / len) * outerRadius, (y / len) * outerRadius, (z / len) * outerRadius];
       });
 
-      // B) Outer Glass Icosahedron
-      const tOuter = outerVerts.map((v) => rotate3D(v, curRotX, curRotY));
-      const pOuter = tOuter.map((v) => project(v));
+      const outerFaces = [
+        [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+        [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+        [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+        [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+      ];
 
-      const facesWithMeta = outerFaces.map((idxList) => {
-        const v0 = tOuter[idxList[0]];
-        const v1 = tOuter[idxList[1]];
-        const v2 = tOuter[idxList[2]];
+      // 2. Inner Counter-Rotating Neural Core
+      const innerR = 48;
+      const innerVerts = [
+        [0, -innerR, 0], [0, innerR, 0],
+        [-innerR, 0, 0], [innerR, 0, 0],
+        [0, 0, -innerR], [0, 0, innerR],
+      ];
+      const innerEdges = [
+        [0, 2], [0, 3], [0, 4], [0, 5],
+        [1, 2], [1, 3], [1, 4], [1, 5],
+        [2, 4], [4, 3], [3, 5], [5, 2],
+      ];
 
-        const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
-        const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
-        let nx = uy * vz - uz * vy;
-        let ny = uz * vx - ux * vz;
-        let nz = ux * vy - uy * vx;
-        const nLen = Math.hypot(nx, ny, nz) || 1;
-        nx /= nLen; ny /= nLen; nz /= nLen;
+      // 3. Three 3D Tilted Gyroscopic Orbital Rings + 8 Platform Nodes
+      const ringConfigs = [
+        { radius: 214, tiltX: 1.18, tiltZ: -0.28, segments: 64, color: "38,125,255" },
+        { radius: 192, tiltX: 1.12, tiltZ: 0.42, segments: 56, color: "20,93,160" },
+        { radius: 170, tiltX: 0.92, tiltZ: -0.66, segments: 52, color: "82,153,255" },
+      ];
 
-        const cx = (v0[0] + v1[0] + v2[0]) / 3;
-        const cy = (v0[1] + v1[1] + v2[1]) / 3;
-        const cz = (v0[2] + v1[2] + v2[2]) / 3;
-        if (nx * cx + ny * cy + nz * cz < 0) {
-          nx = -nx; ny = -ny; nz = -nz;
+      // Precompute local circle points for rings (0 trig per frame for ring geometry!)
+      const ringLocalPts = ringConfigs.map((rc) => {
+        const pts = [];
+        for (let i = 0; i <= rc.segments; i++) {
+          const theta = (i / rc.segments) * Math.PI * 2;
+          const lx = Math.cos(theta) * rc.radius;
+          const ly = Math.sin(theta) * rc.radius;
+          // Pre-apply fixed ring tiltX and tiltZ
+          const cosX = Math.cos(rc.tiltX), sinX = Math.sin(rc.tiltX);
+          const y1 = ly * cosX;
+          const z1 = ly * sinX;
+          const cosZ = Math.cos(rc.tiltZ), sinZ = Math.sin(rc.tiltZ);
+          pts.push([lx * cosZ - y1 * sinZ, lx * sinZ + y1 * cosZ, z1]);
         }
+        return pts;
+      });
 
-        const isFront = nz < 0.08;
-        const lightDot = Math.max(0, -(nx * 0.42 + ny * 0.62 + nz * 0.66));
+      const microOffsets = [
+        [-24, -15], [-16, 18], [26, -13], [22, 17], [0, -22], [32, 3],
+      ];
 
+      const orbitNodes = nodesData.map((item, idx) => {
+        const ringIndex = idx % 3;
+        const sameRingIdx = Math.floor(idx / 3);
+        const countInRing = Math.ceil((nodesData.length - ringIndex) / 3);
+        ctx.font = "700 11px Manrope, Inter, sans-serif";
+        const pillW = Math.max(106, Math.ceil(ctx.measureText(item.label).width) + 34);
         return {
-          pts: idxList.map((i) => `${pOuter[i].x.toFixed(1)},${pOuter[i].y.toFixed(1)}`).join(" "),
-          cz,
-          isFront,
-          lightDot,
+          ...item,
+          ringIndex,
+          baseAngle: (sameRingIdx / countInRing) * Math.PI * 2 + ringIndex * 0.95,
+          speed: ringIndex === 1 ? -0.14 : ringIndex === 0 ? 0.16 : 0.12,
+          pillW,
+          pillH: 30,
         };
       });
 
-      facesWithMeta.sort((a, b) => b.cz - a.cz);
+      // State
+      let rotY = 0.55;
+      let rotX = 0.30;
+      let velY = 0.0038;
+      let velX = 0;
+      let pointerOffsetX = 0;
+      let pointerOffsetY = 0;
+      let isDragging = false;
+      let dragMoved = false;
+      let lastPtrX = 0;
+      let lastPtrY = 0;
+      let hoveredId = null;
+      let orbitSpeedScale = 1;
+      let time = 0;
+      let pulseProgress = 1;
 
-      facesWithMeta.forEach((f) => {
-        if (!f.isFront) {
-          gPolyBack.appendChild(
-            makeEl("polygon", {
-              points: f.pts,
-              fill: "#0D356A",
-              "fill-opacity": "0.13",
-              stroke: "#145DA0",
-              "stroke-opacity": "0.15",
-              "stroke-width": "0.8",
-              "stroke-linejoin": "round",
-            })
-          );
-        } else {
-          const r = Math.round(28 + f.lightDot * 224);
-          const g = Math.round(108 + f.lightDot * 145);
-          const b = Math.round(205 + f.lightDot * 50);
-          const fillOpacity = (0.13 + f.lightDot * 0.42).toFixed(3);
-          const strokeOpacity = (0.32 + f.lightDot * 0.56).toFixed(3);
+      // Hitboxes for hover/click detection (frontmost first)
+      let renderedHitboxes = [];
 
-          gPolyFront.appendChild(
-            makeEl("polygon", {
-              points: f.pts,
-              fill: `rgb(${r},${g},${b})`,
-              "fill-opacity": fillOpacity,
-              stroke: f.lightDot > 0.55 ? "#FFFFFF" : "#DCEEFF",
-              "stroke-opacity": strokeOpacity,
-              "stroke-width": f.lightDot > 0.62 ? "1.3" : "0.95",
-              "stroke-linejoin": "round",
-            })
-          );
+      const rotateXY = (x, y, z, ax, ay) => {
+        const cosX = Math.cos(ax), sinX = Math.sin(ax);
+        const y1 = y * cosX - z * sinX;
+        const z1 = y * sinX + z * cosX;
+        const cosY = Math.cos(ay), sinY = Math.sin(ay);
+        return [x * cosY + z1 * sinY, y1, -x * sinY + z1 * cosY];
+      };
+
+      const project = (x, y, z) => {
+        const scale = FOV / (FOV + z);
+        return { x: CX + x * scale, y: CY + y * scale, z, scale };
+      };
+
+      const drawRoundRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
+
+      const getCanvasCoords = (event) => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((event.clientX - rect.left) / rect.width) * W,
+          y: ((event.clientY - rect.top) / rect.height) * H,
+        };
+      };
+
+      const hitTest = (cx, cy) => {
+        for (let i = renderedHitboxes.length - 1; i >= 0; i--) {
+          const hb = renderedHitboxes[i];
+          if (
+            cx >= hb.x - hb.hw &&
+            cx <= hb.x + hb.hw &&
+            cy >= hb.y - hb.hh &&
+            cy <= hb.y + hb.hh
+          ) {
+            return hb.node;
+          }
         }
-      });
+        return null;
+      };
 
-      pOuter.forEach((pt) => {
-        if (pt.z < 12) {
-          gPolyFront.appendChild(
-            makeEl("circle", {
-              cx: pt.x.toFixed(1),
-              cy: pt.y.toFixed(1),
-              r: (1.5 + (1 - (pt.z + outerRadius) / (outerRadius * 2)) * 1.3).toFixed(1),
-              fill: "#FFFFFF",
-              "fill-opacity": "0.80",
-            })
-          );
-        }
-      });
+      // Pre-create reusable radial gradients
+      const floorGrad = ctx.createRadialGradient(CX, 424, 10, CX, 424, 152);
+      floorGrad.addColorStop(0, "rgba(7, 27, 58, 0.16)");
+      floorGrad.addColorStop(0.55, "rgba(20, 93, 160, 0.06)");
+      floorGrad.addColorStop(1, "rgba(20, 93, 160, 0)");
 
-      // C) Inner Neural Core
-      const tInner = innerVerts.map((v) => rotate3D(v, -curRotX * 1.15 + 0.4, -curRotY * 1.35));
-      const pInner = tInner.map((v) => project(v));
-      const breathe = prefersReducedMotion ? 0 : Math.sin(time * 2.2) * 2.2;
+      const haloGrad = ctx.createRadialGradient(CX, CY, 16, CX, CY, 152);
+      haloGrad.addColorStop(0, "rgba(38, 125, 255, 0.28)");
+      haloGrad.addColorStop(0.5, "rgba(82, 153, 255, 0.11)");
+      haloGrad.addColorStop(1, "rgba(220, 238, 255, 0)");
 
-      gInnerCore.appendChild(
-        makeEl("circle", {
-          cx: CX,
-          cy: CY,
-          r: (22 + breathe).toFixed(1),
-          fill: "url(#core-nucleus)",
-          filter: "url(#core-glow)",
-        })
-      );
-
-      innerEdges.forEach(([a, b]) => {
-        const pa = pInner[a];
-        const pb = pInner[b];
-        gInnerCore.appendChild(
-          makeEl("line", {
-            x1: pa.x.toFixed(1),
-            y1: pa.y.toFixed(1),
-            x2: pb.x.toFixed(1),
-            y2: pb.y.toFixed(1),
-            stroke: "#FFFFFF",
-            "stroke-opacity": "0.65",
-            "stroke-width": "1.1",
-          })
-        );
-      });
-
-      pInner.forEach((pt) => {
-        gInnerCore.appendChild(
-          makeEl("circle", {
-            cx: pt.x.toFixed(1),
-            cy: pt.y.toFixed(1),
-            r: "3",
-            fill: "#DCEEFF",
-            stroke: "#267DFF",
-            "stroke-width": "1",
-          })
-        );
-      });
-
-      // D) 8 Orbiting Platform Constellation Nodes (OpenRouter-style clusters + pills)
-      const projectedNodes = orbitNodes.map((node) => {
-        const rc = ringConfigs[node.ringIndex];
-        const angle = node.baseAngle + (prefersReducedMotion ? 0 : time * node.speed);
-        const local = [Math.cos(angle) * rc.radius, Math.sin(angle) * rc.radius, 0];
-        const tilted = rotate3D(local, rc.tiltX, 0, rc.tiltZ);
-        const world = rotate3D(tilted, pointerOffsetY * 0.3, pointerOffsetX * 0.4);
-        const proj = project(world);
-        lastNodePos.set(node.id, proj);
-        return { node, proj };
-      });
-
-      projectedNodes.sort((a, b) => b.proj.z - a.proj.z);
-
-      projectedNodes.forEach(({ node, proj }) => {
-        const isSelected = node.id === activeNodeId;
-        const isFront = proj.z < 12;
-
-        // Synaptic beam connecting platform node to central intelligence core
-        const midX = (CX + proj.x) * 0.5;
-        const midY = (CY + proj.y) * 0.5 - (isFront ? 12 : -8);
-        const pathD = `M ${CX} ${CY} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${proj.x.toFixed(1)} ${proj.y.toFixed(1)}`;
-
-        gSynapses.appendChild(
-          makeEl("path", {
-            d: pathD,
-            stroke: isSelected ? "#267DFF" : "#145DA0",
-            "stroke-width": isSelected ? "1.8" : "0.9",
-            "stroke-opacity": isSelected ? "0.75" : "0.14",
-            "stroke-dasharray": isSelected ? "none" : "3 5",
-            fill: "none",
-          })
-        );
-
-        if (isSelected && !prefersReducedMotion) {
-          const t = (time * 0.9) % 1;
-          const inv = 1 - t;
-          const sx = inv * inv * CX + 2 * inv * t * midX + t * t * proj.x;
-          const sy = inv * inv * CY + 2 * inv * t * midY + t * t * proj.y;
-          gSynapses.appendChild(
-            makeEl("circle", {
-              cx: sx.toFixed(1),
-              cy: sy.toFixed(1),
-              r: "3.4",
-              fill: "#267DFF",
-              filter: "url(#core-glow)",
-            })
-          );
-        }
-
+      const drawNodePill = (node, proj, isHovered, isFront) => {
         const scale = Math.max(0.76, Math.min(1.06, proj.scale));
-        const pillW = Math.max(106, node.label.length * 6.8 + 30);
-        const pillH = 30;
-        const group = makeEl("g", {
-          "data-orbit-node": node.id,
-          transform: `translate(${proj.x.toFixed(1)}, ${proj.y.toFixed(1)}) scale(${scale.toFixed(3)})`,
-          opacity: isSelected ? "1" : isFront ? "0.96" : "0.62",
-          style: "cursor: pointer;",
-          filter: isFront || isSelected ? "url(#node-shadow)" : "none",
-        });
+        const alpha = isHovered ? 1 : isFront ? 0.96 : 0.62;
+        const w = node.pillW;
+        const h = node.pillH;
 
-        // OpenRouter-style subtle radial constellation micro-dots around each platform node
-        const clusterSpread = isSelected ? 1.25 : 0.9;
-        microOffsets.forEach(([ox, oy], mIdx) => {
-          const dx = ox * clusterSpread + (ox > 0 ? pillW * 0.34 : -pillW * 0.34);
-          const dy = oy * clusterSpread;
-          if (isSelected) {
-            group.appendChild(
-              makeEl("line", {
-                x1: (ox > 0 ? pillW * 0.42 : -pillW * 0.42).toFixed(1),
-                y1: "0",
-                x2: dx.toFixed(1),
-                y2: dy.toFixed(1),
-                stroke: "#267DFF",
-                "stroke-opacity": "0.35",
-                "stroke-width": "0.85",
-              })
-            );
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(proj.x, proj.y);
+        ctx.scale(scale, scale);
+
+        // OpenRouter-style subtle radial micro-constellation dots
+        const spread = isHovered ? 1.24 : 0.88;
+        for (let m = 0; m < microOffsets.length; m++) {
+          const [ox, oy] = microOffsets[m];
+          const dx = ox * spread + (ox > 0 ? w * 0.34 : -w * 0.34);
+          const dy = oy * spread;
+          if (isHovered) {
+            ctx.beginPath();
+            ctx.moveTo(ox > 0 ? w * 0.42 : -w * 0.42, 0);
+            ctx.lineTo(dx, dy);
+            ctx.strokeStyle = "rgba(38, 125, 255, 0.38)";
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
           }
-          group.appendChild(
-            makeEl("circle", {
-              cx: dx.toFixed(1),
-              cy: dy.toFixed(1),
-              r: isSelected ? (mIdx % 2 === 0 ? "2.6" : "1.8") : "1.4",
-              fill: isSelected ? "#267DFF" : "#145DA0",
-              "fill-opacity": isSelected ? "0.82" : "0.26",
-            })
-          );
-        });
+          ctx.beginPath();
+          ctx.arc(dx, dy, isHovered ? (m % 2 === 0 ? 2.5 : 1.7) : 1.35, 0, Math.PI * 2);
+          ctx.fillStyle = isHovered ? "rgba(38, 125, 255, 0.88)" : "rgba(20, 93, 160, 0.26)";
+          ctx.fill();
+        }
 
-        // Outer glass pill container
-        group.appendChild(
-          makeEl("rect", {
-            x: (-pillW / 2).toFixed(1),
-            y: (-pillH / 2).toFixed(1),
-            width: pillW.toFixed(1),
-            height: pillH,
-            rx: "11",
-            fill: isSelected ? "#071B3A" : "#FFFFFF",
-            "fill-opacity": isSelected ? "0.95" : "0.86",
-            stroke: isSelected ? "#267DFF" : "#FFFFFF",
-            "stroke-opacity": isSelected ? "0.90" : "0.96",
-            "stroke-width": isSelected ? "1.5" : "1.1",
+        // Crisp subtle soft drop shadow (lightweight canvas shadow only on front/hovered)
+        if (isHovered || isFront) {
+          ctx.shadowColor = isHovered ? "rgba(38, 125, 255, 0.28)" : "rgba(7, 27, 58, 0.14)";
+          ctx.shadowBlur = isHovered ? 16 : 10;
+          ctx.shadowOffsetY = 5;
+        }
+
+        drawRoundRect(-w / 2, -h / 2, w, h, 11);
+        ctx.fillStyle = isHovered ? "rgba(7, 27, 58, 0.95)" : "rgba(255, 255, 255, 0.88)";
+        ctx.fill();
+
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        ctx.lineWidth = isHovered ? 1.5 : 1.1;
+        ctx.strokeStyle = isHovered ? "rgba(82, 153, 255, 0.92)" : "rgba(255, 255, 255, 0.96)";
+        ctx.stroke();
+
+        // Status indicator dot
+        ctx.beginPath();
+        ctx.arc(-w / 2 + 13, 0, isHovered ? 3.4 : 2.7, 0, Math.PI * 2);
+        ctx.fillStyle = isHovered ? "#5299FF" : "#267DFF";
+        ctx.fill();
+
+        // Platform Label
+        ctx.font = "700 11px Manrope, Inter, sans-serif";
+        ctx.fillStyle = isHovered ? "#FFFFFF" : "#071B3A";
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left";
+        ctx.fillText(node.label, -w / 2 + 23, 0.5);
+
+        // Minimal Hover-Only Category Tag right above the pill (zero paragraphs/explanations)
+        if (isHovered) {
+          ctx.font = "600 9.5px JetBrains Mono, monospace";
+          const tagText = node.category.toUpperCase();
+          const tagW = Math.ceil(ctx.measureText(tagText).width) + 16;
+          drawRoundRect(-tagW / 2, -h / 2 - 24, tagW, 18, 6);
+          ctx.fillStyle = "rgba(38, 125, 255, 0.94)";
+          ctx.fill();
+          ctx.fillStyle = "#FFFFFF";
+          ctx.textAlign = "center";
+          ctx.fillText(tagText, 0, -h / 2 - 14.5);
+        }
+
+        ctx.restore();
+      };
+
+      const renderFrame = () => {
+        ctx.clearRect(0, 0, W, H);
+        renderedHitboxes = [];
+
+        const curRotX = rotX + pointerOffsetY * 0.45;
+        const curRotY = rotY + pointerOffsetX * 0.55;
+        const ringRotX = pointerOffsetY * 0.28;
+        const ringRotY = pointerOffsetX * 0.36;
+
+        // Ground shadow
+        ctx.save();
+        ctx.translate(CX, 424);
+        ctx.scale(1, 0.16);
+        ctx.beginPath();
+        ctx.arc(0, 0, 152, 0, Math.PI * 2);
+        ctx.fillStyle = floorGrad;
+        ctx.fill();
+        ctx.restore();
+
+        // Ambient halo behind core
+        ctx.beginPath();
+        ctx.arc(CX, CY, 152, 0, Math.PI * 2);
+        ctx.fillStyle = haloGrad;
+        ctx.fill();
+
+        // Ripple wave on click
+        if (pulseProgress < 1) {
+          const eased = 1 - Math.pow(1 - pulseProgress, 3);
+          ctx.beginPath();
+          ctx.arc(CX, CY, 52 + eased * 150, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(38, 125, 255, ${((1 - pulseProgress) * 0.45).toFixed(3)})`;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        // Pre-project all 3 rings once
+        const projectedRings = ringLocalPts.map((pts) =>
+          pts.map(([lx, ly, lz]) => {
+            const [wx, wy, wz] = rotateXY(lx, ly, lz, ringRotX, ringRotY);
+            return project(wx, wy, wz);
           })
         );
 
-        group.appendChild(
-          makeEl("circle", {
-            cx: (-pillW / 2 + 13).toFixed(1),
-            cy: "0",
-            r: isSelected ? "3.4" : "2.8",
-            fill: isSelected ? "#5299FF" : "#267DFF",
-          })
-        );
-
-        const labelEl = makeEl("text", {
-          x: (-pillW / 2 + 23).toFixed(1),
-          y: "3.8",
-          fill: isSelected ? "#FFFFFF" : "#071B3A",
-          "font-family": "Manrope, Inter, sans-serif",
-          "font-size": "10.8",
-          "font-weight": "700",
+        // Pre-project all 8 platform nodes
+        const projectedNodes = orbitNodes.map((node) => {
+          const rc = ringConfigs[node.ringIndex];
+          const angle = node.baseAngle + (prefersReducedMotion ? 0 : time * node.speed);
+          const lx = Math.cos(angle) * rc.radius;
+          const ly = Math.sin(angle) * rc.radius;
+          const cosX = Math.cos(rc.tiltX), sinX = Math.sin(rc.tiltX);
+          const y1 = ly * cosX, z1 = ly * sinX;
+          const cosZ = Math.cos(rc.tiltZ), sinZ = Math.sin(rc.tiltZ);
+          const tx = lx * cosZ - y1 * sinZ;
+          const ty = lx * sinZ + y1 * cosZ;
+          const [wx, wy, wz] = rotateXY(tx, ty, z1, ringRotX, ringRotY);
+          return { node, proj: project(wx, wy, wz) };
         });
-        labelEl.textContent = node.label;
-        group.appendChild(labelEl);
 
-        (isFront || isSelected ? gNodesFront : gNodesBack).appendChild(group);
+        projectedNodes.sort((a, b) => b.proj.z - a.proj.z);
+
+        // PASS 1: Back orbital rings
+        projectedRings.forEach((pts, rIdx) => {
+          const col = ringConfigs[rIdx].color;
+          ctx.strokeStyle = `rgba(${col}, 0.11)`;
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          for (let i = 0; i < pts.length - 1; i++) {
+            if ((pts[i].z + pts[i + 1].z) * 0.5 >= 0) {
+              ctx.moveTo(pts[i].x, pts[i].y);
+              ctx.lineTo(pts[i + 1].x, pts[i + 1].y);
+            }
+          }
+          ctx.stroke();
+        });
+
+        // PASS 2: Back platform nodes
+        projectedNodes.forEach(({ node, proj }) => {
+          const isHovered = node.id === hoveredId;
+          if (proj.z >= 12 && !isHovered) {
+            drawNodePill(node, proj, false, false);
+            const s = Math.max(0.76, Math.min(1.06, proj.scale));
+            renderedHitboxes.push({
+              node,
+              x: proj.x,
+              y: proj.y,
+              hw: (node.pillW * s) / 2 + 6,
+              hh: (node.pillH * s) / 2 + 6,
+            });
+          }
+        });
+
+        // PASS 3: Outer Glass Icosahedron Back & Front Faces
+        const tOuter = outerVerts.map(([x, y, z]) => rotateXY(x, y, z, curRotX, curRotY));
+        const pOuter = tOuter.map(([x, y, z]) => project(x, y, z));
+
+        const backFaces = [];
+        const frontFaces = [];
+
+        for (let f = 0; f < outerFaces.length; f++) {
+          const [i0, i1, i2] = outerFaces[f];
+          const v0 = tOuter[i0], v1 = tOuter[i1], v2 = tOuter[i2];
+          const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
+          const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+
+          const cx = (v0[0] + v1[0] + v2[0]) / 3;
+          const cy = (v0[1] + v1[1] + v2[1]) / 3;
+          const cz = (v0[2] + v1[2] + v2[2]) / 3;
+          if (nx * cx + ny * cy + nz * cz < 0) {
+            nx = -nx; ny = -ny; nz = -nz;
+          }
+
+          const item = {
+            p0: pOuter[i0],
+            p1: pOuter[i1],
+            p2: pOuter[i2],
+            cz,
+            lightDot: Math.max(0, -(nx * 0.42 + ny * 0.62 + nz * 0.66)),
+          };
+          if (nz < 0.08) frontFaces.push(item);
+          else backFaces.push(item);
+        }
+
+        backFaces.sort((a, b) => b.cz - a.cz);
+        frontFaces.sort((a, b) => b.cz - a.cz);
+
+        // Draw back translucent navy-blue facets
+        backFaces.forEach(({ p0, p1, p2 }) => {
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(13, 53, 106, 0.13)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(20, 93, 160, 0.16)";
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        });
+
+        // PASS 4: Synaptic connections from nodes to central core
+        projectedNodes.forEach(({ node, proj }) => {
+          const isHovered = node.id === hoveredId;
+          const isFront = proj.z < 12;
+          const midX = (CX + proj.x) * 0.5;
+          const midY = (CY + proj.y) * 0.5 - (isFront ? 12 : -8);
+
+          ctx.beginPath();
+          ctx.moveTo(CX, CY);
+          ctx.quadraticCurveTo(midX, midY, proj.x, proj.y);
+          ctx.strokeStyle = isHovered ? "rgba(38, 125, 255, 0.78)" : "rgba(20, 93, 160, 0.14)";
+          ctx.lineWidth = isHovered ? 1.8 : 0.85;
+          ctx.setLineDash(isHovered ? [] : [3, 5]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          if (isHovered && !prefersReducedMotion) {
+            const t = (time * 1.1) % 1;
+            const inv = 1 - t;
+            const sx = inv * inv * CX + 2 * inv * t * midX + t * t * proj.x;
+            const sy = inv * inv * CY + 2 * inv * t * midY + t * t * proj.y;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = "#267DFF";
+            ctx.fill();
+          }
+        });
+
+        // PASS 5: Inner Counter-Rotating Neural Core + Luminous Nucleus
+        const breathe = prefersReducedMotion ? 0 : Math.sin(time * 2.2) * 2.1;
+        const nucR = 22 + breathe;
+        const nucGrad = ctx.createRadialGradient(CX - 5, CY - 6, 2, CX, CY, nucR);
+        nucGrad.addColorStop(0, "#FFFFFF");
+        nucGrad.addColorStop(0.38, "rgba(155, 200, 255, 0.94)");
+        nucGrad.addColorStop(0.74, "rgba(38, 125, 255, 0.88)");
+        nucGrad.addColorStop(1, "rgba(7, 27, 58, 0.92)");
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, nucR, 0, Math.PI * 2);
+        ctx.fillStyle = nucGrad;
+        ctx.fill();
+
+        const tInner = innerVerts.map(([x, y, z]) =>
+          rotateXY(x, y, z, -curRotX * 1.15 + 0.4, -curRotY * 1.35)
+        );
+        const pInner = tInner.map(([x, y, z]) => project(x, y, z));
+
+        ctx.beginPath();
+        innerEdges.forEach(([a, b]) => {
+          ctx.moveTo(pInner[a].x, pInner[a].y);
+          ctx.lineTo(pInner[b].x, pInner[b].y);
+        });
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        pInner.forEach((pt) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = "#DCEEFF";
+          ctx.fill();
+          ctx.strokeStyle = "#267DFF";
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        });
+
+        // PASS 6: Front Refractive Glass Facets + Vertex Specular Dots
+        frontFaces.forEach(({ p0, p1, p2, lightDot }) => {
+          const r = Math.round(28 + lightDot * 224);
+          const g = Math.round(108 + lightDot * 145);
+          const b = Math.round(205 + lightDot * 50);
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(${r},${g},${b},${(0.13 + lightDot * 0.42).toFixed(3)})`;
+          ctx.fill();
+          ctx.strokeStyle =
+            lightDot > 0.55
+              ? `rgba(255,255,255,${(0.35 + lightDot * 0.55).toFixed(3)})`
+              : `rgba(220,238,255,${(0.30 + lightDot * 0.50).toFixed(3)})`;
+          ctx.lineWidth = lightDot > 0.62 ? 1.3 : 0.95;
+          ctx.stroke();
+        });
+
+        pOuter.forEach((pt) => {
+          if (pt.z < 12) {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 1.8, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255,255,255,0.82)";
+            ctx.fill();
+          }
+        });
+
+        // PASS 7: Front orbital rings
+        projectedRings.forEach((pts, rIdx) => {
+          const col = ringConfigs[rIdx].color;
+          ctx.strokeStyle = `rgba(${col}, ${rIdx === 0 ? 0.30 : 0.22})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          for (let i = 0; i < pts.length - 1; i++) {
+            if ((pts[i].z + pts[i + 1].z) * 0.5 < 0) {
+              ctx.moveTo(pts[i].x, pts[i].y);
+              ctx.lineTo(pts[i + 1].x, pts[i + 1].y);
+            }
+          }
+          ctx.stroke();
+        });
+
+        // PASS 8: Front & Hovered Platform Nodes (hovered drawn very last so always on top)
+        let hoveredEntry = null;
+        projectedNodes.forEach((entry) => {
+          const { node, proj } = entry;
+          if (node.id === hoveredId) {
+            hoveredEntry = entry;
+            return;
+          }
+          if (proj.z < 12) {
+            drawNodePill(node, proj, false, true);
+            const s = Math.max(0.76, Math.min(1.06, proj.scale));
+            renderedHitboxes.push({
+              node,
+              x: proj.x,
+              y: proj.y,
+              hw: (node.pillW * s) / 2 + 6,
+              hh: (node.pillH * s) / 2 + 6,
+            });
+          }
+        });
+
+        if (hoveredEntry) {
+          const { node, proj } = hoveredEntry;
+          drawNodePill(node, proj, true, true);
+          const s = Math.max(0.76, Math.min(1.06, proj.scale));
+          renderedHitboxes.push({
+            node,
+            x: proj.x,
+            y: proj.y,
+            hw: (node.pillW * s) / 2 + 8,
+            hh: (node.pillH * s) / 2 + 8,
+          });
+        }
+      };
+
+      // Pointer Events (Hover + Drag + Click-to-Contact)
+      wrap.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        dragMoved = false;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        wrap.setPointerCapture(e.pointerId);
       });
 
-      // Keep floating OpenRouter-style popover anchored cleanly if open
-      if (activeNodeId && popover && !popover.hidden) {
-        positionPopover(activeNodeId);
-      }
-    };
+      wrap.addEventListener("pointermove", (e) => {
+        const rect = wrap.getBoundingClientRect();
+        pointerOffsetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.24;
+        pointerOffsetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.18;
 
-    // Pause animation loop off-screen
-    let isVisible = true;
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          isVisible = entries[0]?.isIntersecting ?? true;
-        },
-        { threshold: 0.05 }
-      );
-      obs.observe(svgEl);
-    }
+        if (isDragging) {
+          const dx = e.clientX - lastPtrX;
+          const dy = e.clientY - lastPtrY;
+          if (Math.hypot(dx, dy) > 3) dragMoved = true;
+          lastPtrX = e.clientX;
+          lastPtrY = e.clientY;
+          rotY += dx * 0.0085;
+          rotX = Math.max(-1.05, Math.min(1.05, rotX + dy * 0.007));
+          velY = dx * 0.0022;
+          velX = dy * 0.0014;
+          return;
+        }
 
-    let prevTs = performance.now();
-    const tick = (ts) => {
-      const dt = Math.min(0.05, (ts - prevTs) / 1000);
-      prevTs = ts;
+        const { x, y } = getCanvasCoords(e);
+        const hit = hitTest(x, y);
+        const nextId = hit ? hit.id : null;
+        if (nextId !== hoveredId) {
+          hoveredId = nextId;
+          wrap.style.cursor = hoveredId ? "pointer" : "grab";
+          if (hoveredId && !prefersReducedMotion) pulseProgress = 0;
+          if (prefersReducedMotion) renderFrame();
+        }
+      });
 
-      if (isVisible) {
-        if (!prefersReducedMotion) {
-          // Gently slow orbit while inspecting a floating popover so clicking is effortless
-          const targetSpeed = activeNodeId ? 0.08 : 1;
-          orbitSpeedScale += (targetSpeed - orbitSpeedScale) * 0.1;
-          time += dt * orbitSpeedScale;
-
-          if (!isDragging) {
-            rotY += velY * (activeNodeId ? 0.35 : 1);
-            rotX = Math.max(-0.95, Math.min(0.95, rotX + velX));
-            velY += (0.0038 - velY) * 0.04;
-            velX *= 0.92;
-          }
-          if (pulseProgress < 1) {
-            pulseProgress = Math.min(1, pulseProgress + dt * 1.15);
+      wrap.addEventListener("pointerup", (e) => {
+        if (isDragging && !dragMoved) {
+          const { x, y } = getCanvasCoords(e);
+          const hit = hitTest(x, y);
+          if (hit) {
+            const selectEl = document.getElementById("contact-interest");
+            if (selectEl instanceof HTMLSelectElement) {
+              selectEl.value = hit.interestArea;
+            }
+            document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+          } else {
+            pulseProgress = 0;
           }
         }
-        renderFrame();
+        isDragging = false;
+      });
+
+      wrap.addEventListener("pointercancel", () => {
+        isDragging = false;
+      });
+
+      wrap.addEventListener("pointerleave", () => {
+        isDragging = false;
+        hoveredId = null;
+        pointerOffsetX = 0;
+        pointerOffsetY = 0;
+        wrap.style.cursor = "grab";
+        if (prefersReducedMotion) renderFrame();
+      });
+
+      // Pause cleanly when scrolled out of view
+      let isVisible = true;
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            isVisible = entries[0]?.isIntersecting ?? true;
+          },
+          { threshold: 0.05 }
+        );
+        obs.observe(canvas);
       }
 
+      let prevTs = performance.now();
+      const tick = (ts) => {
+        const dt = Math.min(0.05, (ts - prevTs) / 1000);
+        prevTs = ts;
+
+        if (isVisible) {
+          if (!prefersReducedMotion) {
+            const targetSpeed = hoveredId ? 0.14 : 1;
+            orbitSpeedScale += (targetSpeed - orbitSpeedScale) * 0.12;
+            time += dt * orbitSpeedScale;
+
+            if (!isDragging) {
+              rotY += velY * (hoveredId ? 0.4 : 1);
+              rotX = Math.max(-0.95, Math.min(0.95, rotX + velX));
+              velY += (0.0038 - velY) * 0.04;
+              velX *= 0.92;
+            }
+            if (pulseProgress < 1) {
+              pulseProgress = Math.min(1, pulseProgress + dt * 1.15);
+            }
+          }
+          renderFrame();
+        }
+
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(tick);
+        }
+      };
+
+      renderFrame();
       if (!prefersReducedMotion) {
         requestAnimationFrame(tick);
       }
-    };
-
-    renderFrame();
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(tick);
     }
   }
 </script>

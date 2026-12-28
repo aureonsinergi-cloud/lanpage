@@ -254,7 +254,7 @@ const EN_COPY: LocalizedSiteCopy = {
     ],
     credibilityStatement:
       "Business thinking. Intelligent technology. Practical execution.",
-    dragHint: "Hover or click a platform · Drag to rotate",
+    dragHint: "Hover a platform · Drag to rotate 3D core",
     popoverOutputPrefix: "Capabilities",
     popoverCta: "Discuss this system",
     coreAriaLabel:
@@ -484,7 +484,7 @@ const ID_COPY: LocalizedSiteCopy = {
     ],
     credibilityStatement:
       "Pemikiran bisnis. Teknologi cerdas. Eksekusi nyata.",
-    dragHint: "Arahkan kursor / klik platform · Geser untuk putar",
+    dragHint: "Arahkan kursor ke platform · Geser untuk putar inti 3D",
     popoverOutputPrefix: "Cakupan",
     popoverCta: "Diskusikan sistem ini",
     coreAriaLabel:

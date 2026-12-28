@@ -7,17 +7,25 @@ interface Props {
   locale?: Locale;
   isSubpage?: boolean;
   subpageSlug?: "privacy" | "terms";
+  customEnHref?: string;
+  customIdHref?: string;
 }
 
-const { locale = "en", isSubpage = false, subpageSlug } = Astro.props;
+const {
+  locale = "en",
+  isSubpage = false,
+  subpageSlug,
+  customEnHref,
+  customIdHref,
+} = Astro.props;
 const copy = getCopy(locale);
 
 const basePrefix = locale === "id" ? "/id" : "";
 const resolveHref = (hashHref: string) =>
-  isSubpage ? `${basePrefix || "/"}${basePrefix ? hashHref : hashHref}` : hashHref;
+  isSubpage ? `${basePrefix || "/"}${hashHref}` : hashHref;
 
-const enSwitchHref = subpageSlug ? `/${subpageSlug}` : "/";
-const idSwitchHref = subpageSlug ? `/id/${subpageSlug}` : "/id";
+const enSwitchHref = customEnHref ?? (subpageSlug ? `/${subpageSlug}` : "/");
+const idSwitchHref = customIdHref ?? (subpageSlug ? `/id/${subpageSlug}` : "/id");
 ---
 
 <header class="sticky top-0 z-50 px-4 pt-3.5 sm:px-6 lg:px-8">

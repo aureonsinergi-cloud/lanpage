@@ -1,0 +1,209 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import Icon from "@/components/Icon.astro";
+import { SITE_CONFIG } from "@/data/aureon";
+import type { Locale } from "@/data/i18n";
+import {
+  PROGRAMMATIC_SOLUTIONS,
+  getLocalizedSolution,
+  type ProgrammaticSolution,
+} from "@/data/solutions";
+
+interface Props {
+  locale: Locale;
+  solution: ProgrammaticSolution;
+}
+
+const { locale, solution } = Astro.props;
+const content = getLocalizedSolution(solution, locale);
+const isId = locale === "id";
+const siteUrl = SITE_CONFIG.siteUrl;
+
+const canonicalPath = isId ? `/id/solusi/${solution.slug}` : `/solutions/${solution.slug}`;
+const enPath = `/solutions/${solution.slug}`;
+const idPath = `/id/solusi/${solution.slug}`;
+const homeHref = isId ? "/id" : "/";
+const contactHref = isId ? "/id#contact" : "/#contact";
+
+const breadcrumbs = [
+  { name: isId ? "Beranda" : "Home", url: `${siteUrl}${homeHref}` },
+  { name: isId ? "Solusi" : "Solutions", url: `${siteUrl}${homeHref}#solutions` },
+  { name: content.headline, url: `${siteUrl}${canonicalPath}` },
+];
+
+const related = PROGRAMMATIC_SOLUTIONS.filter((item) => item.slug !== solution.slug).slice(0, 3);
+---
+
+<Layout
+  locale={locale}
+  title={content.seoTitle}
+  description={content.seoDescription}
+  canonicalPath={canonicalPath}
+  alternateEnPath={enPath}
+  alternateIdPath={idPath}
+  faqs={content.faqs}
+  breadcrumbs={breadcrumbs}
+  serviceSchema={{
+    name: content.headline,
+    description: content.directAnswer,
+    url: `${siteUrl}${canonicalPath}`,
+  }}
+>
+  <Navbar locale={locale} isSubpage={true} customEnHref={enPath} customIdHref={idPath} />
+
+  <main id="main-content" class="surface-light-atmosphere py-14 sm:py-20">
+    <article class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted">
+        <a href={homeHref} class="transition-colors hover:text-navy-900">
+          {isId ? "Beranda" : "Home"}
+        </a>
+        <span aria-hidden="true">/</span>
+        <a href={`${homeHref}#solutions`} class="transition-colors hover:text-navy-900">
+          {isId ? "Solusi" : "Solutions"}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-navy-900">{content.eyebrow}</span>
+      </nav>
+
+      <!-- Hero Summary + Direct Answer Block (GEO-Optimized First 50 Words) -->
+      <header class="glass-panel-strong rounded-3xl p-7 sm:p-10">
+        <span class="glass-badge inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-royal-600">
+          <span class="h-2 w-2 rounded-full bg-electric-500"></span>
+          {content.eyebrow}
+        </span>
+
+        <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+          {content.headline}
+        </h1>
+
+        <p class="mt-5 text-base leading-relaxed text-ink-body sm:text-lg">
+          {content.directAnswer}
+        </p>
+
+        <p class="mt-4 rounded-2xl border border-royal-600/14 bg-ice-50/85 px-4 py-3 text-sm font-medium text-navy-900">
+          {content.bestFor}
+        </p>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={contactHref}
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-navy-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-royal-600"
+          >
+            <span>{isId ? "Diskusikan Kebutuhan Bisnis Anda" : "Discuss Your Requirements"}</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(`[Aureon] ${content.headline}`)}`}
+            class="glass-panel inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-navy-900 hover:bg-white"
+          >
+            <Icon name="mail" class="h-4 w-4" />
+            <span>{SITE_CONFIG.contactEmail}</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Core Modules -->
+      <section class="mt-10 glass-panel rounded-3xl p-7 sm:p-9">
+        <h2 class="text-2xl font-bold text-navy-900">
+          {isId ? "Cakupan & Kapabilitas Utama" : "Core Capabilities & Scope"}
+        </h2>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          {
+            content.modules.map((mod) => (
+              <li class="flex items-start gap-3 rounded-2xl border border-white/85 bg-white/75 p-4 text-sm font-medium leading-relaxed text-navy-900">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-electric-500"></span>
+                <span>{mod}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Structured Before vs After Comparison Table (Strong AI Extraction Signal) -->
+      <section class="mt-10 glass-panel rounded-3xl p-7 sm:p-9">
+        <h2 class="text-2xl font-bold text-navy-900">
+          {isId ? "Perbandingan Operasional: Sebelum vs Sesudah" : "Operational Comparison: Before vs. After"}
+        </h2>
+
+        <div class="mt-5 overflow-x-auto">
+          <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-navy-900/12 text-xs font-semibold tracking-wide text-royal-600 uppercase">
+                <th class="py-3 pr-4">{isId ? "Aspek" : "Area"}</th>
+                <th class="px-4 py-3">{isId ? "Kondisi Manual / Terpisah" : "Before (Manual / Scattered)"}</th>
+                <th class="py-3 pl-4">{isId ? "Setelah Implementasi Aureon" : "After Aureon Implementation"}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-navy-900/8">
+              {
+                content.comparison.map((row) => (
+                  <tr>
+                    <td class="py-4 pr-4 font-semibold text-navy-900">{row.aspect}</td>
+                    <td class="px-4 py-4 text-ink-muted">{row.before}</td>
+                    <td class="py-4 pl-4 font-medium text-navy-900">{row.after}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Solution-Specific FAQ (Matched with JSON-LD FAQPage) -->
+      <section class="mt-10 glass-panel rounded-3xl p-7 sm:p-9">
+        <h2 class="text-2xl font-bold text-navy-900">
+          {isId ? "Pertanyaan yang Sering Diajukan" : "Frequently Asked Questions"}
+        </h2>
+        <div class="mt-5 space-y-4">
+          {
+            content.faqs.map((faq) => (
+              <div class="rounded-2xl border border-white/85 bg-white/75 p-5">
+                <h3 class="text-base font-bold text-navy-900">{faq.question}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-body">{faq.answer}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Related Solutions Internal Linking (Crawling & Topical Authority) -->
+      <section class="mt-10">
+        <h2 class="text-lg font-bold text-navy-900">
+          {isId ? "Solusi Bisnis Lainnya dari Aureon" : "Other Business Solutions by Aureon"}
+        </h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-3">
+          {
+            related.map((item) => {
+              const rel = getLocalizedSolution(item, locale);
+              const relHref = isId ? `/id/solusi/${item.slug}` : `/solutions/${item.slug}`;
+              return (
+                <a
+                  href={relHref}
+                  class="glass-card-fast flex flex-col justify-between rounded-2xl p-5"
+                >
+                  <div>
+                    <p class="text-[0.68rem] font-semibold text-royal-600 uppercase">
+                      {rel.eyebrow}
+                    </p>
+                    <p class="mt-2 font-[var(--font-display)] text-sm font-bold text-navy-900">
+                      {rel.headline}
+                    </p>
+                  </div>
+                  <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-royal-600">
+                    <span>{isId ? "Pelajari solusi" : "Explore solution"}</span>
+                    <Icon name="arrow-right" class="h-3.5 w-3.5" />
+                  </span>
+                </a>
+              );
+            })
+          }
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <Footer locale={locale} isSubpage={true} customEnHref={enPath} customIdHref={idPath} />
+</Layout>

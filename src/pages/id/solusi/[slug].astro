@@ -1,0 +1,15 @@
+---
+import SolutionDetailPage from "@/components/SolutionDetailPage.astro";
+import { PROGRAMMATIC_SOLUTIONS } from "@/data/solutions";
+
+export function getStaticPaths() {
+  return PROGRAMMATIC_SOLUTIONS.map((solution) => ({
+    params: { slug: solution.slug },
+    props: { solution },
+  }));
+}
+
+const { solution } = Astro.props;
+---
+
+<SolutionDetailPage locale="id" solution={solution} />
