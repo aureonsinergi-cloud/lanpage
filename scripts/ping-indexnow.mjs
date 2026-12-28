@@ -4,7 +4,7 @@
  *   PUBLIC_SITE_URL=https://yourdomain.com npm run seo:ping
  */
 
-const siteUrl = (process.env.PUBLIC_SITE_URL || "https://aureonsinergi.com").replace(/\/+$/, "");
+const siteUrl = (process.env.PUBLIC_SITE_URL || "https://aureon.id").replace(/\/+$/, "");
 const key = process.env.INDEXNOW_KEY || "aureon-indexnow-8f3c9a2e4b1d7c60";
 const host = new URL(siteUrl).host;
 

@@ -137,7 +137,7 @@ export type IconName =
 export const SITE_CONFIG = {
   brandName: "Aureon Intelligence Group",
   shortName: "Aureon",
-  siteUrl: (import.meta.env.PUBLIC_SITE_URL || "https://aureonsinergi.com").replace(/\/+$/, ""),
+  siteUrl: (import.meta.env.PUBLIC_SITE_URL || "https://aureon.id").replace(/\/+$/, ""),
   googleSiteVerification: "OLlgYt05cFgHNKB-ZiDFyFQsoMSVWJqHe5PDE7dlFhI",
   contactEmail:
     import.meta.env.PUBLIC_CONTACT_EMAIL || "aureonsinergi@gmail.com",
