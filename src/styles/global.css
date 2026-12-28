@@ -360,6 +360,86 @@ section[id] {
   animation: floatGentleAlt 9.5s ease-in-out infinite;
 }
 
+/* --------------------------------------------------------------------------
+   Dual-Row Glass Product Showcase Marquee
+   -------------------------------------------------------------------------- */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 46s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 50s linear infinite;
+  will-change: transform;
+}
+
+.marquee-row:hover .marquee-track-left,
+.marquee-row:hover .marquee-track-right,
+.marquee-row:focus-within .marquee-track-left,
+.marquee-row:focus-within .marquee-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-row {
+    overflow-x: auto;
+  }
+
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .marquee-duplicate {
+    display: none !important;
+  }
+}
+
 html.js-ready [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 18px, 0);

@@ -158,47 +158,253 @@ export interface CoreNode {
   id: string;
   index: string;
   label: string;
+  category: string;
   title: string;
   caption: string;
+  outputLabel: string;
+  interestArea: string;
   accent: string;
+}
+
+export interface MarqueeProduct {
+  id: string;
+  title: string;
+  benefit: string;
+  tag: string;
+  interestArea: string;
+  icon: IconName;
 }
 
 export const HERO_CORE_NODES: CoreNode[] = [
   {
-    id: "ai-intelligence",
+    id: "ai-whatsapp-cs",
     index: "01",
-    label: "AI Systems",
-    title: "Applied AI & Intelligence",
+    label: "AI WhatsApp CS",
+    category: "Customer AI",
+    title: "AI WhatsApp Customer & Sales Desk",
     caption:
-      "Practical AI agents, document intelligence, and reasoning workflows governed by clear human oversight.",
+      "Answers customer questions, qualifies incoming leads, and sends follow-ups automatically 24/7.",
+    outputLabel: "AI Agent · CRM Sync",
+    interestArea: "AI & Intelligent Systems",
     accent: "#267DFF",
   },
   {
-    id: "business-strategy",
+    id: "inventory-system",
     index: "02",
-    label: "Strategy",
-    title: "Business-First Strategy",
+    label: "Inventory & Stock",
+    category: "Operations",
+    title: "Real-Time Inventory & Warehouse",
     caption:
-      "Diagnostic clarity on bottlenecks and opportunities before recommending any platform or system.",
+      "Track live stock across branches, trigger low-stock alerts, and automate purchasing approvals.",
+    outputLabel: "Live Stock · Alerts",
+    interestArea: "Software & Application Engineering",
     accent: "#145DA0",
   },
   {
-    id: "operational-flow",
+    id: "social-media-ai",
     index: "03",
-    label: "Automation",
-    title: "Autonomous Workflows",
+    label: "Social Media AI",
+    category: "Growth Automation",
+    title: "AI Social Media Automation",
     caption:
-      "Eliminating repetitive cross-team manual work so operations move with speed and consistency.",
+      "Automate topic research, content scheduling, captions, and consistent multi-channel publishing.",
+    outputLabel: "Content Pipeline · Auto-Post",
+    interestArea: "Business Process Automation",
     accent: "#267DFF",
   },
   {
-    id: "connected-systems",
+    id: "crm-pipeline",
     index: "04",
-    label: "Integration",
-    title: "Connected Architecture",
+    label: "CRM & Sales",
+    category: "Revenue Ops",
+    title: "Lead & Sales Pipeline System",
     caption:
-      "Unifying existing enterprise tools, data pipelines, and custom applications into one dependable ecosystem.",
+      "Capture every inquiry automatically, monitor sales follow-ups, and prevent warm leads from slipping.",
+    outputLabel: "Pipeline · Follow-Up",
+    interestArea: "Business Process Automation",
     accent: "#145DA0",
+  },
+  {
+    id: "finance-dashboard",
+    index: "05",
+    label: "Finance BI",
+    category: "Data Intelligence",
+    title: "Executive Profit & Cashflow BI",
+    caption:
+      "Combine sales, expenses, and branch performance into one clear daily dashboard for owners.",
+    outputLabel: "Live KPI · Auto-Report",
+    interestArea: "Data Intelligence & Analytics",
+    accent: "#267DFF",
+  },
+  {
+    id: "document-ai",
+    index: "06",
+    label: "Document AI",
+    category: "Applied AI",
+    title: "Invoice, PO & Contract AI Reader",
+    caption:
+      "Extract structured data from PDFs, receipts, and contracts directly into your systems without typing.",
+    outputLabel: "OCR · Validation",
+    interestArea: "AI & Intelligent Systems",
+    accent: "#145DA0",
+  },
+  {
+    id: "erp-operations",
+    index: "07",
+    label: "Custom ERP",
+    category: "Core Systems",
+    title: "Unified Business Operations ERP",
+    caption:
+      "Connect purchasing, production, inventory, approvals, and finance around how your company works.",
+    outputLabel: "Web App · Role Access",
+    interestArea: "Software & Application Engineering",
+    accent: "#267DFF",
+  },
+  {
+    id: "api-integration",
+    index: "08",
+    label: "System Sync",
+    category: "Infrastructure",
+    title: "Marketplace, ERP & Tool Integration",
+    caption:
+      "Bridge your existing POS, accounting, e-commerce, and spreadsheets so data stays accurate everywhere.",
+    outputLabel: "API Bridge · Cloud",
+    interestArea: "Digital Infrastructure & Integration",
+    accent: "#145DA0",
+  },
+];
+
+export const HERO_MARQUEE_ROW_1: MarqueeProduct[] = [
+  {
+    id: "social-ai",
+    title: "AI Automation Social Media",
+    benefit: "Content drafting, scheduling & auto-posting without manual bottlenecks",
+    tag: "Marketing AI",
+    interestArea: "Business Process Automation",
+    icon: "sparkles",
+  },
+  {
+    id: "wa-ai-cs",
+    title: "24/7 AI WhatsApp CS & Sales",
+    benefit: "Instant replies, lead qualification & automatic handoff to your team",
+    tag: "Customer AI",
+    interestArea: "AI & Intelligent Systems",
+    icon: "bot",
+  },
+  {
+    id: "doc-ai",
+    title: "Invoice & Document AI Reader",
+    benefit: "Read POs, receipts & contracts into your database with zero re-typing",
+    tag: "Document AI",
+    interestArea: "AI & Intelligent Systems",
+    icon: "clipboard-list",
+  },
+  {
+    id: "internal-ai",
+    title: "Internal Company AI Assistant",
+    benefit: "Ask SOPs, pricing, or operational data safely with role-based access",
+    tag: "Knowledge AI",
+    interestArea: "AI & Intelligent Systems",
+    icon: "cpu",
+  },
+  {
+    id: "crm-leads",
+    title: "CRM & Lead Follow-Up System",
+    benefit: "Track every prospect, sales rep activity & closing progress in one place",
+    tag: "Sales Ops",
+    interestArea: "Business Process Automation",
+    icon: "target",
+  },
+  {
+    id: "auto-report",
+    title: "Automated Daily & Monthly Reports",
+    benefit: "Receive clean sales & operations summaries on schedule without Excel",
+    tag: "Reporting",
+    interestArea: "Data Intelligence & Analytics",
+    icon: "bar-chart",
+  },
+  {
+    id: "booking-sys",
+    title: "Automated Booking & Scheduling",
+    benefit: "Self-service reservations, calendar sync & automated customer reminders",
+    tag: "Service Ops",
+    interestArea: "Software & Application Engineering",
+    icon: "workflow",
+  },
+  {
+    id: "b2b-portal",
+    title: "Client & B2B Ordering Portal",
+    benefit: "Let distributors & clients place orders, track delivery & view invoices",
+    tag: "Web Portal",
+    interestArea: "Software & Application Engineering",
+    icon: "briefcase",
+  },
+];
+
+export const HERO_MARQUEE_ROW_2: MarqueeProduct[] = [
+  {
+    id: "inventory-mgmt",
+    title: "Inventory & Warehouse System",
+    benefit: "Live stock tracking, low-stock alerts & multi-warehouse transfers",
+    tag: "Operations",
+    interestArea: "Software & Application Engineering",
+    icon: "blocks",
+  },
+  {
+    id: "finance-bi",
+    title: "Executive Profit & Cashflow Dashboard",
+    benefit: "Monitor revenue, margins & branch performance clearly at a glance",
+    tag: "Analytics",
+    interestArea: "Data Intelligence & Analytics",
+    icon: "trending-up",
+  },
+  {
+    id: "custom-erp",
+    title: "Custom Company ERP",
+    benefit: "Purchasing, production, stock & finance built around your actual SOPs",
+    tag: "Enterprise App",
+    interestArea: "Software & Application Engineering",
+    icon: "layers",
+  },
+  {
+    id: "pos-multibranch",
+    title: "Multi-Branch POS & Cashier Sync",
+    benefit: "Sync outlet sales, stock deductions & daily closing automatically",
+    tag: "Retail & F&B",
+    interestArea: "Software & Application Engineering",
+    icon: "sliders",
+  },
+  {
+    id: "hris-payroll",
+    title: "HRIS, Attendance & Payroll Automation",
+    benefit: "Streamline shifts, leave approvals, overtime & monthly payroll prep",
+    tag: "People Ops",
+    interestArea: "Business Process Automation",
+    icon: "check-circle",
+  },
+  {
+    id: "approval-flow",
+    title: "Procurement & Approval Workflows",
+    benefit: "Digital purchase requests, budget checks & auditable manager sign-offs",
+    tag: "Governance",
+    interestArea: "Business Process Automation",
+    icon: "git-branch",
+  },
+  {
+    id: "marketplace-sync",
+    title: "Marketplace & Accounting Integration",
+    benefit: "Connect Shopee, Tokopedia, ERP & accounting software seamlessly",
+    tag: "API Bridge",
+    interestArea: "Digital Infrastructure & Integration",
+    icon: "link",
+  },
+  {
+    id: "custom-webapp",
+    title: "Custom Internal Business Web App",
+    benefit: "Replace scattered spreadsheets with fast, secure software your team loves",
+    tag: "Custom Dev",
+    interestArea: "Software & Application Engineering",
+    icon: "code",
   },
 ];
 

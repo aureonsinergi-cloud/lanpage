@@ -1,44 +1,44 @@
 ---
 import { getCopy, type Locale } from "@/data/i18n";
+import Icon from "@/components/Icon.astro";
 
 interface Props {
   locale?: Locale;
 }
 
 const { locale = "en" } = Astro.props;
-const copy = getCopy(locale);
-const nodes = copy.hero.coreNodes;
-const initial = nodes[0];
+const copy = getCopy(locale).hero;
+const nodes = copy.coreNodes;
 ---
 
 <div
   id="hero-core-stage"
-  class="relative mx-auto flex w-full max-w-[590px] flex-col items-center"
+  class="relative mx-auto flex w-full max-w-[610px] flex-col items-center"
 >
-  <!-- Soft Luminous Atmospheric Backlight behind the 3D Glass Core -->
+  <!-- Soft Luminous Atmospheric Backlight behind the 3D Glass Constellation -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(38,125,255,0.28)_0%,rgba(20,93,160,0.14)_48%,transparent_74%)] blur-2xl sm:h-96 sm:w-96"
+    class="pointer-events-none absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(38,125,255,0.28)_0%,rgba(20,93,160,0.14)_48%,transparent_74%)] blur-2xl sm:h-[26rem] sm:w-[26rem]"
   >
   </div>
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute top-14 right-10 h-44 w-44 rounded-full bg-ice-200/70 blur-3xl"
+    class="pointer-events-none absolute top-10 right-8 h-44 w-44 rounded-full bg-ice-200/75 blur-3xl"
   >
   </div>
 
-  <!-- Interactive 3D Real-Time Projected Glass SVG Canvas -->
+  <!-- Interactive 3D Real-Time Projected Glass Constellation Canvas -->
   <div
     id="hero-core-canvas"
     class="relative w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
   >
     <svg
       id="aureon-3d-svg"
-      viewBox="0 0 560 470"
+      viewBox="0 0 600 470"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label={copy.hero.coreAriaLabel}
+      aria-label={copy.coreAriaLabel}
       class="h-auto w-full overflow-visible"
     >
       <defs>
@@ -62,7 +62,7 @@ const initial = nodes[0];
         </radialGradient>
 
         <filter id="core-glow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="6" result="blur" />
+          <feGaussianBlur stdDeviation="5.5" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
@@ -70,21 +70,21 @@ const initial = nodes[0];
         </filter>
 
         <filter id="node-shadow" x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#071B3A" flood-opacity="0.14" />
+          <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#071B3A" flood-opacity="0.15" />
         </filter>
       </defs>
 
       <!-- Subtle Floor Grounding Shadow -->
-      <ellipse cx="280" cy="422" rx="145" ry="24" fill="url(#core-floor-shadow)" />
+      <ellipse cx="300" cy="432" rx="158" ry="22" fill="url(#core-floor-shadow)" />
 
       <!-- Soft Halo Behind Glass Polyhedron -->
-      <circle cx="280" cy="222" r="154" fill="url(#core-ambient-halo)" />
+      <circle cx="300" cy="232" r="154" fill="url(#core-ambient-halo)" />
 
-      <!-- Pulse Wave Ring (fires when switching nodes / clicking core) -->
+      <!-- Pulse Wave Ring (fires on platform focus / core click) -->
       <circle
         id="core-pulse-ring"
-        cx="280"
-        cy="222"
+        cx="300"
+        cy="232"
         r="52"
         stroke="#267DFF"
         stroke-width="1.6"
@@ -103,56 +103,82 @@ const initial = nodes[0];
       <g id="layer-nodes-front"></g>
     </svg>
 
-    <!-- Subtle Interactive Hint Badge -->
+    <!-- OpenRouter-Inspired Floating Glass Platform Inspector Popover -->
+    <div
+      id="core-floating-popover"
+      role="dialog"
+      aria-live="polite"
+      aria-label="Platform details"
+      hidden
+      class="glass-dark-elevated absolute top-0 left-0 z-30 w-[276px] max-w-[calc(100%-1rem)] rounded-2xl p-4 text-white shadow-[0_24px_56px_-14px_rgba(4,16,38,0.68)] transition-opacity duration-200 sm:w-[292px]"
+    >
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span
+            id="popover-index"
+            class="inline-flex h-5 items-center rounded-md border border-electric-400/45 bg-electric-500/20 px-1.5 font-[var(--font-mono)] text-[0.64rem] font-semibold text-ice-100"
+          >
+            01
+          </span>
+          <span
+            id="popover-category"
+            class="text-[0.7rem] font-medium tracking-wide text-ice-200/80"
+          >
+            Category
+          </span>
+        </div>
+
+        <button
+          type="button"
+          id="popover-close"
+          aria-label="Close platform details"
+          class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-ice-200/70 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          <Icon name="x" class="h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      <h3
+        id="popover-title"
+        class="mt-2 font-[var(--font-display)] text-[0.95rem] font-bold leading-snug text-white"
+      >
+      </h3>
+
+      <p
+        id="popover-caption"
+        class="mt-1.5 text-xs leading-relaxed text-ice-100/85"
+      >
+      </p>
+
+      <div class="mt-3 flex items-center justify-between gap-2 border-t border-ice-100/14 pt-2.5 text-[0.7rem]">
+        <span class="text-ice-200/65">{copy.popoverOutputPrefix}</span>
+        <span
+          id="popover-output"
+          class="font-[var(--font-mono)] font-medium text-ice-100"
+        >
+        </span>
+      </div>
+
+      <div class="mt-3">
+        <a
+          id="popover-cta"
+          href="#contact"
+          class="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-white/95 px-3 py-1.5 text-xs font-semibold text-navy-900 transition-colors hover:bg-ice-100"
+        >
+          <span>{copy.popoverCta}</span>
+          <Icon name="arrow-right" class="h-3.5 w-3.5" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Subtle Minimal Interactive Hint -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute top-2 right-2 hidden items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3 py-1 font-[var(--font-mono)] text-[0.65rem] font-medium text-ink-muted backdrop-blur-md sm:inline-flex"
+      class="pointer-events-none mt-1 flex items-center justify-center gap-2 text-center font-[var(--font-mono)] text-[0.67rem] font-medium text-ink-muted"
     >
       <span class="h-1.5 w-1.5 rounded-full bg-electric-500"></span>
-      <span>{copy.hero.dragHint}</span>
+      <span>{copy.dragHint}</span>
     </div>
-  </div>
-
-  <!-- Minimalist Single-Line Frosted Glass Lens Bar -->
-  <div class="glass-panel-strong relative z-20 -mt-2 w-full max-w-[520px] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4">
-    <div class="flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5">
-        <span
-          id="core-caption-index"
-          class="inline-flex h-6 items-center rounded-md bg-navy-900 px-2 font-[var(--font-mono)] text-[0.68rem] font-semibold text-white"
-        >
-          {initial.index}
-        </span>
-        <p id="core-caption-title" class="font-[var(--font-display)] text-sm font-bold text-navy-900 sm:text-[0.95rem]">
-          {initial.title}
-        </p>
-      </div>
-
-      <div role="tablist" aria-label="Focus intelligence pillar" class="flex flex-wrap items-center gap-1">
-        {
-          nodes.map((node, idx) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={idx === 0 ? "true" : "false"}
-              data-core-tab={node.id}
-              class:list={[
-                "inline-flex h-7 items-center rounded-lg px-2.5 text-[0.72rem] font-semibold transition-all",
-                idx === 0
-                  ? "bg-navy-900 text-white shadow-sm"
-                  : "bg-white/70 text-ink-body hover:bg-white hover:text-navy-900",
-              ]}
-            >
-              {node.label}
-            </button>
-          ))
-        }
-      </div>
-    </div>
-
-    <p id="core-caption-text" class="mt-2 text-xs leading-relaxed text-ink-body sm:text-[0.835rem]">
-      {initial.caption}
-    </p>
   </div>
 </div>
 
@@ -171,28 +197,46 @@ const initial = nodes[0];
   const gNodesFront = document.getElementById("layer-nodes-front");
   const pulseRing = document.getElementById("core-pulse-ring");
 
-  const tabButtons = Array.from(document.querySelectorAll("[data-core-tab]"));
-  const elIndex = document.getElementById("core-caption-index");
-  const elTitle = document.getElementById("core-caption-title");
-  const elText = document.getElementById("core-caption-text");
+  const popover = document.getElementById("core-floating-popover");
+  const popIndex = document.getElementById("popover-index");
+  const popCategory = document.getElementById("popover-category");
+  const popTitle = document.getElementById("popover-title");
+  const popCaption = document.getElementById("popover-caption");
+  const popOutput = document.getElementById("popover-output");
+  const popCta = document.getElementById("popover-cta");
+  const popClose = document.getElementById("popover-close");
 
-  if (svgEl && gPolyFront && gPolyBack && gInnerCore && gSynapses && gRingsBack && gRingsFront && gNodesBack && gNodesFront) {
-    const CX = 280;
-    const CY = 222;
-    const FOV = 620;
+  if (
+    svgEl &&
+    canvasWrap &&
+    gPolyFront &&
+    gPolyBack &&
+    gInnerCore &&
+    gSynapses &&
+    gRingsBack &&
+    gRingsFront &&
+    gNodesBack &&
+    gNodesFront
+  ) {
+    const VIEW_W = 600;
+    const VIEW_H = 470;
+    const CX = 300;
+    const CY = 232;
+    const FOV = 640;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-    // --- 1. Build Pure Mathematical 3D Icosahedron (Outer Translucent Glass Shell) ---
+    // 1. Outer 3D Faceted Glass Icosahedron
     const PHI = (1 + Math.sqrt(5)) / 2;
     const rawVerts = [
       [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
       [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
       [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1],
     ];
-    const outerRadius = 114;
+    const outerRadius = 104;
     const outerVerts = rawVerts.map(([x, y, z]) => {
       const len = Math.hypot(x, y, z);
-      return [x / len * outerRadius, y / len * outerRadius, z / len * outerRadius];
+      return [(x / len) * outerRadius, (y / len) * outerRadius, (z / len) * outerRadius];
     });
 
     const outerFaces = [
@@ -202,8 +246,8 @@ const initial = nodes[0];
       [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
     ];
 
-    // --- 2. Build Inner Counter-Rotating Neural Core (Octahedron + Internal Synaptic Nodes) ---
-    const innerR = 54;
+    // 2. Inner Counter-Rotating Neural Core
+    const innerR = 49;
     const innerVerts = [
       [0, -innerR, 0], [0, innerR, 0],
       [-innerR, 0, 0], [innerR, 0, 0],
@@ -215,45 +259,59 @@ const initial = nodes[0];
       [2, 4], [4, 3], [3, 5], [5, 2],
     ];
 
-    // --- 3. Two Tilted 3D Orbital Glass Rings + 4 Orbiting Business Intelligence Nodes ---
+    // 3. Three 3D Tilted Gyroscopic Orbital Rings carrying 8 Platform Nodes
     const ringConfigs = [
-      { radius: 196, tiltX: 1.16, tiltZ: -0.30, segments: 56, color: "#267DFF" },
-      { radius: 176, tiltX: 1.12, tiltZ: 0.42, segments: 52, color: "#145DA0" },
+      { radius: 214, tiltX: 1.18, tiltZ: -0.28, segments: 64, color: "#267DFF" },
+      { radius: 192, tiltX: 1.12, tiltZ: 0.42, segments: 58, color: "#145DA0" },
+      { radius: 170, tiltX: 0.92, tiltZ: -0.66, segments: 52, color: "#5299FF" },
     ];
 
-    const orbitNodes = nodesData.map((item, idx) => ({
-      ...item,
-      ringIndex: idx % 2,
-      baseAngle: (idx * Math.PI) / 2 + 0.45,
-      speed: idx % 2 === 0 ? 0.24 : -0.19,
-    }));
+    // Micro constellation satellite offsets per node (OpenRouter-style visual cluster)
+    const microOffsets = [
+      [-26, -16], [-18, 19], [28, -14], [24, 18], [0, -24], [34, 4],
+    ];
 
-    // Rotation & interactive state
+    const orbitNodes = nodesData.map((item, idx) => {
+      const ringIndex = idx % 3;
+      const sameRingIdx = Math.floor(idx / 3);
+      const countInRing = Math.ceil((nodesData.length - ringIndex) / 3);
+      return {
+        ...item,
+        ringIndex,
+        baseAngle: (sameRingIdx / countInRing) * Math.PI * 2 + ringIndex * 0.95,
+        speed: ringIndex === 1 ? -0.14 : ringIndex === 0 ? 0.16 : 0.12,
+      };
+    });
+
+    // Interactive state
     let rotY = 0.55;
-    let rotX = 0.32;
-    let velY = 0.0042;
+    let rotX = 0.30;
+    let velY = 0.0038;
     let velX = 0;
     let pointerOffsetX = 0;
     let pointerOffsetY = 0;
     let isDragging = false;
     let lastPtrX = 0;
     let lastPtrY = 0;
-    let activeNodeId = nodesData[0].id;
+    let activeNodeId = null;
+    let isPinned = false;
+    let isHoveringPopover = false;
+    let hideTimer = null;
+    let orbitSpeedScale = 1;
     let time = 0;
     let pulseProgress = 1;
 
-    // 3D helper math
+    // Cache last projected screen coordinates of every node
+    const lastNodePos = new Map();
+
     const rotate3D = (pt, ax, ay, az = 0) => {
       let [x, y, z] = pt;
-      // Rotate X
       const cosX = Math.cos(ax), sinX = Math.sin(ax);
       let y1 = y * cosX - z * sinX;
       let z1 = y * sinX + z * cosX;
-      // Rotate Y
       const cosY = Math.cos(ay), sinY = Math.sin(ay);
       let x2 = x * cosY + z1 * sinY;
       let z2 = -x * sinY + z1 * cosY;
-      // Optional Rotate Z
       if (az !== 0) {
         const cosZ = Math.cos(az), sinZ = Math.sin(az);
         const x3 = x2 * cosZ - y1 * sinZ;
@@ -280,58 +338,164 @@ const initial = nodes[0];
       pulseProgress = 0;
     };
 
-    const selectNode = (id, boostSpin = true) => {
-      const found = nodesData.find((n) => n.id === id);
-      if (!found) return;
-      activeNodeId = id;
+    const positionPopover = (nodeId) => {
+      if (!popover || !nodeId) return;
+      const pos = lastNodePos.get(nodeId);
+      if (!pos) return;
 
-      tabButtons.forEach((btn) => {
-        const isSel = btn.getAttribute("data-core-tab") === id;
-        btn.setAttribute("aria-selected", String(isSel));
-        btn.classList.toggle("bg-navy-900", isSel);
-        btn.classList.toggle("text-white", isSel);
-        btn.classList.toggle("shadow-sm", isSel);
-        btn.classList.toggle("bg-white/70", !isSel);
-        btn.classList.toggle("text-ink-body", !isSel);
-      });
+      const wrapW = canvasWrap.clientWidth || 560;
+      const wrapH = svgEl.clientHeight || 440;
+      const px = (pos.x / VIEW_W) * wrapW;
+      const py = (pos.y / VIEW_H) * wrapH;
 
-      if (elIndex) elIndex.textContent = found.index;
-      if (elTitle) elTitle.textContent = found.title;
-      if (elText) elText.textContent = found.caption;
+      const popW = popover.offsetWidth || 284;
+      const popH = popover.offsetHeight || 195;
+      const pad = 10;
 
-      if (boostSpin && !prefersReducedMotion) {
-        velY = 0.036;
-        triggerPulse();
-      }
-      if (prefersReducedMotion) {
-        renderFrame();
-      }
+      // Place cleanly below/above and left/right of the hovered node without clipping
+      let left = px > wrapW * 0.52 ? px - popW - 14 : px + 14;
+      let top = py > wrapH * 0.54 ? py - popH - 10 : py + 18;
+
+      left = Math.max(pad, Math.min(wrapW - popW - pad, left));
+      top = Math.max(pad, Math.min(wrapH - popH - pad, top));
+
+      popover.style.transform = `translate3d(${left.toFixed(0)}px, ${top.toFixed(0)}px, 0)`;
     };
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-core-tab");
-        if (id) selectNode(id, true);
-      });
+    const openPopover = (nodeId, pin = false) => {
+      const found = nodesData.find((n) => n.id === nodeId);
+      if (!found || !popover) return;
+
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+
+      const changed = activeNodeId !== nodeId;
+      activeNodeId = nodeId;
+      if (pin) isPinned = true;
+
+      if (popIndex) popIndex.textContent = found.index;
+      if (popCategory) popCategory.textContent = found.category;
+      if (popTitle) popTitle.textContent = found.title;
+      if (popCaption) popCaption.textContent = found.caption;
+      if (popOutput) popOutput.textContent = found.outputLabel;
+      if (popCta) popCta.setAttribute("data-popover-interest", found.interestArea);
+
+      popover.hidden = false;
+      positionPopover(nodeId);
+
+      if (changed && !prefersReducedMotion) {
+        triggerPulse();
+      }
+      if (prefersReducedMotion) renderFrame();
+    };
+
+    const closePopover = (force = false) => {
+      if (!force && (isPinned || isHoveringPopover)) return;
+      activeNodeId = null;
+      isPinned = false;
+      if (popover) popover.hidden = true;
+      if (prefersReducedMotion) renderFrame();
+    };
+
+    const scheduleClose = () => {
+      if (isPinned || isHoveringPopover) return;
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        if (!isPinned && !isHoveringPopover) closePopover(false);
+      }, 220);
+    };
+
+    popover?.addEventListener("pointerenter", () => {
+      isHoveringPopover = true;
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
     });
 
-    // Pointer drag & subtle magnetic tilt
-    canvasWrap?.addEventListener("pointerdown", (e) => {
-      // Ignore if clicking directly on a node button (handled by click)
+    popover?.addEventListener("pointerleave", () => {
+      isHoveringPopover = false;
+      scheduleClose();
+    });
+
+    popClose?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closePopover(true);
+    });
+
+    popCta?.addEventListener("click", () => {
+      const interest = popCta.getAttribute("data-popover-interest");
+      const selectEl = document.getElementById("contact-interest");
+      if (interest && selectEl instanceof HTMLSelectElement) {
+        selectEl.value = interest;
+      }
+      closePopover(true);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePopover(true);
+    });
+
+    document.addEventListener("click", (e) => {
       const target = e.target;
-      if (target instanceof Element && target.closest("[data-orbit-node]")) return;
+      if (target instanceof Node && !canvasWrap.contains(target)) {
+        closePopover(true);
+      }
+    });
+
+    // Pointer hover & click delegation on SVG orbiting platform nodes
+    svgEl.addEventListener("pointermove", (e) => {
+      if (!finePointer || isDragging) return;
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const nodeEl = target.closest("[data-orbit-node]");
+      if (nodeEl) {
+        const id = nodeEl.getAttribute("data-orbit-node");
+        if (id && (!isPinned || activeNodeId === id)) {
+          openPopover(id, false);
+        }
+      } else if (activeNodeId && !isPinned && !isHoveringPopover) {
+        scheduleClose();
+      }
+    });
+
+    svgEl.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const nodeEl = target.closest("[data-orbit-node]");
+      if (nodeEl) {
+        e.stopPropagation();
+        const id = nodeEl.getAttribute("data-orbit-node");
+        if (id) openPopover(id, true);
+      } else if (!isDragging) {
+        closePopover(true);
+        triggerPulse();
+      }
+    });
+
+    // Pointer drag to rotate 3D core
+    canvasWrap.addEventListener("pointerdown", (e) => {
+      const target = e.target;
+      if (
+        target instanceof Element &&
+        (target.closest("[data-orbit-node]") || target.closest("#core-floating-popover"))
+      ) {
+        return;
+      }
       isDragging = true;
       lastPtrX = e.clientX;
       lastPtrY = e.clientY;
       canvasWrap.setPointerCapture(e.pointerId);
     });
 
-    canvasWrap?.addEventListener("pointermove", (e) => {
+    canvasWrap.addEventListener("pointermove", (e) => {
       const rect = canvasWrap.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      pointerOffsetX = nx * 0.28;
-      pointerOffsetY = ny * 0.22;
+      pointerOffsetX = nx * 0.24;
+      pointerOffsetY = ny * 0.18;
 
       if (isDragging) {
         const dx = e.clientX - lastPtrX;
@@ -348,33 +512,20 @@ const initial = nodes[0];
     const endDrag = () => {
       isDragging = false;
     };
-    canvasWrap?.addEventListener("pointerup", endDrag);
-    canvasWrap?.addEventListener("pointercancel", endDrag);
-    canvasWrap?.addEventListener("pointerleave", () => {
+    canvasWrap.addEventListener("pointerup", endDrag);
+    canvasWrap.addEventListener("pointercancel", endDrag);
+    canvasWrap.addEventListener("pointerleave", () => {
       isDragging = false;
       pointerOffsetX = 0;
       pointerOffsetY = 0;
+      scheduleClose();
     });
 
-    // Click on orbiting node pills inside SVG
-    svgEl.addEventListener("click", (e) => {
-      const target = e.target;
-      if (!(target instanceof Element)) return;
-      const nodeEl = target.closest("[data-orbit-node]");
-      if (nodeEl) {
-        const id = nodeEl.getAttribute("data-orbit-node");
-        if (id) selectNode(id, true);
-      } else if (!isDragging) {
-        triggerPulse();
-      }
-    });
-
-    // --- 4. Render One Crisp 3D Frame ---
+    // 4. Render One Crisp 3D Frame
     const renderFrame = () => {
-      const curRotX = rotX + pointerOffsetY * 0.55;
-      const curRotY = rotY + pointerOffsetX * 0.65;
+      const curRotX = rotX + pointerOffsetY * 0.5;
+      const curRotY = rotY + pointerOffsetX * 0.6;
 
-      // Clear groups efficiently
       gRingsBack.textContent = "";
       gNodesBack.textContent = "";
       gPolyBack.textContent = "";
@@ -384,25 +535,24 @@ const initial = nodes[0];
       gRingsFront.textContent = "";
       gNodesFront.textContent = "";
 
-      // Pulse ring animation
       if (pulseRing) {
         if (pulseProgress < 1) {
           const eased = 1 - Math.pow(1 - pulseProgress, 3);
-          pulseRing.setAttribute("r", String((58 + eased * 142).toFixed(1)));
-          pulseRing.setAttribute("stroke-opacity", String(((1 - pulseProgress) * 0.52).toFixed(3)));
+          pulseRing.setAttribute("r", String((54 + eased * 155).toFixed(1)));
+          pulseRing.setAttribute("stroke-opacity", String(((1 - pulseProgress) * 0.48).toFixed(3)));
         } else {
           pulseRing.setAttribute("stroke-opacity", "0");
         }
       }
 
-      // A) Orbital Rings split into back (z >= 0) and front (z < 0)
+      // A) 3 Tilted Orbital Glass Rings
       ringConfigs.forEach((rc, rIdx) => {
         const ringPts = [];
         for (let i = 0; i <= rc.segments; i++) {
           const theta = (i / rc.segments) * Math.PI * 2;
           const local = [Math.cos(theta) * rc.radius, Math.sin(theta) * rc.radius, 0];
           const tilted = rotate3D(local, rc.tiltX, 0, rc.tiltZ);
-          const world = rotate3D(tilted, pointerOffsetY * 0.35, pointerOffsetX * 0.45);
+          const world = rotate3D(tilted, pointerOffsetY * 0.3, pointerOffsetX * 0.4);
           ringPts.push(project(world));
         }
 
@@ -411,21 +561,21 @@ const initial = nodes[0];
           const b = ringPts[i + 1];
           const avgZ = (a.z + b.z) * 0.5;
           const isFront = avgZ < 0;
-          const opacity = isFront ? (rIdx === 0 ? 0.38 : 0.26) : 0.12;
+          const opacity = isFront ? (rIdx === 0 ? 0.30 : 0.22) : 0.10;
           const line = makeEl("line", {
             x1: a.x.toFixed(1),
             y1: a.y.toFixed(1),
             x2: b.x.toFixed(1),
             y2: b.y.toFixed(1),
             stroke: rc.color,
-            "stroke-width": isFront ? 1.45 : 1.0,
+            "stroke-width": isFront ? 1.25 : 0.85,
             "stroke-opacity": opacity,
           });
           (isFront ? gRingsFront : gRingsBack).appendChild(line);
         }
       });
 
-      // B) Outer Glass Icosahedron Faces (Back & Front split for real glass depth)
+      // B) Outer Glass Icosahedron
       const tOuter = outerVerts.map((v) => rotate3D(v, curRotX, curRotY));
       const pOuter = tOuter.map((v) => project(v));
 
@@ -434,7 +584,6 @@ const initial = nodes[0];
         const v1 = tOuter[idxList[1]];
         const v2 = tOuter[idxList[2]];
 
-        // Edge vectors & normal
         const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
         const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
         let nx = uy * vz - uz * vy;
@@ -443,7 +592,6 @@ const initial = nodes[0];
         const nLen = Math.hypot(nx, ny, nz) || 1;
         nx /= nLen; ny /= nLen; nz /= nLen;
 
-        // Ensure outward normal points away from center (0,0,0)
         const cx = (v0[0] + v1[0] + v2[0]) / 3;
         const cy = (v0[1] + v1[1] + v2[1]) / 3;
         const cz = (v0[2] + v1[2] + v2[2]) / 3;
@@ -451,8 +599,7 @@ const initial = nodes[0];
           nx = -nx; ny = -ny; nz = -nz;
         }
 
-        const isFront = nz < 0.08; // camera looks along -Z -> +Z (negative z is closer)
-        // Compute specular-friendly lighting with light coming from (-0.42, -0.62, -0.66 in camera space)
+        const isFront = nz < 0.08;
         const lightDot = Math.max(0, -(nx * 0.42 + ny * 0.62 + nz * 0.66));
 
         return {
@@ -463,30 +610,27 @@ const initial = nodes[0];
         };
       });
 
-      // Painter's algorithm: farthest first (largest z first)
       facesWithMeta.sort((a, b) => b.cz - a.cz);
 
       facesWithMeta.forEach((f) => {
         if (!f.isFront) {
-          // Back inner frosted navy-blue facets seen through the crystal
           gPolyBack.appendChild(
             makeEl("polygon", {
               points: f.pts,
               fill: "#0D356A",
-              "fill-opacity": "0.14",
+              "fill-opacity": "0.13",
               stroke: "#145DA0",
-              "stroke-opacity": "0.16",
-              "stroke-width": "0.85",
+              "stroke-opacity": "0.15",
+              "stroke-width": "0.8",
               "stroke-linejoin": "round",
             })
           );
         } else {
-          // Front refractive glass facets with dynamic blue-white specular lighting
           const r = Math.round(28 + f.lightDot * 224);
           const g = Math.round(108 + f.lightDot * 145);
           const b = Math.round(205 + f.lightDot * 50);
-          const fillOpacity = (0.14 + f.lightDot * 0.44).toFixed(3);
-          const strokeOpacity = (0.34 + f.lightDot * 0.56).toFixed(3);
+          const fillOpacity = (0.13 + f.lightDot * 0.42).toFixed(3);
+          const strokeOpacity = (0.32 + f.lightDot * 0.56).toFixed(3);
 
           gPolyFront.appendChild(
             makeEl("polygon", {
@@ -495,39 +639,37 @@ const initial = nodes[0];
               "fill-opacity": fillOpacity,
               stroke: f.lightDot > 0.55 ? "#FFFFFF" : "#DCEEFF",
               "stroke-opacity": strokeOpacity,
-              "stroke-width": f.lightDot > 0.62 ? "1.35" : "1.0",
+              "stroke-width": f.lightDot > 0.62 ? "1.3" : "0.95",
               "stroke-linejoin": "round",
             })
           );
         }
       });
 
-      // Subtle glowing vertex highlights on front outer shell
       pOuter.forEach((pt) => {
         if (pt.z < 12) {
           gPolyFront.appendChild(
             makeEl("circle", {
               cx: pt.x.toFixed(1),
               cy: pt.y.toFixed(1),
-              r: (1.6 + (1 - (pt.z + outerRadius) / (outerRadius * 2)) * 1.4).toFixed(1),
+              r: (1.5 + (1 - (pt.z + outerRadius) / (outerRadius * 2)) * 1.3).toFixed(1),
               fill: "#FFFFFF",
-              "fill-opacity": "0.82",
+              "fill-opacity": "0.80",
             })
           );
         }
       });
 
-      // C) Inner Counter-Rotating Neural Core (Luminous Nucleus + Octahedral Lattice)
+      // C) Inner Neural Core
       const tInner = innerVerts.map((v) => rotate3D(v, -curRotX * 1.15 + 0.4, -curRotY * 1.35));
       const pInner = tInner.map((v) => project(v));
+      const breathe = prefersReducedMotion ? 0 : Math.sin(time * 2.2) * 2.2;
 
-      // Luminous central intelligence nucleus
-      const breathe = prefersReducedMotion ? 0 : Math.sin(time * 2.2) * 2.4;
       gInnerCore.appendChild(
         makeEl("circle", {
           cx: CX,
           cy: CY,
-          r: (24 + breathe).toFixed(1),
+          r: (22 + breathe).toFixed(1),
           fill: "url(#core-nucleus)",
           filter: "url(#core-glow)",
         })
@@ -543,8 +685,8 @@ const initial = nodes[0];
             x2: pb.x.toFixed(1),
             y2: pb.y.toFixed(1),
             stroke: "#FFFFFF",
-            "stroke-opacity": "0.68",
-            "stroke-width": "1.15",
+            "stroke-opacity": "0.65",
+            "stroke-width": "1.1",
           })
         );
       });
@@ -554,7 +696,7 @@ const initial = nodes[0];
           makeEl("circle", {
             cx: pt.x.toFixed(1),
             cy: pt.y.toFixed(1),
-            r: "3.2",
+            r: "3",
             fill: "#DCEEFF",
             stroke: "#267DFF",
             "stroke-width": "1",
@@ -562,43 +704,42 @@ const initial = nodes[0];
         );
       });
 
-      // D) 4 Orbiting 3D Business Intelligence Nodes + Neural Synaptic Beams to Core
+      // D) 8 Orbiting Platform Constellation Nodes (OpenRouter-style clusters + pills)
       const projectedNodes = orbitNodes.map((node) => {
         const rc = ringConfigs[node.ringIndex];
         const angle = node.baseAngle + (prefersReducedMotion ? 0 : time * node.speed);
         const local = [Math.cos(angle) * rc.radius, Math.sin(angle) * rc.radius, 0];
         const tilted = rotate3D(local, rc.tiltX, 0, rc.tiltZ);
-        const world = rotate3D(tilted, pointerOffsetY * 0.35, pointerOffsetX * 0.45);
+        const world = rotate3D(tilted, pointerOffsetY * 0.3, pointerOffsetX * 0.4);
         const proj = project(world);
+        lastNodePos.set(node.id, proj);
         return { node, proj };
       });
 
-      // Sort farthest to nearest
       projectedNodes.sort((a, b) => b.proj.z - a.proj.z);
 
       projectedNodes.forEach(({ node, proj }) => {
         const isSelected = node.id === activeNodeId;
-        const isFront = proj.z < 10;
+        const isFront = proj.z < 12;
 
-        // Synaptic energy beam connecting node to central intelligence core
+        // Synaptic beam connecting platform node to central intelligence core
         const midX = (CX + proj.x) * 0.5;
-        const midY = (CY + proj.y) * 0.5 - (isFront ? 14 : -10);
+        const midY = (CY + proj.y) * 0.5 - (isFront ? 12 : -8);
         const pathD = `M ${CX} ${CY} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${proj.x.toFixed(1)} ${proj.y.toFixed(1)}`;
 
         gSynapses.appendChild(
           makeEl("path", {
             d: pathD,
             stroke: isSelected ? "#267DFF" : "#145DA0",
-            "stroke-width": isSelected ? "1.8" : "1.0",
-            "stroke-opacity": isSelected ? "0.68" : "0.20",
-            "stroke-dasharray": isSelected ? "none" : "4 5",
+            "stroke-width": isSelected ? "1.8" : "0.9",
+            "stroke-opacity": isSelected ? "0.75" : "0.14",
+            "stroke-dasharray": isSelected ? "none" : "3 5",
             fill: "none",
           })
         );
 
-        // Moving signal packet along the active neural beam
         if (isSelected && !prefersReducedMotion) {
-          const t = (time * 0.72) % 1;
+          const t = (time * 0.9) % 1;
           const inv = 1 - t;
           const sx = inv * inv * CX + 2 * inv * t * midX + t * t * proj.x;
           const sy = inv * inv * CY + 2 * inv * t * midY + t * t * proj.y;
@@ -613,59 +754,92 @@ const initial = nodes[0];
           );
         }
 
-        // Render Floating 3D Glass Pill Node
-        const scale = Math.max(0.80, Math.min(1.08, proj.scale));
-        const pillW = 112;
-        const pillH = 34;
+        const scale = Math.max(0.76, Math.min(1.06, proj.scale));
+        const pillW = Math.max(106, node.label.length * 6.8 + 30);
+        const pillH = 30;
         const group = makeEl("g", {
           "data-orbit-node": node.id,
           transform: `translate(${proj.x.toFixed(1)}, ${proj.y.toFixed(1)}) scale(${scale.toFixed(3)})`,
-          opacity: isFront ? "1" : isSelected ? "0.92" : "0.66",
+          opacity: isSelected ? "1" : isFront ? "0.96" : "0.62",
           style: "cursor: pointer;",
-          filter: isFront ? "url(#node-shadow)" : "none",
+          filter: isFront || isSelected ? "url(#node-shadow)" : "none",
         });
 
+        // OpenRouter-style subtle radial constellation micro-dots around each platform node
+        const clusterSpread = isSelected ? 1.25 : 0.9;
+        microOffsets.forEach(([ox, oy], mIdx) => {
+          const dx = ox * clusterSpread + (ox > 0 ? pillW * 0.34 : -pillW * 0.34);
+          const dy = oy * clusterSpread;
+          if (isSelected) {
+            group.appendChild(
+              makeEl("line", {
+                x1: (ox > 0 ? pillW * 0.42 : -pillW * 0.42).toFixed(1),
+                y1: "0",
+                x2: dx.toFixed(1),
+                y2: dy.toFixed(1),
+                stroke: "#267DFF",
+                "stroke-opacity": "0.35",
+                "stroke-width": "0.85",
+              })
+            );
+          }
+          group.appendChild(
+            makeEl("circle", {
+              cx: dx.toFixed(1),
+              cy: dy.toFixed(1),
+              r: isSelected ? (mIdx % 2 === 0 ? "2.6" : "1.8") : "1.4",
+              fill: isSelected ? "#267DFF" : "#145DA0",
+              "fill-opacity": isSelected ? "0.82" : "0.26",
+            })
+          );
+        });
+
+        // Outer glass pill container
         group.appendChild(
           makeEl("rect", {
-            x: -pillW / 2,
-            y: -pillH / 2,
-            width: pillW,
+            x: (-pillW / 2).toFixed(1),
+            y: (-pillH / 2).toFixed(1),
+            width: pillW.toFixed(1),
             height: pillH,
-            rx: "12",
+            rx: "11",
             fill: isSelected ? "#071B3A" : "#FFFFFF",
-            "fill-opacity": isSelected ? "0.94" : "0.86",
-            stroke: isSelected ? "#5299FF" : "#FFFFFF",
-            "stroke-opacity": isSelected ? "0.75" : "0.95",
-            "stroke-width": isSelected ? "1.4" : "1.2",
+            "fill-opacity": isSelected ? "0.95" : "0.86",
+            stroke: isSelected ? "#267DFF" : "#FFFFFF",
+            "stroke-opacity": isSelected ? "0.90" : "0.96",
+            "stroke-width": isSelected ? "1.5" : "1.1",
           })
         );
 
-        // Glowing node indicator dot
         group.appendChild(
           makeEl("circle", {
-            cx: -pillW / 2 + 15,
-            cy: 0,
-            r: "3.5",
+            cx: (-pillW / 2 + 13).toFixed(1),
+            cy: "0",
+            r: isSelected ? "3.4" : "2.8",
             fill: isSelected ? "#5299FF" : "#267DFF",
           })
         );
 
         const labelEl = makeEl("text", {
-          x: -pillW / 2 + 26,
-          y: 4,
+          x: (-pillW / 2 + 23).toFixed(1),
+          y: "3.8",
           fill: isSelected ? "#FFFFFF" : "#071B3A",
           "font-family": "Manrope, Inter, sans-serif",
-          "font-size": "11.5",
+          "font-size": "10.8",
           "font-weight": "700",
         });
         labelEl.textContent = node.label;
         group.appendChild(labelEl);
 
-        (isFront ? gNodesFront : gNodesBack).appendChild(group);
+        (isFront || isSelected ? gNodesFront : gNodesBack).appendChild(group);
       });
+
+      // Keep floating OpenRouter-style popover anchored cleanly if open
+      if (activeNodeId && popover && !popover.hidden) {
+        positionPopover(activeNodeId);
+      }
     };
 
-    // Main lightweight animation loop (pauses off-screen to keep CPU near zero)
+    // Pause animation loop off-screen
     let isVisible = true;
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver(
@@ -684,12 +858,15 @@ const initial = nodes[0];
 
       if (isVisible) {
         if (!prefersReducedMotion) {
-          time += dt;
+          // Gently slow orbit while inspecting a floating popover so clicking is effortless
+          const targetSpeed = activeNodeId ? 0.08 : 1;
+          orbitSpeedScale += (targetSpeed - orbitSpeedScale) * 0.1;
+          time += dt * orbitSpeedScale;
+
           if (!isDragging) {
-            rotY += velY;
+            rotY += velY * (activeNodeId ? 0.35 : 1);
             rotX = Math.max(-0.95, Math.min(0.95, rotX + velX));
-            // Smoothly relax velocity back to serene autonomous rotation
-            velY += (0.0042 - velY) * 0.04;
+            velY += (0.0038 - velY) * 0.04;
             velX *= 0.92;
           }
           if (pulseProgress < 1) {

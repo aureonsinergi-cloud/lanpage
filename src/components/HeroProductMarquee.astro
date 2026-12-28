@@ -1,0 +1,173 @@
+---
+import { getCopy, type Locale } from "@/data/i18n";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const heroCopy = getCopy(locale).hero;
+const row1 = heroCopy.marqueeRow1;
+const row2 = heroCopy.marqueeRow2;
+---
+
+<div class="mt-10 sm:mt-12 lg:mt-14" data-reveal>
+  <!-- Clean Editorial Marquee Header -->
+  <div class="mb-4 flex flex-col justify-between gap-2 sm:mb-5 sm:flex-row sm:items-end">
+    <div class="flex items-center gap-2.5">
+      <span class="h-2 w-2 rounded-full bg-electric-500"></span>
+      <p class="font-[var(--font-display)] text-sm font-bold text-navy-900 sm:text-base">
+        {heroCopy.marqueeHeading}
+      </p>
+    </div>
+    <p class="text-xs font-medium text-ink-muted">
+      {heroCopy.marqueeSubtext}
+    </p>
+  </div>
+
+  <!-- Dual-Row Opposing Glass Product Showcase Marquee -->
+  <div class="space-y-3.5">
+    <!-- Row 1: Glides Left -->
+    <div class="marquee-row marquee-mask overflow-hidden py-1">
+      <div class="marquee-track-left gap-3.5">
+        <div class="flex shrink-0 gap-3.5 pr-3.5">
+          {
+            row1.map((item) => (
+              <a
+                href="#contact"
+                data-marquee-interest={item.interestArea}
+                class="glass-panel glass-panel-interactive group flex w-[276px] shrink-0 flex-col justify-between rounded-2xl p-4 sm:w-[300px]"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-royal-600/16 bg-white/85 text-royal-600 shadow-[inset_0_1px_0_rgba(255,255,255,1)] transition-colors group-hover:border-electric-500/35 group-hover:bg-electric-500/10 group-hover:text-navy-900">
+                    <Icon name={item.icon} class="h-4 w-4" />
+                  </span>
+                  <span class="rounded-lg border border-royal-600/14 bg-ice-100/70 px-2 py-0.5 text-[0.66rem] font-semibold text-royal-700">
+                    {item.tag}
+                  </span>
+                </div>
+                <div class="mt-3">
+                  <p class="font-[var(--font-display)] text-sm font-bold leading-snug text-navy-900 group-hover:text-royal-600">
+                    {item.title}
+                  </p>
+                  <p class="mt-1 text-xs leading-relaxed text-ink-body">
+                    {item.benefit}
+                  </p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+
+        <!-- Seamless Loop Duplicate -->
+        <div aria-hidden="true" class="marquee-duplicate flex shrink-0 gap-3.5 pr-3.5">
+          {
+            row1.map((item) => (
+              <a
+                href="#contact"
+                tabindex="-1"
+                data-marquee-interest={item.interestArea}
+                class="glass-panel glass-panel-interactive group flex w-[276px] shrink-0 flex-col justify-between rounded-2xl p-4 sm:w-[300px]"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-royal-600/16 bg-white/85 text-royal-600 shadow-[inset_0_1px_0_rgba(255,255,255,1)] transition-colors group-hover:border-electric-500/35 group-hover:bg-electric-500/10 group-hover:text-navy-900">
+                    <Icon name={item.icon} class="h-4 w-4" />
+                  </span>
+                  <span class="rounded-lg border border-royal-600/14 bg-ice-100/70 px-2 py-0.5 text-[0.66rem] font-semibold text-royal-700">
+                    {item.tag}
+                  </span>
+                </div>
+                <div class="mt-3">
+                  <p class="font-[var(--font-display)] text-sm font-bold leading-snug text-navy-900 group-hover:text-royal-600">
+                    {item.title}
+                  </p>
+                  <p class="mt-1 text-xs leading-relaxed text-ink-body">
+                    {item.benefit}
+                  </p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Glides Right -->
+    <div class="marquee-row marquee-mask overflow-hidden py-1">
+      <div class="marquee-track-right gap-3.5">
+        <div class="flex shrink-0 gap-3.5 pr-3.5">
+          {
+            row2.map((item) => (
+              <a
+                href="#contact"
+                data-marquee-interest={item.interestArea}
+                class="glass-panel glass-panel-interactive group flex w-[276px] shrink-0 flex-col justify-between rounded-2xl p-4 sm:w-[300px]"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-navy-900/14 bg-navy-900 text-ice-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors group-hover:bg-royal-600">
+                    <Icon name={item.icon} class="h-4 w-4" />
+                  </span>
+                  <span class="rounded-lg border border-royal-600/14 bg-white/75 px-2 py-0.5 text-[0.66rem] font-semibold text-navy-900">
+                    {item.tag}
+                  </span>
+                </div>
+                <div class="mt-3">
+                  <p class="font-[var(--font-display)] text-sm font-bold leading-snug text-navy-900 group-hover:text-royal-600">
+                    {item.title}
+                  </p>
+                  <p class="mt-1 text-xs leading-relaxed text-ink-body">
+                    {item.benefit}
+                  </p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+
+        <!-- Seamless Loop Duplicate -->
+        <div aria-hidden="true" class="marquee-duplicate flex shrink-0 gap-3.5 pr-3.5">
+          {
+            row2.map((item) => (
+              <a
+                href="#contact"
+                tabindex="-1"
+                data-marquee-interest={item.interestArea}
+                class="glass-panel glass-panel-interactive group flex w-[276px] shrink-0 flex-col justify-between rounded-2xl p-4 sm:w-[300px]"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-navy-900/14 bg-navy-900 text-ice-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors group-hover:bg-royal-600">
+                    <Icon name={item.icon} class="h-4 w-4" />
+                  </span>
+                  <span class="rounded-lg border border-royal-600/14 bg-white/75 px-2 py-0.5 text-[0.66rem] font-semibold text-navy-900">
+                    {item.tag}
+                  </span>
+                </div>
+                <div class="mt-3">
+                  <p class="font-[var(--font-display)] text-sm font-bold leading-snug text-navy-900 group-hover:text-royal-600">
+                    {item.title}
+                  </p>
+                  <p class="mt-1 text-xs leading-relaxed text-ink-body">
+                    {item.benefit}
+                  </p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("[data-marquee-interest]").forEach((card) => {
+    card.addEventListener("click", () => {
+      const interest = card.dataset.marqueeInterest;
+      const selectEl = document.getElementById("contact-interest") as HTMLSelectElement | null;
+      if (interest && selectEl) {
+        selectEl.value = interest;
+      }
+    });
+  });
+</script>
