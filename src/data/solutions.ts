@@ -34,9 +34,9 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "ai-whatsapp-cs",
     id: {
-      seoTitle: "Jasa Pembuatan AI WhatsApp CS & Sales 24/7 | Aureon Intelligence Group",
+      seoTitle: "Jasa AI WhatsApp CS & Sales 24/7 | Aureon",
       seoDescription:
-        "Buat sistem CS dan sales AI WhatsApp 24/7 yang membalas pelanggan cepat berdasarkan info resmi bisnis Anda, mencatat prospek, dan meneruskan kasus rumit ke admin.",
+        "Sistem CS dan sales AI WhatsApp 24/7 yang membalas cepat sesuai info resmi bisnis Anda, mencatat prospek ke CRM, dan mengoper kasus rumit ke admin.",
       eyebrow: "AI WhatsApp CS & Sales",
       headline: "Sistem AI WhatsApp CS & Sales 24/7",
       directAnswer:
@@ -87,7 +87,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
       interestArea: "AI & Sistem Cerdas",
     },
     en: {
-      seoTitle: "24/7 AI WhatsApp Customer & Sales Desk | Aureon Intelligence Group",
+      seoTitle: "24/7 AI WhatsApp CS & Sales Desk | Aureon",
       seoDescription:
         "Build a 24/7 AI WhatsApp assistant that answers customer questions from your official catalog, logs leads into your CRM, and hands off tough cases to staff.",
       eyebrow: "AI WhatsApp CS",
@@ -143,7 +143,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "sistem-inventory-gudang",
     id: {
-      seoTitle: "Jasa Pembuatan Sistem Inventory & Stok Gudang | Aureon Intelligence Group",
+      seoTitle: "Sistem Inventory & Stok Gudang Real-Time | Aureon",
       seoDescription:
         "Buat sistem inventory dan stok gudang real-time multi-cabang lengkap dengan peringatan stok tipis, kartu stok otomatis, dan koneksi ke kasir.",
       eyebrow: "Inventory & Stok Gudang",
@@ -196,7 +196,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
       interestArea: "Pembuatan Software & Aplikasi",
     },
     en: {
-      seoTitle: "Custom Inventory & Warehouse System | Aureon Intelligence Group",
+      seoTitle: "Custom Inventory & Warehouse System | Aureon",
       seoDescription:
         "Build a live multi-branch inventory and warehouse app with low-stock alerts, clean stock ledgers, barcode support, and POS or accounting sync.",
       eyebrow: "Inventory & Warehouse",
@@ -252,7 +252,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "ai-automation-social-media",
     id: {
-      seoTitle: "AI Automation Social Media untuk Bisnis | Aureon Intelligence Group",
+      seoTitle: "AI Automation Social Media Bisnis | Aureon",
       seoDescription:
         "Bangun alur kerja AI automation social media untuk mencari ide konten, membuat draft sesuai gaya brand, pengecekan tim, hingga jadwal posting rutin.",
       eyebrow: "AI Social Media",
@@ -305,7 +305,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
       interestArea: "Otomasi Alur Kerja",
     },
     en: {
-      seoTitle: "AI Social Media Automation Workflow | Aureon Intelligence Group",
+      seoTitle: "AI Social Media Automation Workflow | Aureon",
       seoDescription:
         "Set up an AI social media workflow that handles topic ideas, brand-matched drafts, team approval checks, and scheduled posting.",
       eyebrow: "Social Media AI",
@@ -361,7 +361,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "erp-operasional-custom",
     id: {
-      seoTitle: "Jasa Pembuatan ERP Custom Perusahaan | Aureon Intelligence Group",
+      seoTitle: "Jasa Pembuatan ERP Custom Perusahaan | Aureon",
       seoDescription:
         "Bangun sistem ERP kustom yang menyatukan pembelian, produksi, gudang, persetujuan atasan, dan keuangan sesuai SOP nyata perusahaan Anda.",
       eyebrow: "ERP Operasional Custom",
@@ -414,7 +414,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
       interestArea: "Pembuatan Software & Aplikasi",
     },
     en: {
-      seoTitle: "Custom Operations ERP Development | Aureon Intelligence Group",
+      seoTitle: "Custom Operations ERP Development | Aureon",
       seoDescription:
         "Build a modular custom ERP uniting purchasing, production, warehouse, approvals, and finance around how your business actually operates.",
       eyebrow: "Custom ERP",
@@ -470,7 +470,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "dashboard-keuangan-bisnis",
     id: {
-      seoTitle: "Dashboard Keuangan, Omzet & Profit Bisnis | Aureon Intelligence Group",
+      seoTitle: "Dashboard Keuangan & Profit Bisnis | Aureon",
       seoDescription:
         "Ubah catatan kasir, marketplace, dan biaya operasional yang terpisah menjadi dashboard laporan harian yang mudah dibaca pemilik bisnis.",
       eyebrow: "Dashboard Keuangan",
@@ -523,7 +523,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
       interestArea: "Dashboard & Analitik Data",
     },
     en: {
-      seoTitle: "Executive Profit & Cashflow Dashboard | Aureon Intelligence Group",
+      seoTitle: "Executive Profit & Cashflow Dashboard | Aureon",
       seoDescription:
         "Pull scattered POS, e-commerce, and expense records into one daily business intelligence dashboard built for owners and finance teams.",
       eyebrow: "Finance BI Dashboard",
@@ -579,7 +579,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
   {
     slug: "ai-dokumen-invoice",
     id: {
-      seoTitle: "AI Pembaca Invoice, PO & Dokumen Bisnis | Aureon Intelligence Group",
+      seoTitle: "AI Pembaca Invoice, PO & Dokumen | Aureon",
       seoDescription:
         "Otomatiskan pembacaan PDF invoice, nota, PO, dan kontrak ke sistem akuntansi atau ERP Anda dengan pengecekan angka otomatis tanpa ketik ulang.",
       eyebrow: "AI Dokumen & Invoice",
@@ -632,7 +632,7 @@ export const PROGRAMMATIC_SOLUTIONS: ProgrammaticSolution[] = [
       interestArea: "AI & Sistem Cerdas",
     },
     en: {
-      seoTitle: "AI Invoice, PO & Document Reader | Aureon Intelligence Group",
+      seoTitle: "AI Invoice, PO & Document Reader | Aureon",
       seoDescription:
         "Extract line items from PDF invoices, purchase orders, receipts, and contracts into your ERP or bookkeeping software without manual typing.",
       eyebrow: "Document AI",

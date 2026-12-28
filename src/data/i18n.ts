@@ -206,9 +206,9 @@ export interface LocalizedSiteCopy {
 const EN_COPY: LocalizedSiteCopy = {
   locale: "en",
   meta: {
-    title: `${SITE_CONFIG.brandName} | Business Consulting, AI & Custom Systems`,
+    title: "Aureon Intelligence Group | Consulting, AI & Custom Apps",
     description:
-      "Aureon Intelligence Group helps businesses fix manual bottlenecks and build practical software, AI workflows, reporting dashboards, and system integrations.",
+      "Aureon helps businesses cut manual work with practical software, AI workflows, reporting dashboards, custom ERP, and system integrations.",
     skipToContent: "Skip to main content",
   },
   brand: {
@@ -407,9 +407,9 @@ const EN_COPY: LocalizedSiteCopy = {
 const ID_COPY: LocalizedSiteCopy = {
   locale: "id",
   meta: {
-    title: `${SITE_CONFIG.brandName} | Konsultasi Bisnis, AI & Sistem Kustom`,
+    title: "Aureon Intelligence Group | Konsultasi, AI & Sistem Bisnis",
     description:
-      "Aureon Intelligence Group membantu pemilik bisnis merapikan kerja harian dengan sistem yang tepat, mulai dari AI WhatsApp CS, inventory gudang, otomasi kerja, dashboard keuangan, hingga ERP kustom.",
+      "Konsultasi bisnis dan pembuatan sistem praktis: AI WhatsApp CS, inventory gudang, otomasi kerja, dashboard keuangan, hingga ERP kustom.",
     skipToContent: "Langsung ke isi utama",
   },
   brand: {
