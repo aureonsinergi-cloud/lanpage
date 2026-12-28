@@ -1,0 +1,209 @@
+---
+import { getCopy, type Locale } from "@/data/i18n";
+import Wordmark from "@/components/Wordmark.astro";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  locale?: Locale;
+  isSubpage?: boolean;
+  subpageSlug?: "privacy" | "terms";
+}
+
+const { locale = "en", isSubpage = false, subpageSlug } = Astro.props;
+const copy = getCopy(locale);
+
+const basePrefix = locale === "id" ? "/id" : "";
+const resolveHref = (hashHref: string) =>
+  isSubpage ? `${basePrefix || "/"}${basePrefix ? hashHref : hashHref}` : hashHref;
+
+const enSwitchHref = subpageSlug ? `/${subpageSlug}` : "/";
+const idSwitchHref = subpageSlug ? `/id/${subpageSlug}` : "/id";
+---
+
+<header class="sticky top-0 z-50 px-4 pt-3.5 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-7xl">
+    <nav
+      id="primary-navbar"
+      aria-label={copy.nav.primaryAriaLabel}
+      class="glass-nav flex items-center justify-between gap-4 rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-6"
+    >
+      <Wordmark variant="light" href={resolveHref("#home")} />
+
+      <ul class="hidden items-center gap-1 lg:flex">
+        {
+          copy.nav.items.map((item) => (
+            <li>
+              <a
+                href={resolveHref(item.href)}
+                data-nav-link={item.sectionId}
+                class="nav-link inline-flex min-h-10 items-center rounded-xl px-3.5 py-2 text-sm font-medium text-ink-body transition-colors hover:bg-white/75 hover:text-navy-900"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="flex items-center gap-2.5">
+        <!-- Frosted Glass Language Switcher (EN | ID) -->
+        <div
+          role="group"
+          aria-label="Language switcher"
+          class="inline-flex items-center rounded-xl border border-navy-900/12 bg-white/65 p-0.5 text-xs font-semibold backdrop-blur-md"
+        >
+          <a
+            href={enSwitchHref}
+            aria-current={locale === "en" ? "page" : undefined}
+            class:list={[
+              "inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg px-2.5 transition-colors",
+              locale === "en"
+                ? "bg-navy-900 text-white shadow-sm"
+                : "text-ink-body hover:text-navy-900",
+            ]}
+          >
+            EN
+          </a>
+          <a
+            href={idSwitchHref}
+            aria-current={locale === "id" ? "page" : undefined}
+            class:list={[
+              "inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg px-2.5 transition-colors",
+              locale === "id"
+                ? "bg-navy-900 text-white shadow-sm"
+                : "text-ink-body hover:text-navy-900",
+            ]}
+          >
+            ID
+          </a>
+        </div>
+
+        <a
+          href={resolveHref("#contact")}
+          class="hidden min-h-11 items-center gap-2 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(7,27,58,0.5)] transition-all hover:bg-royal-600 sm:inline-flex"
+        >
+          <span>{copy.nav.cta}</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label={copy.nav.toggleMenuLabel}
+          class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-navy-900/12 bg-white/70 text-navy-900 transition-colors hover:bg-white lg:hidden"
+        >
+          <span data-icon-open>
+            <Icon name="menu" class="h-5 w-5" />
+          </span>
+          <span data-icon-close class="hidden">
+            <Icon name="x" class="h-5 w-5" />
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    <div
+      id="mobile-nav-panel"
+      hidden
+      class="glass-panel-strong mt-2.5 rounded-2xl p-4 lg:hidden"
+    >
+      <ul class="flex flex-col gap-1">
+        {
+          copy.nav.items.map((item) => (
+            <li>
+              <a
+                href={resolveHref(item.href)}
+                data-mobile-nav-link
+                class="flex min-h-11 items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium text-navy-900 transition-colors hover:bg-ice-100/70"
+              >
+                <span>{item.label}</span>
+                <Icon name="arrow-right" class="h-4 w-4 text-royal-600/70" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-3 border-t border-navy-900/10 pt-3">
+        <a
+          href={resolveHref("#contact")}
+          data-mobile-nav-link
+          class="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-royal-600"
+        >
+          <span>{copy.nav.cta}</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const navbar = document.getElementById("primary-navbar");
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const mobilePanel = document.getElementById("mobile-nav-panel");
+  const iconOpen = toggleBtn?.querySelector("[data-icon-open]");
+  const iconClose = toggleBtn?.querySelector("[data-icon-close]");
+
+  const setMenuOpen = (open: boolean) => {
+    if (!toggleBtn || !mobilePanel) return;
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    mobilePanel.hidden = !open;
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+  };
+
+  toggleBtn?.addEventListener("click", () => {
+    const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isOpen);
+  });
+
+  mobilePanel?.querySelectorAll("[data-mobile-nav-link]").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenuOpen(false);
+  });
+
+  const onScroll = () => {
+    if (!navbar) return;
+    navbar.classList.toggle("glass-nav-scrolled", window.scrollY > 18);
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"));
+  const sectionIds = navLinks.map((el) => el.dataset.navLink).filter(Boolean) as string[];
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => Boolean(el));
+
+  if (sections.length > 0 && "IntersectionObserver" in window) {
+    const setActive = (activeId: string) => {
+      navLinks.forEach((link) => {
+        const isActive = link.dataset.navLink === activeId;
+        link.classList.toggle("bg-white/85", isActive);
+        link.classList.toggle("text-navy-900", isActive);
+        link.classList.toggle("shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_-4px_rgba(7,27,58,0.16)]", isActive);
+        link.classList.toggle("text-ink-body", !isActive);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>

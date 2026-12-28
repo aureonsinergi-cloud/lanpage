@@ -1,0 +1,39 @@
+---
+interface Props {
+  variant?: "light" | "dark";
+  href?: string;
+  compact?: boolean;
+}
+
+const { variant = "light", href = "#home", compact = false } = Astro.props;
+const isDark = variant === "dark";
+---
+
+<a
+  href={href}
+  class="group inline-flex items-center gap-3 rounded-lg focus-visible:outline-offset-4"
+  aria-label="Aureon Intelligence Group — Home"
+>
+  <span class="flex flex-col leading-none">
+    <span
+      class:list={[
+        "font-[var(--font-display)] text-[1.15rem] font-extrabold tracking-[0.14em] transition-colors",
+        isDark ? "text-white group-hover:text-ice-100" : "text-navy-900 group-hover:text-royal-600",
+      ]}
+    >
+      AUREON
+    </span>
+    {
+      !compact && (
+        <span
+          class:list={[
+            "mt-1 text-[0.65rem] font-semibold tracking-[0.22em] uppercase",
+            isDark ? "text-ice-200/80" : "text-royal-600/90",
+          ]}
+        >
+          Intelligence Group
+        </span>
+      )
+    }
+  </span>
+</a>

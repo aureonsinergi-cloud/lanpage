@@ -1,0 +1,712 @@
+---
+import { getCopy, type Locale } from "@/data/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const copy = getCopy(locale);
+const nodes = copy.hero.coreNodes;
+const initial = nodes[0];
+---
+
+<div
+  id="hero-core-stage"
+  class="relative mx-auto flex w-full max-w-[590px] flex-col items-center"
+>
+  <!-- Soft Luminous Atmospheric Backlight behind the 3D Glass Core -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(38,125,255,0.28)_0%,rgba(20,93,160,0.14)_48%,transparent_74%)] blur-2xl sm:h-96 sm:w-96"
+  >
+  </div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-14 right-10 h-44 w-44 rounded-full bg-ice-200/70 blur-3xl"
+  >
+  </div>
+
+  <!-- Interactive 3D Real-Time Projected Glass SVG Canvas -->
+  <div
+    id="hero-core-canvas"
+    class="relative w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
+  >
+    <svg
+      id="aureon-3d-svg"
+      viewBox="0 0 560 470"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label={copy.hero.coreAriaLabel}
+      class="h-auto w-full overflow-visible"
+    >
+      <defs>
+        <radialGradient id="core-ambient-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#267DFF" stop-opacity="0.34" />
+          <stop offset="48%" stop-color="#5299FF" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#DCEEFF" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="core-nucleus" cx="38%" cy="32%" r="65%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+          <stop offset="35%" stop-color="#9BC8FF" stop-opacity="0.92" />
+          <stop offset="72%" stop-color="#267DFF" stop-opacity="0.86" />
+          <stop offset="100%" stop-color="#071B3A" stop-opacity="0.95" />
+        </radialGradient>
+
+        <radialGradient id="core-floor-shadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#071B3A" stop-opacity="0.18" />
+          <stop offset="55%" stop-color="#145DA0" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#145DA0" stop-opacity="0" />
+        </radialGradient>
+
+        <filter id="core-glow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="6" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <filter id="node-shadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#071B3A" flood-opacity="0.14" />
+        </filter>
+      </defs>
+
+      <!-- Subtle Floor Grounding Shadow -->
+      <ellipse cx="280" cy="422" rx="145" ry="24" fill="url(#core-floor-shadow)" />
+
+      <!-- Soft Halo Behind Glass Polyhedron -->
+      <circle cx="280" cy="222" r="154" fill="url(#core-ambient-halo)" />
+
+      <!-- Pulse Wave Ring (fires when switching nodes / clicking core) -->
+      <circle
+        id="core-pulse-ring"
+        cx="280"
+        cy="222"
+        r="52"
+        stroke="#267DFF"
+        stroke-width="1.6"
+        stroke-opacity="0"
+        fill="none"
+      />
+
+      <!-- Dynamic 3D Render Layers (Back-to-Front Painter's Order) -->
+      <g id="layer-rings-back"></g>
+      <g id="layer-nodes-back"></g>
+      <g id="layer-poly-back"></g>
+      <g id="layer-synapses"></g>
+      <g id="layer-inner-core"></g>
+      <g id="layer-poly-front"></g>
+      <g id="layer-rings-front"></g>
+      <g id="layer-nodes-front"></g>
+    </svg>
+
+    <!-- Subtle Interactive Hint Badge -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-2 right-2 hidden items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-3 py-1 font-[var(--font-mono)] text-[0.65rem] font-medium text-ink-muted backdrop-blur-md sm:inline-flex"
+    >
+      <span class="h-1.5 w-1.5 rounded-full bg-electric-500"></span>
+      <span>{copy.hero.dragHint}</span>
+    </div>
+  </div>
+
+  <!-- Minimalist Single-Line Frosted Glass Lens Bar -->
+  <div class="glass-panel-strong relative z-20 -mt-2 w-full max-w-[520px] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4">
+    <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <span
+          id="core-caption-index"
+          class="inline-flex h-6 items-center rounded-md bg-navy-900 px-2 font-[var(--font-mono)] text-[0.68rem] font-semibold text-white"
+        >
+          {initial.index}
+        </span>
+        <p id="core-caption-title" class="font-[var(--font-display)] text-sm font-bold text-navy-900 sm:text-[0.95rem]">
+          {initial.title}
+        </p>
+      </div>
+
+      <div role="tablist" aria-label="Focus intelligence pillar" class="flex flex-wrap items-center gap-1">
+        {
+          nodes.map((node, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              data-core-tab={node.id}
+              class:list={[
+                "inline-flex h-7 items-center rounded-lg px-2.5 text-[0.72rem] font-semibold transition-all",
+                idx === 0
+                  ? "bg-navy-900 text-white shadow-sm"
+                  : "bg-white/70 text-ink-body hover:bg-white hover:text-navy-900",
+              ]}
+            >
+              {node.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <p id="core-caption-text" class="mt-2 text-xs leading-relaxed text-ink-body sm:text-[0.835rem]">
+      {initial.caption}
+    </p>
+  </div>
+</div>
+
+<script define:vars={{ nodesData: nodes }}>
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const canvasWrap = document.getElementById("hero-core-canvas");
+  const svgEl = document.getElementById("aureon-3d-svg");
+
+  const gRingsBack = document.getElementById("layer-rings-back");
+  const gNodesBack = document.getElementById("layer-nodes-back");
+  const gPolyBack = document.getElementById("layer-poly-back");
+  const gSynapses = document.getElementById("layer-synapses");
+  const gInnerCore = document.getElementById("layer-inner-core");
+  const gPolyFront = document.getElementById("layer-poly-front");
+  const gRingsFront = document.getElementById("layer-rings-front");
+  const gNodesFront = document.getElementById("layer-nodes-front");
+  const pulseRing = document.getElementById("core-pulse-ring");
+
+  const tabButtons = Array.from(document.querySelectorAll("[data-core-tab]"));
+  const elIndex = document.getElementById("core-caption-index");
+  const elTitle = document.getElementById("core-caption-title");
+  const elText = document.getElementById("core-caption-text");
+
+  if (svgEl && gPolyFront && gPolyBack && gInnerCore && gSynapses && gRingsBack && gRingsFront && gNodesBack && gNodesFront) {
+    const CX = 280;
+    const CY = 222;
+    const FOV = 620;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // --- 1. Build Pure Mathematical 3D Icosahedron (Outer Translucent Glass Shell) ---
+    const PHI = (1 + Math.sqrt(5)) / 2;
+    const rawVerts = [
+      [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
+      [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
+      [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1],
+    ];
+    const outerRadius = 114;
+    const outerVerts = rawVerts.map(([x, y, z]) => {
+      const len = Math.hypot(x, y, z);
+      return [x / len * outerRadius, y / len * outerRadius, z / len * outerRadius];
+    });
+
+    const outerFaces = [
+      [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+      [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+      [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+      [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+    ];
+
+    // --- 2. Build Inner Counter-Rotating Neural Core (Octahedron + Internal Synaptic Nodes) ---
+    const innerR = 54;
+    const innerVerts = [
+      [0, -innerR, 0], [0, innerR, 0],
+      [-innerR, 0, 0], [innerR, 0, 0],
+      [0, 0, -innerR], [0, 0, innerR],
+    ];
+    const innerEdges = [
+      [0, 2], [0, 3], [0, 4], [0, 5],
+      [1, 2], [1, 3], [1, 4], [1, 5],
+      [2, 4], [4, 3], [3, 5], [5, 2],
+    ];
+
+    // --- 3. Two Tilted 3D Orbital Glass Rings + 4 Orbiting Business Intelligence Nodes ---
+    const ringConfigs = [
+      { radius: 196, tiltX: 1.16, tiltZ: -0.30, segments: 56, color: "#267DFF" },
+      { radius: 176, tiltX: 1.12, tiltZ: 0.42, segments: 52, color: "#145DA0" },
+    ];
+
+    const orbitNodes = nodesData.map((item, idx) => ({
+      ...item,
+      ringIndex: idx % 2,
+      baseAngle: (idx * Math.PI) / 2 + 0.45,
+      speed: idx % 2 === 0 ? 0.24 : -0.19,
+    }));
+
+    // Rotation & interactive state
+    let rotY = 0.55;
+    let rotX = 0.32;
+    let velY = 0.0042;
+    let velX = 0;
+    let pointerOffsetX = 0;
+    let pointerOffsetY = 0;
+    let isDragging = false;
+    let lastPtrX = 0;
+    let lastPtrY = 0;
+    let activeNodeId = nodesData[0].id;
+    let time = 0;
+    let pulseProgress = 1;
+
+    // 3D helper math
+    const rotate3D = (pt, ax, ay, az = 0) => {
+      let [x, y, z] = pt;
+      // Rotate X
+      const cosX = Math.cos(ax), sinX = Math.sin(ax);
+      let y1 = y * cosX - z * sinX;
+      let z1 = y * sinX + z * cosX;
+      // Rotate Y
+      const cosY = Math.cos(ay), sinY = Math.sin(ay);
+      let x2 = x * cosY + z1 * sinY;
+      let z2 = -x * sinY + z1 * cosY;
+      // Optional Rotate Z
+      if (az !== 0) {
+        const cosZ = Math.cos(az), sinZ = Math.sin(az);
+        const x3 = x2 * cosZ - y1 * sinZ;
+        const y3 = x2 * sinZ + y1 * cosZ;
+        return [x3, y3, z2];
+      }
+      return [x2, y1, z2];
+    };
+
+    const project = ([x, y, z]) => {
+      const scale = FOV / (FOV + z);
+      return { x: CX + x * scale, y: CY + y * scale, z, scale };
+    };
+
+    const makeEl = (tag, attrs) => {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+      return el;
+    };
+
+    const triggerPulse = () => {
+      pulseProgress = 0;
+    };
+
+    const selectNode = (id, boostSpin = true) => {
+      const found = nodesData.find((n) => n.id === id);
+      if (!found) return;
+      activeNodeId = id;
+
+      tabButtons.forEach((btn) => {
+        const isSel = btn.getAttribute("data-core-tab") === id;
+        btn.setAttribute("aria-selected", String(isSel));
+        btn.classList.toggle("bg-navy-900", isSel);
+        btn.classList.toggle("text-white", isSel);
+        btn.classList.toggle("shadow-sm", isSel);
+        btn.classList.toggle("bg-white/70", !isSel);
+        btn.classList.toggle("text-ink-body", !isSel);
+      });
+
+      if (elIndex) elIndex.textContent = found.index;
+      if (elTitle) elTitle.textContent = found.title;
+      if (elText) elText.textContent = found.caption;
+
+      if (boostSpin && !prefersReducedMotion) {
+        velY = 0.036;
+        triggerPulse();
+      }
+      if (prefersReducedMotion) {
+        renderFrame();
+      }
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-core-tab");
+        if (id) selectNode(id, true);
+      });
+    });
+
+    // Pointer drag & subtle magnetic tilt
+    canvasWrap?.addEventListener("pointerdown", (e) => {
+      // Ignore if clicking directly on a node button (handled by click)
+      const target = e.target;
+      if (target instanceof Element && target.closest("[data-orbit-node]")) return;
+      isDragging = true;
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
+      canvasWrap.setPointerCapture(e.pointerId);
+    });
+
+    canvasWrap?.addEventListener("pointermove", (e) => {
+      const rect = canvasWrap.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      pointerOffsetX = nx * 0.28;
+      pointerOffsetY = ny * 0.22;
+
+      if (isDragging) {
+        const dx = e.clientX - lastPtrX;
+        const dy = e.clientY - lastPtrY;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        rotY += dx * 0.0085;
+        rotX = Math.max(-1.05, Math.min(1.05, rotX + dy * 0.007));
+        velY = dx * 0.0022;
+        velX = dy * 0.0014;
+      }
+    });
+
+    const endDrag = () => {
+      isDragging = false;
+    };
+    canvasWrap?.addEventListener("pointerup", endDrag);
+    canvasWrap?.addEventListener("pointercancel", endDrag);
+    canvasWrap?.addEventListener("pointerleave", () => {
+      isDragging = false;
+      pointerOffsetX = 0;
+      pointerOffsetY = 0;
+    });
+
+    // Click on orbiting node pills inside SVG
+    svgEl.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const nodeEl = target.closest("[data-orbit-node]");
+      if (nodeEl) {
+        const id = nodeEl.getAttribute("data-orbit-node");
+        if (id) selectNode(id, true);
+      } else if (!isDragging) {
+        triggerPulse();
+      }
+    });
+
+    // --- 4. Render One Crisp 3D Frame ---
+    const renderFrame = () => {
+      const curRotX = rotX + pointerOffsetY * 0.55;
+      const curRotY = rotY + pointerOffsetX * 0.65;
+
+      // Clear groups efficiently
+      gRingsBack.textContent = "";
+      gNodesBack.textContent = "";
+      gPolyBack.textContent = "";
+      gSynapses.textContent = "";
+      gInnerCore.textContent = "";
+      gPolyFront.textContent = "";
+      gRingsFront.textContent = "";
+      gNodesFront.textContent = "";
+
+      // Pulse ring animation
+      if (pulseRing) {
+        if (pulseProgress < 1) {
+          const eased = 1 - Math.pow(1 - pulseProgress, 3);
+          pulseRing.setAttribute("r", String((58 + eased * 142).toFixed(1)));
+          pulseRing.setAttribute("stroke-opacity", String(((1 - pulseProgress) * 0.52).toFixed(3)));
+        } else {
+          pulseRing.setAttribute("stroke-opacity", "0");
+        }
+      }
+
+      // A) Orbital Rings split into back (z >= 0) and front (z < 0)
+      ringConfigs.forEach((rc, rIdx) => {
+        const ringPts = [];
+        for (let i = 0; i <= rc.segments; i++) {
+          const theta = (i / rc.segments) * Math.PI * 2;
+          const local = [Math.cos(theta) * rc.radius, Math.sin(theta) * rc.radius, 0];
+          const tilted = rotate3D(local, rc.tiltX, 0, rc.tiltZ);
+          const world = rotate3D(tilted, pointerOffsetY * 0.35, pointerOffsetX * 0.45);
+          ringPts.push(project(world));
+        }
+
+        for (let i = 0; i < rc.segments; i++) {
+          const a = ringPts[i];
+          const b = ringPts[i + 1];
+          const avgZ = (a.z + b.z) * 0.5;
+          const isFront = avgZ < 0;
+          const opacity = isFront ? (rIdx === 0 ? 0.38 : 0.26) : 0.12;
+          const line = makeEl("line", {
+            x1: a.x.toFixed(1),
+            y1: a.y.toFixed(1),
+            x2: b.x.toFixed(1),
+            y2: b.y.toFixed(1),
+            stroke: rc.color,
+            "stroke-width": isFront ? 1.45 : 1.0,
+            "stroke-opacity": opacity,
+          });
+          (isFront ? gRingsFront : gRingsBack).appendChild(line);
+        }
+      });
+
+      // B) Outer Glass Icosahedron Faces (Back & Front split for real glass depth)
+      const tOuter = outerVerts.map((v) => rotate3D(v, curRotX, curRotY));
+      const pOuter = tOuter.map((v) => project(v));
+
+      const facesWithMeta = outerFaces.map((idxList) => {
+        const v0 = tOuter[idxList[0]];
+        const v1 = tOuter[idxList[1]];
+        const v2 = tOuter[idxList[2]];
+
+        // Edge vectors & normal
+        const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
+        const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
+        let nx = uy * vz - uz * vy;
+        let ny = uz * vx - ux * vz;
+        let nz = ux * vy - uy * vx;
+        const nLen = Math.hypot(nx, ny, nz) || 1;
+        nx /= nLen; ny /= nLen; nz /= nLen;
+
+        // Ensure outward normal points away from center (0,0,0)
+        const cx = (v0[0] + v1[0] + v2[0]) / 3;
+        const cy = (v0[1] + v1[1] + v2[1]) / 3;
+        const cz = (v0[2] + v1[2] + v2[2]) / 3;
+        if (nx * cx + ny * cy + nz * cz < 0) {
+          nx = -nx; ny = -ny; nz = -nz;
+        }
+
+        const isFront = nz < 0.08; // camera looks along -Z -> +Z (negative z is closer)
+        // Compute specular-friendly lighting with light coming from (-0.42, -0.62, -0.66 in camera space)
+        const lightDot = Math.max(0, -(nx * 0.42 + ny * 0.62 + nz * 0.66));
+
+        return {
+          pts: idxList.map((i) => `${pOuter[i].x.toFixed(1)},${pOuter[i].y.toFixed(1)}`).join(" "),
+          cz,
+          isFront,
+          lightDot,
+        };
+      });
+
+      // Painter's algorithm: farthest first (largest z first)
+      facesWithMeta.sort((a, b) => b.cz - a.cz);
+
+      facesWithMeta.forEach((f) => {
+        if (!f.isFront) {
+          // Back inner frosted navy-blue facets seen through the crystal
+          gPolyBack.appendChild(
+            makeEl("polygon", {
+              points: f.pts,
+              fill: "#0D356A",
+              "fill-opacity": "0.14",
+              stroke: "#145DA0",
+              "stroke-opacity": "0.16",
+              "stroke-width": "0.85",
+              "stroke-linejoin": "round",
+            })
+          );
+        } else {
+          // Front refractive glass facets with dynamic blue-white specular lighting
+          const r = Math.round(28 + f.lightDot * 224);
+          const g = Math.round(108 + f.lightDot * 145);
+          const b = Math.round(205 + f.lightDot * 50);
+          const fillOpacity = (0.14 + f.lightDot * 0.44).toFixed(3);
+          const strokeOpacity = (0.34 + f.lightDot * 0.56).toFixed(3);
+
+          gPolyFront.appendChild(
+            makeEl("polygon", {
+              points: f.pts,
+              fill: `rgb(${r},${g},${b})`,
+              "fill-opacity": fillOpacity,
+              stroke: f.lightDot > 0.55 ? "#FFFFFF" : "#DCEEFF",
+              "stroke-opacity": strokeOpacity,
+              "stroke-width": f.lightDot > 0.62 ? "1.35" : "1.0",
+              "stroke-linejoin": "round",
+            })
+          );
+        }
+      });
+
+      // Subtle glowing vertex highlights on front outer shell
+      pOuter.forEach((pt) => {
+        if (pt.z < 12) {
+          gPolyFront.appendChild(
+            makeEl("circle", {
+              cx: pt.x.toFixed(1),
+              cy: pt.y.toFixed(1),
+              r: (1.6 + (1 - (pt.z + outerRadius) / (outerRadius * 2)) * 1.4).toFixed(1),
+              fill: "#FFFFFF",
+              "fill-opacity": "0.82",
+            })
+          );
+        }
+      });
+
+      // C) Inner Counter-Rotating Neural Core (Luminous Nucleus + Octahedral Lattice)
+      const tInner = innerVerts.map((v) => rotate3D(v, -curRotX * 1.15 + 0.4, -curRotY * 1.35));
+      const pInner = tInner.map((v) => project(v));
+
+      // Luminous central intelligence nucleus
+      const breathe = prefersReducedMotion ? 0 : Math.sin(time * 2.2) * 2.4;
+      gInnerCore.appendChild(
+        makeEl("circle", {
+          cx: CX,
+          cy: CY,
+          r: (24 + breathe).toFixed(1),
+          fill: "url(#core-nucleus)",
+          filter: "url(#core-glow)",
+        })
+      );
+
+      innerEdges.forEach(([a, b]) => {
+        const pa = pInner[a];
+        const pb = pInner[b];
+        gInnerCore.appendChild(
+          makeEl("line", {
+            x1: pa.x.toFixed(1),
+            y1: pa.y.toFixed(1),
+            x2: pb.x.toFixed(1),
+            y2: pb.y.toFixed(1),
+            stroke: "#FFFFFF",
+            "stroke-opacity": "0.68",
+            "stroke-width": "1.15",
+          })
+        );
+      });
+
+      pInner.forEach((pt) => {
+        gInnerCore.appendChild(
+          makeEl("circle", {
+            cx: pt.x.toFixed(1),
+            cy: pt.y.toFixed(1),
+            r: "3.2",
+            fill: "#DCEEFF",
+            stroke: "#267DFF",
+            "stroke-width": "1",
+          })
+        );
+      });
+
+      // D) 4 Orbiting 3D Business Intelligence Nodes + Neural Synaptic Beams to Core
+      const projectedNodes = orbitNodes.map((node) => {
+        const rc = ringConfigs[node.ringIndex];
+        const angle = node.baseAngle + (prefersReducedMotion ? 0 : time * node.speed);
+        const local = [Math.cos(angle) * rc.radius, Math.sin(angle) * rc.radius, 0];
+        const tilted = rotate3D(local, rc.tiltX, 0, rc.tiltZ);
+        const world = rotate3D(tilted, pointerOffsetY * 0.35, pointerOffsetX * 0.45);
+        const proj = project(world);
+        return { node, proj };
+      });
+
+      // Sort farthest to nearest
+      projectedNodes.sort((a, b) => b.proj.z - a.proj.z);
+
+      projectedNodes.forEach(({ node, proj }) => {
+        const isSelected = node.id === activeNodeId;
+        const isFront = proj.z < 10;
+
+        // Synaptic energy beam connecting node to central intelligence core
+        const midX = (CX + proj.x) * 0.5;
+        const midY = (CY + proj.y) * 0.5 - (isFront ? 14 : -10);
+        const pathD = `M ${CX} ${CY} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${proj.x.toFixed(1)} ${proj.y.toFixed(1)}`;
+
+        gSynapses.appendChild(
+          makeEl("path", {
+            d: pathD,
+            stroke: isSelected ? "#267DFF" : "#145DA0",
+            "stroke-width": isSelected ? "1.8" : "1.0",
+            "stroke-opacity": isSelected ? "0.68" : "0.20",
+            "stroke-dasharray": isSelected ? "none" : "4 5",
+            fill: "none",
+          })
+        );
+
+        // Moving signal packet along the active neural beam
+        if (isSelected && !prefersReducedMotion) {
+          const t = (time * 0.72) % 1;
+          const inv = 1 - t;
+          const sx = inv * inv * CX + 2 * inv * t * midX + t * t * proj.x;
+          const sy = inv * inv * CY + 2 * inv * t * midY + t * t * proj.y;
+          gSynapses.appendChild(
+            makeEl("circle", {
+              cx: sx.toFixed(1),
+              cy: sy.toFixed(1),
+              r: "3.4",
+              fill: "#267DFF",
+              filter: "url(#core-glow)",
+            })
+          );
+        }
+
+        // Render Floating 3D Glass Pill Node
+        const scale = Math.max(0.80, Math.min(1.08, proj.scale));
+        const pillW = 112;
+        const pillH = 34;
+        const group = makeEl("g", {
+          "data-orbit-node": node.id,
+          transform: `translate(${proj.x.toFixed(1)}, ${proj.y.toFixed(1)}) scale(${scale.toFixed(3)})`,
+          opacity: isFront ? "1" : isSelected ? "0.92" : "0.66",
+          style: "cursor: pointer;",
+          filter: isFront ? "url(#node-shadow)" : "none",
+        });
+
+        group.appendChild(
+          makeEl("rect", {
+            x: -pillW / 2,
+            y: -pillH / 2,
+            width: pillW,
+            height: pillH,
+            rx: "12",
+            fill: isSelected ? "#071B3A" : "#FFFFFF",
+            "fill-opacity": isSelected ? "0.94" : "0.86",
+            stroke: isSelected ? "#5299FF" : "#FFFFFF",
+            "stroke-opacity": isSelected ? "0.75" : "0.95",
+            "stroke-width": isSelected ? "1.4" : "1.2",
+          })
+        );
+
+        // Glowing node indicator dot
+        group.appendChild(
+          makeEl("circle", {
+            cx: -pillW / 2 + 15,
+            cy: 0,
+            r: "3.5",
+            fill: isSelected ? "#5299FF" : "#267DFF",
+          })
+        );
+
+        const labelEl = makeEl("text", {
+          x: -pillW / 2 + 26,
+          y: 4,
+          fill: isSelected ? "#FFFFFF" : "#071B3A",
+          "font-family": "Manrope, Inter, sans-serif",
+          "font-size": "11.5",
+          "font-weight": "700",
+        });
+        labelEl.textContent = node.label;
+        group.appendChild(labelEl);
+
+        (isFront ? gNodesFront : gNodesBack).appendChild(group);
+      });
+    };
+
+    // Main lightweight animation loop (pauses off-screen to keep CPU near zero)
+    let isVisible = true;
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? true;
+        },
+        { threshold: 0.05 }
+      );
+      obs.observe(svgEl);
+    }
+
+    let prevTs = performance.now();
+    const tick = (ts) => {
+      const dt = Math.min(0.05, (ts - prevTs) / 1000);
+      prevTs = ts;
+
+      if (isVisible) {
+        if (!prefersReducedMotion) {
+          time += dt;
+          if (!isDragging) {
+            rotY += velY;
+            rotX = Math.max(-0.95, Math.min(0.95, rotX + velX));
+            // Smoothly relax velocity back to serene autonomous rotation
+            velY += (0.0042 - velY) * 0.04;
+            velX *= 0.92;
+          }
+          if (pulseProgress < 1) {
+            pulseProgress = Math.min(1, pulseProgress + dt * 1.15);
+          }
+        }
+        renderFrame();
+      }
+
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(tick);
+      }
+    };
+
+    renderFrame();
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(tick);
+    }
+  }
+</script>

@@ -1,0 +1,84 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import { SITE_CONFIG } from "@/data/aureon";
+
+const locale = "id";
+---
+
+<Layout
+  locale={locale}
+  title={`Ketentuan Layanan — ${SITE_CONFIG.brandName}`}
+  description={`Ketentuan penggunaan situs web ${SITE_CONFIG.brandName}.`}
+>
+  <Navbar locale={locale} isSubpage={true} subpageSlug="terms" />
+
+  <main id="main-content" class="surface-light-atmosphere py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel-strong rounded-3xl p-7 sm:p-10">
+        <span class="glass-badge inline-flex items-center rounded-xl px-3 py-1 text-xs font-semibold text-royal-600">
+          Informasi Legal
+        </span>
+
+        <h1 class="mt-4 text-3xl font-extrabold text-navy-900 sm:text-4xl">
+          Ketentuan Layanan
+        </h1>
+
+        <p class="mt-3 text-sm text-ink-muted">
+          Dokumen templat ketentuan penggunaan untuk {SITE_CONFIG.brandName}. Sesuaikan
+          bersama konsultan hukum agar mencerminkan badan usaha dan yurisdiksi Anda.
+        </p>
+
+        <div class="mt-8 space-y-6 text-sm leading-relaxed text-ink-body sm:text-base">
+          <section>
+            <h2 class="text-lg font-bold text-navy-900">1. Tujuan Informasi</h2>
+            <p class="mt-2">
+              Konten pada situs web ini menyajikan gambaran umum mengenai praktik
+              konsultasi, rekayasa perangkat lunak, otomasi, dan implementasi AI yang
+              ditawarkan oleh {SITE_CONFIG.brandName}. Informasi di situs ini tidak
+              merupakan penawaran komersial yang mengikat atau jaminan layanan.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-lg font-bold text-navy-900">2. Perjanjian Proyek</h2>
+            <p class="mt-2">
+              Seluruh ruang lingkup konsultasi, deliverables perangkat lunak, kontrol
+              keamanan, jadwal pelaksanaan, dan dukungan pemeliharaan diatur sepenuhnya
+              melalui dokumen ruang lingkup kerja (Statement of Work) dan perjanjian
+              layanan tertulis yang disetujui kedua belah pihak.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-lg font-bold text-navy-900">3. Kekayaan Intelektual</h2>
+            <p class="mt-2">
+              Kecuali dinyatakan lain, teks, desain antarmuka, dan elemen merek pada
+              situs ini merupakan milik {SITE_CONFIG.brandName}. Untuk pertanyaan legal,
+              hubungi{" "}
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                class="font-semibold text-royal-600 underline underline-offset-4"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
+              .
+            </p>
+          </section>
+        </div>
+
+        <div class="mt-10 border-t border-navy-900/10 pt-6">
+          <a
+            href="/id"
+            class="inline-flex min-h-11 items-center rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-royal-600"
+          >
+            Kembali ke Beranda
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer locale={locale} isSubpage={true} subpageSlug="terms" />
+</Layout>

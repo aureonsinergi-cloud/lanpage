@@ -1,0 +1,249 @@
+---
+import { SITE_CONFIG } from "@/data/aureon";
+import { getCopy, type Locale } from "@/data/i18n";
+import Wordmark from "@/components/Wordmark.astro";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  locale?: Locale;
+  isSubpage?: boolean;
+  subpageSlug?: "privacy" | "terms";
+}
+
+const { locale = "en", isSubpage = false, subpageSlug } = Astro.props;
+const siteCopy = getCopy(locale);
+const copy = siteCopy.footer;
+
+const basePrefix = locale === "id" ? "/id" : "";
+const resolveHref = (hashHref: string) =>
+  isSubpage ? `${basePrefix || "/"}${hashHref}` : hashHref;
+
+const privacyHref = locale === "id" ? "/id/privacy" : "/privacy";
+const termsHref = locale === "id" ? "/id/terms" : "/terms";
+const enSwitchHref = subpageSlug ? `/${subpageSlug}` : "/";
+const idSwitchHref = subpageSlug ? `/id/${subpageSlug}` : "/id";
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  class:list={[
+    "relative overflow-hidden pt-10 pb-8 text-white sm:pt-14",
+    isSubpage ? "aureon-footer-standalone" : "bg-transparent",
+  ]}
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-ice-100/25 to-transparent"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 border-b border-white/14 pb-12 lg:grid-cols-12 lg:gap-12">
+      <!-- Brand Identity, Statement, Contact & Language Control -->
+      <div class="lg:col-span-5">
+        <Wordmark variant="dark" href={resolveHref("#home")} />
+
+        <p class="mt-5 max-w-md font-[var(--font-display)] text-base font-semibold leading-snug text-white">
+          {siteCopy.brand.footerStatement}
+        </p>
+
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-ice-100/80">
+          {siteCopy.brand.footerDescription}
+        </p>
+
+        <div class="glass-dark mt-6 inline-flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-ice-100/20 bg-ice-100/10 text-ice-100">
+            <Icon name="mail" class="h-4 w-4" />
+          </span>
+          <div class="min-w-0">
+            <p class="text-[0.68rem] font-medium tracking-wider text-ice-200/70 uppercase">
+              {copy.directInquiriesLabel}
+            </p>
+            <a
+              href={`mailto:${SITE_CONFIG.contactEmail}`}
+              class="text-sm font-semibold text-white transition-colors hover:text-ice-100"
+            >
+              {SITE_CONFIG.contactEmail}
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center gap-2.5">
+          {
+            SITE_CONFIG.linkedinUrl ? (
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-10 items-center rounded-full border border-white/18 bg-white/[0.07] px-4 py-1.5 text-xs font-semibold text-white transition hover:border-ice-100/40 hover:bg-white/15"
+              >
+                LinkedIn
+              </a>
+            ) : (
+              <span class="inline-flex min-h-10 items-center rounded-full border border-white/14 bg-white/[0.05] px-4 py-1.5 text-xs font-medium text-ice-100/75">
+                {copy.linkedinPlaceholder}
+              </span>
+            )
+          }
+
+          {
+            SITE_CONFIG.instagramUrl ? (
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-10 items-center rounded-full border border-white/18 bg-white/[0.07] px-4 py-1.5 text-xs font-semibold text-white transition hover:border-ice-100/40 hover:bg-white/15"
+              >
+                Instagram
+              </a>
+            ) : (
+              <span class="inline-flex min-h-10 items-center rounded-full border border-white/14 bg-white/[0.05] px-4 py-1.5 text-xs font-medium text-ice-100/75">
+                {copy.instagramPlaceholder}
+              </span>
+            )
+          }
+
+          <!-- Footer Language Switcher -->
+          <div
+            role="group"
+            aria-label="Footer language switcher"
+            class="inline-flex items-center rounded-full border border-white/18 bg-white/[0.07] p-0.5 text-xs font-bold"
+          >
+            <a
+              href={enSwitchHref}
+              aria-current={locale === "en" ? "page" : undefined}
+              class:list={[
+                "inline-flex min-h-[34px] min-w-[40px] items-center justify-center rounded-full px-3 transition",
+                locale === "en"
+                  ? "bg-white text-navy-900"
+                  : "text-ice-100/80 hover:text-white",
+              ]}
+            >
+              EN
+            </a>
+            <a
+              href={idSwitchHref}
+              aria-current={locale === "id" ? "page" : undefined}
+              class:list={[
+                "inline-flex min-h-[34px] min-w-[40px] items-center justify-center rounded-full px-3 transition",
+                locale === "id"
+                  ? "bg-white text-navy-900"
+                  : "text-ice-100/80 hover:text-white",
+              ]}
+            >
+              ID
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured Link Columns -->
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-7">
+        <div>
+          <p class="text-xs font-semibold tracking-wide text-ice-200">
+            {copy.navigationHeading}
+          </p>
+          <ul class="mt-4 space-y-1.5 text-sm text-ice-100/82">
+            {
+              siteCopy.nav.items.map((item) => (
+                <li>
+                  <a
+                    href={resolveHref(item.href)}
+                    class="inline-flex min-h-[36px] items-center transition hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a
+                href={resolveHref("#how-we-work")}
+                class="inline-flex min-h-[36px] items-center transition hover:text-white"
+              >
+                {copy.howWeWorkLabel}
+              </a>
+            </li>
+            <li>
+              <a
+                href={resolveHref("#faq")}
+                class="inline-flex min-h-[36px] items-center transition hover:text-white"
+              >
+                {copy.faqLabel}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold tracking-wide text-ice-200">
+            {copy.capabilitiesHeading}
+          </p>
+          <ul class="mt-4 space-y-1.5 text-sm text-ice-100/82">
+            {
+              siteCopy.services.categories.map((service) => (
+                <li>
+                  <a
+                    href={resolveHref("#what-we-do")}
+                    class="inline-flex min-h-[36px] items-center transition hover:text-white"
+                  >
+                    {service.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold tracking-wide text-ice-200">
+            {copy.engagementHeading}
+          </p>
+          <dl class="mt-4 space-y-3.5 text-sm">
+            <div>
+              <dt class="text-xs text-ice-200/60">{copy.operatingModelLabel}</dt>
+              <dd class="mt-1 leading-relaxed text-ice-100/85">
+                {siteCopy.brand.locationPlaceholder}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ice-200/60">{copy.consultationHoursLabel}</dt>
+              <dd class="mt-1 leading-relaxed text-ice-100/85">
+                {siteCopy.brand.availabilityPlaceholder}
+              </dd>
+            </div>
+            <div class="pt-1">
+              <a
+                href={resolveHref("#contact")}
+                class="inline-flex min-h-[36px] items-center gap-1.5 font-semibold text-white transition hover:text-ice-200"
+              >
+                <span>{copy.startConversationLabel}</span>
+                <Icon name="arrow-right" class="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div aria-hidden="true" class="select-none overflow-hidden pt-9 pb-4 text-center sm:pt-12 sm:pb-6">
+      <p class="aureon-footer-wordmark whitespace-nowrap font-[var(--font-display)] text-[clamp(2rem,8.4vw,7.4rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">
+        Aureon Intelligence
+      </p>
+    </div>
+
+    <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-ice-100/65 sm:flex-row">
+      <p>&copy; {currentYear} {SITE_CONFIG.brandName}. {copy.rightsReserved}</p>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href={privacyHref} class="transition hover:text-white">
+          {copy.privacyLabel}
+        </a>
+        <a href={termsHref} class="transition hover:text-white">
+          {copy.termsLabel}
+        </a>
+        <span class="hidden text-ice-100/40 sm:inline">&middot;</span>
+        <span class="hidden text-ice-100/75 sm:inline">{siteCopy.brand.tagline}</span>
+      </div>
+    </div>
+  </div>
+</footer>
