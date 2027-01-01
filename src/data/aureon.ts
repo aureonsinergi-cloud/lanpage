@@ -138,14 +138,17 @@ export const SITE_CONFIG = {
   brandName: "Aureon Intelligence Group",
   shortName: "Aureon",
   siteUrl: (import.meta.env.PUBLIC_SITE_URL || "https://aureon.id").replace(/\/+$/, ""),
+  contentLastUpdated: "2026-12-29",
   googleSiteVerification: "OLlgYt05cFgHNKB-ZiDFyFQsoMSVWJqHe5PDE7dlFhI",
   contactEmail:
     import.meta.env.PUBLIC_CONTACT_EMAIL || "aureonsinergi@gmail.com",
   contactEndpoint:
-    import.meta.env.PUBLIC_CONTACT_ENDPOINT ||
-    `https://formsubmit.co/ajax/${import.meta.env.PUBLIC_CONTACT_EMAIL || "aureonsinergi@gmail.com"}`,
+    import.meta.env.PUBLIC_CONTACT_ENDPOINT || "/api/contact",
+  whatsappNumber: import.meta.env.PUBLIC_WHATSAPP_NUMBER || "",
   linkedinUrl: import.meta.env.PUBLIC_LINKEDIN_URL || "",
   instagramUrl: import.meta.env.PUBLIC_INSTAGRAM_URL || "",
+  githubUrl: import.meta.env.PUBLIC_GITHUB_URL || "",
+  youtubeUrl: import.meta.env.PUBLIC_YOUTUBE_URL || "",
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
